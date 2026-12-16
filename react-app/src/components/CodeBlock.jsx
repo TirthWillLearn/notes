@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
 import { highlight } from '../highlight.js'
 import { CheckIcon, CopyIcon } from './icons.jsx'
+import { Highlight } from './Highlight.jsx'
 
 const COLORS = { keyword: '#7db8ff', string: '#f2c75c', number: '#ffb86b', comment: '#6b7a90', function: '#8fd3c8', variable: '#cfe2fa' }
 
-export default function CodeBlock({ code, lang }) {
+export default function CodeBlock({ code, lang, words }) {
   const [copied, setCopied] = useState(false)
   const lines = useMemo(() => highlight(code, lang), [code, lang])
   const copy = async () => {
@@ -26,7 +27,7 @@ export default function CodeBlock({ code, lang }) {
             <div key={i} className="flex px-4">
               <span className="mr-4 w-6 shrink-0 select-none text-right text-[#51627f]">{i + 1}</span>
               <code className="whitespace-pre !border-0 !bg-transparent !p-0 !text-inherit">
-                {ln.length ? ln.map((tk, j) => <span key={j} style={tk.c ? { color: COLORS[tk.c], fontStyle: tk.c === 'comment' ? 'italic' : undefined } : undefined}>{tk.t}</span>) : ' '}
+                {ln.length ? ln.map((tk, j) => <span key={j} style={tk.c ? { color: COLORS[tk.c], fontStyle: tk.c === 'comment' ? 'italic' : undefined } : undefined}><Highlight text={tk.t} words={words} /></span>) : ' '}
               </code>
             </div>
           ))}

@@ -75,3 +75,5 @@ body { margin: 0; background: #fff; color: var(--color-ink); font-family: var(--
   .theory-content table.sql-result th, .theory-content table.sql-result td { padding: 7px 10px; white-space: nowrap; }
 }
 @media (min-width: 768px) { .theory-content h1 { font-size: 34px; } .theory-content h2 { font-size: 23px; } .theory-content p { font-size: 16.5px; } }
+
+mark.search-hit { background: rgba(242, 199, 92, .55); color: inherit; border-radius: 3px; padding: 0 1px; scroll-margin-top: 140px; }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Navigate, useParams } from 'react-router-dom'
+import { Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { getSubject } from '../subjects.js'
 import CodeBlock from '../components/CodeBlock.jsx'
 import SubjectHeader from '../components/SubjectHeader.jsx'
@@ -7,10 +7,12 @@ import Breadcrumbs from '../components/Breadcrumbs.jsx'
 import ListSidebar from '../components/ListSidebar.jsx'
 import PrevNext from '../components/PrevNext.jsx'
 import { useVisited } from '../components/useVisited.js'
+import MatchBar from '../components/MatchBar.jsx'
+import { highlightHtml, wordsFrom } from '../components/Highlight.jsx'
 import { CloseIcon, ListIcon } from '../components/icons.jsx'
 
 // Give every <h2> an id (for "On this page") and collect them.
-function prepare(topic) {
+function prepare(topic, words) {
   const headings = []
   let n = 0, codes = 0
   const segments = topic.segments.map((seg) => {
@@ -20,7 +22,7 @@ function prepare(topic) {
       headings.push({ id, text: inner.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() })
       return `<h2${attrs} id="${id}">${inner}</h2>`
     })
-    return { ...seg, v }
+    return { ...seg, v: highlightHtml(v, words) }
   })
   return { segments, headings, codes }
 }
@@ -56,10 +58,19 @@ export default function Theory() {
   const s = getSubject(slug)
   const [drawer, setDrawer] = useState(false)
   const [visited, mark] = useVisited(slug)
+  const [params, setParams] = useSearchParams()
+  const q = params.get('q') || ''
+  const words = useMemo(() => wordsFrom(q), [q])
   const topics = s?.theory.topics ?? []
   const idx = topicId ? topics.findIndex((t) => t.id === topicId) : 0
   const topic = topics[idx]
-  const data = useMemo(() => (topic ? prepare(topic) : null), [topic])
+  const data = useMemo(() => (topic ? prepare(topic, words) : null), [topic, words])
+  // jump to the first match when arriving from search
+  useEffect(() => {
+    if (!words.length) return
+    const t = setTimeout(() => document.querySelector('article mark.search-hit')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150)
+    return () => clearTimeout(t)
+  }, [topic, words])
   useEffect(() => { if (topic) mark(topic.id) }, [topic, mark])
   if (!s) return <Navigate to="/" replace />
   if (!topic) return <Navigate to={`/${slug}/theory`} replace />
@@ -86,9 +97,10 @@ export default function Theory() {
           </aside>
 
           <article className="min-w-0 rounded-xl border border-line bg-white p-5 shadow-card sm:p-8">
+            <MatchBar words={words} onClear={() => setParams({}, { replace: true })} />
             <div className="theory-content">
               {data.segments.map((seg, i) => seg.t === 'code'
-                ? <CodeBlock key={topic.id + i} code={seg.code} lang={seg.lang} />
+                ? <CodeBlock key={topic.id + i} code={seg.code} lang={seg.lang} words={words} />
                 : <div key={topic.id + i} dangerouslySetInnerHTML={{ __html: seg.v }} />)}
             </div>
             <PrevNext prev={idx > 0 ? link(topics[idx - 1]) : null} next={idx < topics.length - 1 ? link(topics[idx + 1]) : null} />
