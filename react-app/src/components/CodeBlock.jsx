@@ -4,7 +4,7 @@ import { CheckIcon, CopyIcon, PlayIcon } from './icons.jsx'
 import Runner from './Runner.jsx'
 import { Highlight } from './Highlight.jsx'
 
-const COLORS = { keyword: '#7db8ff', string: '#f2c75c', number: '#ffb86b', comment: '#6b7a90', function: '#8fd3c8', variable: '#cfe2fa' }
+const COLORS = { keyword: '#7db8ff', string: '#f2c75c', number: '#ffb86b', comment: '#8392ab', function: '#8fd3c8', variable: '#cfe2fa' }
 
 export default function CodeBlock({ code, lang, words }) {
   const [copied, setCopied] = useState(false)
@@ -33,7 +33,7 @@ export default function CodeBlock({ code, lang, words }) {
         <pre className="m-0 min-w-max font-mono text-[13px] leading-[1.75] text-[#e6edf8] sm:text-sm">
           {lines.map((ln, i) => (
             <div key={i} className="flex px-4">
-              <span className="mr-4 w-6 shrink-0 select-none text-right text-[#51627f]">{i + 1}</span>
+              <span className="mr-4 w-6 shrink-0 select-none text-right text-[#7589ab]">{i + 1}</span>
               <code className="whitespace-pre !border-0 !bg-transparent !p-0 !text-inherit">
                 {ln.length ? ln.map((tk, j) => <span key={j} style={tk.c ? { color: COLORS[tk.c], fontStyle: tk.c === 'comment' ? 'italic' : undefined } : undefined}><Highlight text={tk.t} words={words} /></span>) : ' '}
               </code>

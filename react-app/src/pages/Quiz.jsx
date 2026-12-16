@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import SubjectHeader from '../components/SubjectHeader.jsx'
 import Breadcrumbs from '../components/Breadcrumbs.jsx'
@@ -16,7 +16,6 @@ function QuizRunner({ subject }) {
   const [answers, setAnswers] = useState([])
   const [timeLeft, setTimeLeft] = useState(SECONDS)
   const [screen, setScreen] = useState('quiz') // quiz | result | review
-  const advance = useRef(null)
 
   const q = questions[idx]
   const answered = picked !== null
@@ -34,16 +33,13 @@ function QuizRunner({ subject }) {
     return () => clearInterval(t)
   }, [screen, answered, idx])
 
-  // time ran out -> record, reveal correct answer, auto-advance after 1s
+  // time ran out -> record it and reveal the correct answer with its explanation; the student presses Next when ready
   useEffect(() => {
     if (screen === 'quiz' && !answered && timeLeft <= 0) {
       setPicked(-1)
       setAnswers((a) => [...a, -1])
-      advance.current = setTimeout(goNext, 1000)
     }
-  }, [timeLeft, screen, answered, goNext])
-
-  useEffect(() => () => clearTimeout(advance.current), [])
+  }, [timeLeft, screen, answered])
 
   const choose = (i) => {
     if (answered) return
@@ -53,7 +49,6 @@ function QuizRunner({ subject }) {
   }
 
   const restart = () => {
-    clearTimeout(advance.current)
     setIdx(0); setScore(0); setPicked(null); setAnswers([]); setTimeLeft(SECONDS); setScreen('quiz')
   }
 
@@ -100,6 +95,7 @@ function QuizRunner({ subject }) {
                 )
               })}
               {ua === -1 && <div className="py-1 text-sm text-red-600">⏱ Time ran out</div>}
+              {rq.explanation && <p className="mt-2.5 rounded-md border-l-4 border-gold-500 bg-brand-50 px-3 py-2 text-sm leading-relaxed text-slate-700"><strong className="text-brand-600">Why: </strong>{rq.explanation}</p>}
             </div>
           )
         })}
@@ -134,8 +130,14 @@ function QuizRunner({ subject }) {
           {picked === q.answer ? 'Correct! Well done.' : picked === -1 ? `Time is up. The correct answer is ${LABELS[q.answer]}) ${q.options[q.answer]}.` : `Incorrect. The correct answer is ${LABELS[q.answer]}) ${q.options[q.answer]}.`}
         </p>
       )}
+      {answered && q.explanation && (
+        <div className="mb-5 rounded-lg border border-line border-l-4 border-l-gold-500 bg-brand-50 px-4 py-3 text-sm leading-relaxed text-slate-700">
+          <div className="mb-1 text-xs font-bold uppercase tracking-wider text-brand-600">Why?</div>
+          {q.explanation}
+        </div>
+      )}
       <div className="flex justify-end">
-        <button type="button" className={btn} disabled={!answered || picked === -1} onClick={() => { clearTimeout(advance.current); goNext() }}>{last ? 'Finish' : 'Next'}</button>
+        <button type="button" className={btn} disabled={!answered} onClick={goNext}>{last ? 'Finish' : 'Next'}</button>
       </div>
     </div>
   )

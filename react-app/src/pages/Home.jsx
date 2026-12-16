@@ -9,8 +9,8 @@ import { ArrowRight, BookIcon, CodeIcon, SearchIcon, TrophyIcon } from '../compo
 function HeroArt() {
   return (
     <svg viewBox="0 0 520 340" className="h-auto w-full max-w-[520px]" aria-hidden="true">
-      <ellipse cx="270" cy="300" rx="230" ry="14" fill="#cfe2fa" opacity=".6" />
-      <path d="M70 120c10-70 120-100 200-80 90 20 170 20 190 90s-40 130-120 150-190 10-240-30S60 170 70 120Z" fill="#e6f0fd" />
+      <ellipse cx="270" cy="300" rx="230" ry="14" style={{ fill: 'var(--art-1)' }} opacity=".6" />
+      <path d="M70 120c10-70 120-100 200-80 90 20 170 20 190 90s-40 130-120 150-190 10-240-30S60 170 70 120Z" style={{ fill: 'var(--art-2)' }} />
       <rect x="120" y="70" width="290" height="185" rx="14" fill="#0f1b2e" />
       <rect x="132" y="82" width="266" height="161" rx="6" fill="#16253d" />
       <rect x="132" y="82" width="50" height="161" rx="6" fill="#12203a" />

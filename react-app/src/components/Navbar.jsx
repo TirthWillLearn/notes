@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { subjects } from '../subjects.js'
+import ThemeToggle from './ThemeToggle.jsx'
 import Logo from './Logo.jsx'
 import SubjectIcon from './SubjectIcon.jsx'
 import SearchModal from './SearchModal.jsx'
@@ -75,6 +76,7 @@ export default function Navbar() {
               <SearchIcon size={18} /><span className="flex-1 truncate text-left">Search topics, programs, quizzes...</span>
               <kbd className="rounded border border-line bg-slate-50 px-1.5 py-0.5 text-[11px]">⌘ K</kbd>
             </button>
+            <ThemeToggle />
             <button type="button" aria-label="Search" onClick={() => setSearching(true)} className="grid size-10 place-items-center rounded-lg text-ink hover:bg-brand-50 md:hidden"><SearchIcon /></button>
             <button type="button" aria-label="Menu" aria-expanded={mobile} onClick={() => setMobile(!mobile)} className="grid size-10 place-items-center rounded-lg text-ink hover:bg-brand-50 lg:hidden">{mobile ? <CloseIcon /> : <MenuIcon />}</button>
           </div>
