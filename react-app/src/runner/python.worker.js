@@ -8,9 +8,21 @@ async function boot() {
   postMessage({ type: 'status', text: 'Loading Python (first run only, ~10 MB)…' })
   importScripts(PYODIDE + 'pyodide.js')
   pyodide = await self.loadPyodide({ indexURL: PYODIDE })
-  pyodide.setStdout({ batched: (s) => postMessage({ type: 'out', text: s + '\n' }) })
-  pyodide.setStderr({ batched: (s) => postMessage({ type: 'err', text: s + '\n' }) })
-  pyodide.setStdin({ stdin: () => (stdinLines.length ? stdinLines.shift() : undefined) })
+  // Unbuffered writers: text (including input() prompts without a newline) appears immediately and nothing is left over between runs.
+  const writer = (type) => {
+    const dec = new TextDecoder()
+    return { write: (buf) => { postMessage({ type, text: dec.decode(buf, { stream: true }) }); return buf.length }, isatty: false }
+  }
+  pyodide.setStdout(writer('out'))
+  pyodide.setStderr(writer('err'))
+  pyodide.setStdin({
+    stdin: () => {
+      if (!stdinLines.length) return undefined
+      const line = stdinLines.shift()
+      postMessage({ type: 'out', text: line + '\n' }) // show what was typed, like a terminal
+      return line
+    },
+  })
 }
 const ready = boot().catch((e) => { postMessage({ type: 'fatal', text: 'Could not load the Python engine. Check your internet connection and try again.\n' + e }) })
 
