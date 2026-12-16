@@ -25,6 +25,7 @@ const EXPLORE = [
   { label: 'Notes', to: '/notes' },
   { label: 'Programs', to: '/programs' },
   { label: 'Quizzes', to: '/quiz' },
+  { label: 'Playground', to: '/playground' },
 ]
 // About / Classes / Learning Resources: no pages exist yet, so nothing is shown.
 const ACADEMY = [] // e.g. { label: 'Classes', to: '/classes' }
