@@ -2,8 +2,9 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
-// base must match the GitHub Pages repo path: https://<user>.github.io/notes/
+// Vercel serves the site from the domain root ('/'); GitHub Pages serves it from '/notes/'.
+// Vercel sets VERCEL=1 during its builds, so the right base is picked automatically.
 export default defineConfig({
-  base: '/notes/',
+  base: process.env.VERCEL ? '/' : '/notes/',
   plugins: [react(), tailwindcss()],
 })

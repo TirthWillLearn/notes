@@ -19,5 +19,10 @@ npm run build    # outputs dist/
 1. Create `src/data/<slug>/theory.json`, `programs.json`, `quiz.json`
 2. Import them and add one entry in `src/subjects.js`
 
-## Deploying to GitHub Pages
-Build with `npm run build` and publish `react-app/dist` (a workflow using `actions/upload-pages-artifact` with `path: react-app/dist` after `npm ci && npm run build` in `react-app/`).
+## Deploying to Vercel
+1. Import the GitHub repository at vercel.com (Add New -> Project).
+2. Set **Root Directory** to `react-app` (Framework Preset: Vite, build `npm run build`, output `dist`).
+3. Deploy. Every push to the connected branch redeploys automatically.
+
+`vite.config.js` serves the site from `/` on Vercel (it sets `VERCEL=1`) and from `/notes/` elsewhere.
+`vercel.json` rewrites every path to `index.html` so deep links such as `/python/theory/loops` work on reload.
