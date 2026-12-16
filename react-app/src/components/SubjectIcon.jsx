@@ -19,7 +19,7 @@ const MARKS = { python: mark(siPython), mysql: mark(siMysql), php: mark(siPhp), 
 export default function SubjectIcon({ subject, size = 44 }) {
   const inner = Math.round(size * (subject.slug === 'mysql' ? 0.8 : 0.64))
   return (
-    <span className="grid shrink-0 place-items-center rounded-xl border border-[#e6f0fd] bg-[#f3f8ff] transition-transform duration-200 group-hover:scale-105" style={{ width: size, height: size }} aria-hidden="true">
+    <span className="grid shrink-0 place-items-center rounded-[10px] border border-[#e6f0fd] bg-[#f3f8ff]" style={{ width: size, height: size }} aria-hidden="true">
       <span style={{ width: inner, height: inner }}>{MARKS[subject.slug]}</span>
     </span>
   )

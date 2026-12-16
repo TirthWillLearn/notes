@@ -5,13 +5,14 @@ import Breadcrumbs from '../components/Breadcrumbs.jsx'
 import { getSubject } from '../subjects.js'
 import { usePageMeta, subjectStats } from '../usePageMeta.js'
 import { META } from '../seoText.js'
+import { ClockIcon, TrophyIcon } from '../components/icons.jsx'
 
 const SECONDS = 30
 const PASS = 60 // pass mark (%) for the final test
 const LEVEL_LABEL = { easy: 'Easy', medium: 'Medium', hard: 'Hard', all: 'All questions', final: 'Final test' }
 const shuffle = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
 const LABELS = ['A', 'B', 'C', 'D']
-const btn = 'rounded-lg bg-brand-600 px-7 py-[13px] font-sans text-[15px] font-bold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-[#c7cad1]'
+const btn = 'btn btn-primary'
 
 function QuizRunner({ subject, questions, mode, onRestart, onMenu }) {
   const exam = mode === 'final'
@@ -82,15 +83,14 @@ function QuizRunner({ subject, questions, mode, onRestart, onMenu }) {
   if (screen === 'result') {
     return (
       <div className="text-center">
-        <div className="mb-2.5 text-5xl">{exam ? (passed ? '🏆' : '📘') : '🎉'}</div>
-        <h2 className="mb-3 text-2xl font-bold text-ink">{exam ? (passed ? 'Congratulations, you passed!' : 'Not passed yet') : 'Quiz Completed!'}</h2>
+                <h2 className="mb-3 text-2xl font-bold text-ink">{exam ? (passed ? 'Congratulations, you passed!' : 'Not passed yet') : 'Quiz Completed!'}</h2>
         <div className="mb-1.5 text-lg text-slate-700">You got {score} out of {questions.length} correct!</div>
         <div className="my-[15px] mb-[10px] text-[34px] sm:text-[42px] font-bold text-brand-600">{pct}%</div>
         {exam && <p className="mx-auto mb-6 max-w-md text-sm text-muted">{passed ? `The pass mark is ${PASS}%. Well done!` : `The pass mark is ${PASS}%. Review your answers, then try again.`}</p>}
         <div className="flex flex-wrap justify-center gap-2.5">
           <button type="button" className={btn} onClick={restart}>Try Again</button>
-          <button type="button" className={`${btn} !bg-gray-500 hover:!bg-gray-600`} onClick={() => setScreen('review')}>Review Answers</button>
-          <button type="button" className={`${btn} !border !border-line !bg-transparent !text-brand-600 hover:!bg-brand-50`} onClick={onMenu}>Choose another level</button>
+          <button type="button" className="btn btn-secondary" onClick={() => setScreen('review')}>Review Answers</button>
+          <button type="button" className="btn btn-text" onClick={onMenu}>Choose another level</button>
         </div>
       </div>
     )
@@ -116,7 +116,7 @@ function QuizRunner({ subject, questions, mode, onRestart, onMenu }) {
                   </div>
                 )
               })}
-              {ua === -1 && <div className="py-1 text-sm text-red-600">⏱ Time ran out</div>}
+              {ua === -1 && <div className="py-1 text-sm text-red-600">Time ran out</div>}
               {rq.explanation && <p className="mt-2.5 rounded-md border-l-4 border-gold-500 bg-brand-50 px-3 py-2 text-sm leading-relaxed text-slate-700"><strong className="text-brand-600">Why: </strong>{rq.explanation}</p>}
             </div>
           )
@@ -131,12 +131,12 @@ function QuizRunner({ subject, questions, mode, onRestart, onMenu }) {
     <div>
       <div className="mb-5">
         <div className="mb-3 flex items-center justify-between text-xs font-semibold">
-          <button type="button" onClick={onMenu} className="text-brand-600 hover:underline">← Change level</button>
-          <span className={`rounded-full px-2.5 py-0.5 ${exam ? 'bg-gold-100 text-brand-900' : 'bg-brand-100 text-brand-700'}`}>{LEVEL_LABEL[mode]}</span>
+          <button type="button" onClick={onMenu} className="btn btn-text btn-sm">Change level</button>
+          <span className="text-xs font-semibold uppercase tracking-wide text-brand-700">{LEVEL_LABEL[mode]}</span>
         </div>
         <div className="mb-2 flex justify-between text-sm font-bold text-muted">
           <span>Question {idx + 1} of {questions.length}</span>
-          <span className={`inline-flex items-center gap-1 ${timeLeft <= 10 ? 'text-red-600' : 'text-brand-600'}`}>⏱ {Math.max(timeLeft, 0)}s</span>
+          <span className={`inline-flex items-center gap-1 ${timeLeft <= 10 ? 'text-red-600' : 'text-brand-600'}`}><ClockIcon size={14} />{Math.max(timeLeft, 0)}s</span>
           {exam ? <span>Answered: {answers.length}</span> : <span>Score: {score}</span>}
         </div>
         <div className="h-2 w-full overflow-hidden rounded-[5px] bg-brand-100">
@@ -188,17 +188,17 @@ function QuizMenu({ subject, onStart }) {
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {MODES.filter((m) => count(m.id) > 0).map((m) => (
           <button key={m.id} type="button" onClick={() => onStart(m.id)}
-            className="rounded-xl border border-line bg-white p-4 text-left shadow-card transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-pop">
-            <div className="flex items-baseline justify-between"><span className={`text-lg font-extrabold ${m.tone}`}>{m.title}</span><span className="text-xs font-semibold text-muted">{count(m.id)} questions</span></div>
+            className="card card-link p-4 text-left">
+            <div className="flex items-baseline justify-between"><span className={`text-lg font-bold ${m.tone}`}>{m.title}</span><span className="text-xs font-semibold text-muted">{count(m.id)} questions</span></div>
             <p className="mt-1.5 text-sm text-slate-600">{m.desc}</p>
           </button>
         ))}
       </div>
       <button type="button" onClick={() => onStart('final')}
-        className="mt-3 flex w-full items-center gap-4 rounded-xl border-2 border-gold-500 bg-gold-100 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-pop">
-        <span className="text-3xl" aria-hidden="true">🏆</span>
+        className="card card-link mt-3 flex w-full items-center gap-4 border-l-4 !border-l-gold-500 p-4 text-left">
+        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-gold-100 text-ink" aria-hidden="true"><TrophyIcon size={20} /></span>
         <span className="min-w-0 flex-1">
-          <span className="block text-lg font-extrabold text-brand-900">Final Test</span>
+          <span className="block text-lg font-bold text-brand-900">Final Test</span>
           <span className="mt-0.5 block text-sm text-slate-700">All {total} questions in a random order, with no hints until the end. Score {PASS}% or more to pass.</span>
         </span>
       </button>
@@ -227,10 +227,10 @@ export default function Quiz() {
       <main className="mx-auto max-w-[760px] px-4 pb-6 sm:px-6">
         <Breadcrumbs items={[{ label: s.name, to: `/${s.slug}` }, { label: 'Quiz' }]} />
         <div className="mb-6 text-center">
-          <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{s.name} Quiz</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{s.name} Quiz</h1>
           <p className="mt-2 text-muted">Practise by level or take the final test. {s.quiz.length} multiple choice questions, 30 seconds each.</p>
         </div>
-        <div className="rounded-xl border border-line bg-white p-5 shadow-card sm:p-8">
+        <div className="card p-5 sm:p-8">
           <QuizFlow key={s.slug} subject={s} />
         </div>
       </main>

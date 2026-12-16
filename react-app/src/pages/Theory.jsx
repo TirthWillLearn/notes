@@ -41,7 +41,7 @@ function OnThisPage({ headings }) {
   }, [headings])
   if (!headings.length) return null
   return (
-    <div className="rounded-xl border border-line bg-white p-4 shadow-card">
+    <div className="card p-4">
       <div className="mb-3 font-bold text-ink">On This Page</div>
       <ul className="relative space-y-0.5 border-l border-line">
         {headings.map((h) => (
@@ -88,18 +88,18 @@ export default function Theory() {
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
         <div className="flex items-center justify-between">
           <Breadcrumbs items={[{ label: s.name, to: `/${slug}` }, { label: 'Theory', to: `/${slug}/theory` }, { label: topic.label.trim() }]} />
-          <button type="button" onClick={() => setDrawer(true)} className="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-1.5 text-sm font-semibold text-brand-700 lg:hidden"><ListIcon size={16} />Topics</button>
+          <button type="button" onClick={() => setDrawer(true)} className="btn btn-secondary btn-sm lg:hidden"><ListIcon size={16} />Topics</button>
         </div>
         <div className="grid items-start gap-6 pb-6 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_260px]">
           {drawer && <div className="fixed inset-0 z-[1500] bg-ink/40 lg:hidden" onClick={() => setDrawer(false)} />}
           <aside className={`${drawer ? 'fixed inset-y-0 left-0 z-[1600] w-[300px] bg-white p-3 shadow-pop' : 'hidden'} lg:sticky lg:top-20 lg:z-0 lg:block lg:max-h-[calc(100vh-6rem)] lg:w-auto lg:bg-transparent lg:p-0 lg:shadow-none`}>
-            {drawer && <button type="button" onClick={() => setDrawer(false)} aria-label="Close topics" className="mb-2 ml-auto grid size-9 place-items-center rounded-lg hover:bg-brand-50 lg:hidden"><CloseIcon /></button>}
+            {drawer && <button type="button" onClick={() => setDrawer(false)} aria-label="Close topics" className="btn-icon btn-sm mb-2 ml-auto lg:hidden"><CloseIcon /></button>}
             <div className={drawer ? 'max-h-[calc(100vh-5rem)] overflow-y-auto' : 'max-h-[inherit] overflow-y-auto'}>
               <ListSidebar title={`${s.name} Theory`} subtitle={`${topics.length} topics`} items={items} onNavigate={() => setDrawer(false)} />
             </div>
           </aside>
 
-          <article className="min-w-0 rounded-xl border border-line bg-white p-5 shadow-card sm:p-8">
+          <article className="card min-w-0 p-5 sm:p-8">
             <MatchBar words={words} onClear={() => setParams({}, { replace: true })} />
             <div className="theory-content">
               {data.segments.map((seg, i) => seg.t === 'code'
@@ -110,14 +110,14 @@ export default function Theory() {
           </article>
 
           <aside className="hidden space-y-4 xl:sticky xl:top-20 xl:block">
-            <div className="rounded-xl border border-line bg-white p-4 shadow-card">
-              <div className="flex items-center justify-between"><span className="font-bold text-ink">Your Progress</span><span className="text-sm font-bold text-brand-600">{done}% Complete</span></div>
+            <div className="card p-4">
+              <div className="flex items-center justify-between"><span className="font-semibold text-ink">Your progress</span><span className="text-sm font-semibold text-brand-600">{done}% Complete</span></div>
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-brand-100"><div className="h-full rounded-full bg-brand-600" style={{ width: `${done}%` }} /></div>
               <p className="mt-2 text-xs text-muted">Topics you have opened, saved in this browser.</p>
             </div>
             <OnThisPage headings={data.headings} />
-            <div className="rounded-xl border border-line bg-white p-4 text-sm shadow-card">
-              <div className="mb-2 font-bold text-ink">In This Topic</div>
+            <div className="card p-4 text-sm">
+              <div className="mb-2 font-semibold text-ink">In this topic</div>
               <div className="flex justify-between py-1 text-slate-600"><span>Sections</span><span className="font-semibold text-ink">{data.headings.length}</span></div>
               <div className="flex justify-between py-1 text-slate-600"><span>Code examples</span><span className="font-semibold text-ink">{data.codes}</span></div>
             </div>

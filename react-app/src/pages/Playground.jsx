@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Runner from '../components/Runner.jsx'
 import HtmlRunner from '../components/HtmlRunner.jsx'
-import { TerminalIcon } from '../components/icons.jsx'
 import { usePageMeta } from '../usePageMeta.js'
 import { META } from '../seoText.js'
 
@@ -25,18 +24,16 @@ export default function Playground() {
 
   return (
     <main className="mx-auto max-w-[1100px] px-4 pb-14 pt-8 sm:px-6">
-      <div className="flex items-start gap-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><TerminalIcon size={24} /></span>
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Code Playground</h1>
-          <p className="mt-1 text-muted">Write and run Python, JavaScript or HTML and CSS right here in your browser. Nothing is installed and nothing is sent to a server.</p>
-        </div>
-      </div>
+      <header>
+        <p className="eyebrow">Run code in your browser</p>
+        <h1 className="page-title mt-2">Code Playground</h1>
+        <p className="page-lead">Write and run Python, JavaScript or HTML and CSS right here. Nothing is installed and nothing is sent to a server.</p>
+      </header>
 
-      <div role="tablist" aria-label="Language" className="mt-6 inline-flex rounded-lg border border-line bg-brand-50/50 p-1">
+      <div role="tablist" aria-label="Language" className="mt-6 inline-flex rounded-lg border border-line bg-white p-1">
         {Object.entries(LANGS).map(([k, v]) => (
           <button key={k} role="tab" aria-selected={k === lang} onClick={() => setParams({ lang: k }, { replace: true })}
-            className={`rounded-md px-4 py-1.5 text-sm font-semibold transition ${k === lang ? 'bg-white text-brand-700 shadow-card' : 'text-muted hover:text-ink'}`}>{v.label}</button>
+            className={`rounded-md px-4 py-1.5 text-sm font-medium transition ${k === lang ? 'bg-brand-600 text-white' : 'text-slate-600 hover:bg-brand-50 hover:text-ink'}`}>{v.label}</button>
         ))}
       </div>
 
@@ -47,9 +44,9 @@ export default function Playground() {
       </div>
 
       <div className="mt-6 grid gap-3 text-sm text-slate-600 sm:grid-cols-3">
-        <p className="rounded-lg border border-line bg-white p-4"><strong className="text-ink">Saved for you.</strong> Your code is kept in this browser, so it's still here next time.</p>
-        <p className="rounded-lg border border-line bg-white p-4"><strong className="text-ink">Safe to experiment.</strong> Stuck in a loop? Press Stop. Programs also stop on their own after 20 seconds.</p>
-        <p className="rounded-lg border border-line bg-white p-4"><strong className="text-ink">Try the examples.</strong> Every Python, JavaScript and HTML example in the <Link to="/python/theory" className="font-semibold text-brand-700 hover:underline">notes</Link> has a Try it button.</p>
+        <p className="card p-4"><strong className="text-ink">Saved for you.</strong> Your code is kept in this browser, so it's still here next time.</p>
+        <p className="card p-4"><strong className="text-ink">Safe to experiment.</strong> Stuck in a loop? Press Stop. Programs also stop on their own after 20 seconds.</p>
+        <p className="card p-4"><strong className="text-ink">Try the examples.</strong> Every Python, JavaScript and HTML example in the <Link to="/python/theory" className="font-semibold text-brand-700 hover:underline">notes</Link> has a Try it button.</p>
       </div>
       <p className="mt-4 text-xs text-muted">Java, PHP and SQL can't run in a browser without a server, so those examples are read-only.</p>
     </main>
