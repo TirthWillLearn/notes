@@ -67,26 +67,28 @@ const FLOW = [
 export default function Home() {
   return (
     <main>
-      <section className="bg-gradient-to-b from-brand-50 to-white">
-        <div className="mx-auto grid max-w-[1400px] items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-16">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-medium text-ink shadow-card"><span className="size-2 rounded-full bg-gold-500" />Free Learning for Everyone</span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[56px]">Learn. Practice. <span className="text-brand-600">Build.</span></h1>
+      <section className="hero-bg relative overflow-hidden">
+        <div className="dot-grid pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto grid max-w-[1400px] items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-14">
+          <div className="rise">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-white px-3 py-1.5 text-sm font-medium text-ink shadow-card"><span className="size-2 rounded-full bg-gold-500" />Free Learning for Everyone</span>
+            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-brand-900 sm:text-5xl lg:text-[56px]">Learn. Practice. <span className="bg-gradient-to-r from-brand-600 to-brand-500 bg-clip-text text-transparent">Build.</span></h1>
             <p className="mt-4 max-w-lg text-lg leading-relaxed text-slate-600">Structured computer science notes, programs and quizzes for students — simple, practical and easy to follow.</p>
             <div className="mt-7"><HeroSearch /></div>
           </div>
-          <div className="hidden justify-center lg:flex"><HeroArt /></div>
+          <div className="rise hidden justify-center lg:flex" style={{ animationDelay: '.15s' }}><HeroArt /></div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1400px] px-4 pt-6 sm:px-6">
+      <section className="mx-auto max-w-[1400px] px-4 pt-14 sm:px-6">
         <div className="mb-5 flex items-end justify-between">
-          <h2 className="text-2xl font-extrabold tracking-tight text-ink">Explore Subjects</h2>
+          <div><span className="text-xs font-bold uppercase tracking-[0.16em] text-gold-500">Library</span><h2 className="mt-1 text-2xl font-extrabold tracking-tight text-ink">Explore Subjects</h2></div>
           <Link to="/notes" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">View All Subjects <ArrowRight size={16} /></Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {subjects.map((s) => (
-            <Link key={s.slug} to={`/${s.slug}`} className="group flex flex-col rounded-xl border border-line bg-white p-5 shadow-card transition hover:-translate-y-1 hover:border-brand-200 hover:shadow-pop">
+          {subjects.map((s, i) => (
+            <Link key={s.slug} to={`/${s.slug}`} style={{ animationDelay: `${i * 70}ms` }} className="rise group relative flex flex-col overflow-hidden rounded-xl border border-line bg-white p-5 shadow-card transition duration-200 hover:-translate-y-1 hover:border-brand-200 hover:shadow-pop">
+              <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-brand-500 to-gold-500 transition-transform duration-300 group-hover:scale-x-100" />
               <div className="flex items-center gap-3.5">
                 <SubjectIcon subject={s} size={48} />
                 <div><div className="font-bold text-ink">{s.name}</div><div className="text-sm text-muted">{s.theory.topics.length} Topics</div></div>
@@ -100,26 +102,29 @@ export default function Home() {
 
       <section className="mx-auto max-w-[1400px] px-4 pt-16 sm:px-6">
         <div className="text-center">
-          <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">A Complete Learning Flow</h2>
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-gold-500">How it works</span>
+          <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">A Complete Learning Flow</h2>
           <p className="mx-auto mt-2 max-w-xl text-slate-600">Each subject is organized into three sections to help you learn, practice and test your knowledge.</p>
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {FLOW.map(({ Icon, title, text, to }) => (
-            <Link key={title} to={`/${to === 'theory' ? 'notes' : to}`} className="group flex items-start gap-4 rounded-xl border border-line bg-white p-6 shadow-card transition hover:border-brand-200 hover:shadow-pop">
-              <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600"><Icon size={26} /></span>
-              <span><span className="block text-lg font-bold text-ink">{title}</span><span className="mt-1 block text-sm leading-relaxed text-slate-600">{text}</span></span>
+          {FLOW.map(({ Icon, title, text, to }, i) => (
+            <Link key={title} to={`/${to === 'theory' ? 'notes' : to}`} className="group relative flex items-start gap-4 overflow-hidden rounded-xl border border-line bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:border-brand-200 hover:shadow-pop">
+              <span className="absolute right-4 top-3 text-5xl font-black text-brand-50 transition group-hover:text-gold-100">0{i + 1}</span>
+              <span className="relative grid size-14 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white"><Icon size={26} /></span>
+              <span className="relative"><span className="block text-lg font-bold text-ink">{title}</span><span className="mt-1 block text-sm leading-relaxed text-slate-600">{text}</span></span>
             </Link>
           ))}
         </div>
       </section>
 
       <section className="mx-auto max-w-[1400px] px-4 pt-14 sm:px-6">
-        <div className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-gradient-to-r from-brand-900 to-brand-700 px-7 py-8 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-4">
+        <div className="relative flex flex-col items-start justify-between gap-5 overflow-hidden rounded-2xl bg-gradient-to-r from-brand-900 via-brand-700 to-brand-600 px-7 py-8 sm:flex-row sm:items-center">
+          <div className="pointer-events-none absolute -right-10 -top-16 size-56 rounded-full bg-gold-500/20 blur-2xl" />
+          <div className="relative flex items-center gap-4">
             <span className="hidden size-14 place-items-center rounded-xl bg-white/10 text-gold-400 sm:grid"><CodeIcon size={28} /></span>
             <div><h2 className="text-xl font-bold text-white sm:text-2xl">Start Learning Now</h2><p className="mt-1 text-sm text-white/80">Choose a subject and explore theory, programs and quizzes — all in one place.</p></div>
           </div>
-          <Link to="/notes" className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-gold-500 px-5 py-3 font-bold text-brand-900 transition hover:bg-gold-400">Browse Subjects <ArrowRight size={18} /></Link>
+          <Link to="/notes" className="relative inline-flex shrink-0 items-center gap-2 rounded-lg bg-gold-500 px-5 py-3 font-bold text-brand-900 shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-gold-400">Browse Subjects <ArrowRight size={18} /></Link>
         </div>
       </section>
     </main>

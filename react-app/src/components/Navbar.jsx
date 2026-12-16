@@ -41,11 +41,17 @@ function SubjectsDropdown({ active }) {
 export default function Navbar() {
   const [mobile, setMobile] = useState(false)
   const [searching, setSearching] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
   const first = pathname.split('/')[1]
   const subjectActive = subjects.some((s) => s.slug === first)
 
   useEffect(() => { setMobile(false) }, [pathname])
+  useEffect(() => {
+    const h = () => setScrolled(window.scrollY > 6)
+    h(); window.addEventListener('scroll', h, { passive: true })
+    return () => window.removeEventListener('scroll', h)
+  }, [])
   useEffect(() => {
     const h = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearching(true) } }
     window.addEventListener('keydown', h)
@@ -54,8 +60,9 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-[1000] border-b border-line bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-4 px-4 sm:px-6">
+      <header className={`sticky top-0 z-[1000] border-b bg-white/90 backdrop-blur-md transition-shadow ${scrolled ? 'border-line shadow-[0_6px_24px_rgba(18,74,145,0.08)]' : 'border-transparent'}`}>
+        <div className="h-[3px] bg-gradient-to-r from-brand-700 via-brand-500 to-gold-500" />
+        <div className="mx-auto flex h-[61px] max-w-[1400px] items-center gap-4 px-4 sm:px-6">
           <Logo />
           <span className="mx-2 hidden h-9 w-px bg-line lg:block" />
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
@@ -64,8 +71,8 @@ export default function Navbar() {
             {RESERVED.map((r) => <NavLink key={r} to={`/${r}`} className={({ isActive }) => tab(isActive)}>{r[0].toUpperCase() + r.slice(1)}</NavLink>)}
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <button type="button" onClick={() => setSearching(true)} className="hidden h-10 w-72 items-center gap-2.5 rounded-xl border border-line bg-white px-3 text-sm text-muted transition hover:border-brand-200 hover:shadow-card md:flex xl:w-80">
-              <SearchIcon size={18} /><span className="flex-1 text-left">Search topics, programs, quizzes...</span>
+            <button type="button" onClick={() => setSearching(true)} className="hidden h-10 w-64 items-center gap-2.5 whitespace-nowrap rounded-xl border border-line bg-white px-3 text-sm text-muted transition hover:border-brand-200 hover:shadow-card md:flex xl:w-80 2xl:w-96">
+              <SearchIcon size={18} /><span className="flex-1 truncate text-left">Search topics, programs, quizzes...</span>
               <kbd className="rounded border border-line bg-slate-50 px-1.5 py-0.5 text-[11px]">⌘ K</kbd>
             </button>
             <button type="button" aria-label="Search" onClick={() => setSearching(true)} className="grid size-10 place-items-center rounded-lg text-ink hover:bg-brand-50 md:hidden"><SearchIcon /></button>

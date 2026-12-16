@@ -17,7 +17,7 @@ const javaCup = (
 const MARKS = { python: mark(siPython), mysql: mark(siMysql), php: mark(siPhp), java: javaCup, advjava: javaCup }
 
 export default function SubjectIcon({ subject, size = 44 }) {
-  const inner = Math.round(size * 0.64)
+  const inner = Math.round(size * (subject.slug === 'mysql' ? 0.8 : 0.64))
   return (
     <span className="grid shrink-0 place-items-center rounded-xl border border-brand-100 bg-brand-50 transition-transform duration-200 group-hover:scale-105" style={{ width: size, height: size }} aria-hidden="true">
       <span style={{ width: inner, height: inner }}>{MARKS[subject.slug]}</span>
