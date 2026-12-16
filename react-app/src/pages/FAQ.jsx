@@ -18,7 +18,7 @@ export default function FAQ() {
   usePageMeta({ ...META.faq(), jsonLd })
 
   return (
-    <main className="bg-gradient-to-b from-brand-50 via-[var(--surface)] to-[var(--surface)] pb-4">
+    <main className="pb-4">
       <div className="mx-auto max-w-[860px] px-4 sm:px-6">
         <Breadcrumbs items={[{ label: 'FAQ' }]} />
         <PageHero label="FAQ" title="Frequently Asked" accent="Questions" text="Quick answers about the study material, the quizzes and the code playground, and about visiting the academy." />

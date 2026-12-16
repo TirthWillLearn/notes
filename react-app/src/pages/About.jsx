@@ -32,7 +32,7 @@ export default function About() {
     [sum((s) => s.quiz.length), 'Quiz questions'],
   ]
   return (
-    <main className="bg-gradient-to-b from-brand-50 via-[var(--surface)] to-[var(--surface)] pb-4">
+    <main className="pb-4">
       <div className="mx-auto max-w-[1100px] px-4 sm:px-6">
         <Breadcrumbs items={[{ label: 'About' }]} />
         <PageHero label="About us" title="About" accent="Cursor Computers Academy"
