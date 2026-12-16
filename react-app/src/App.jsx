@@ -8,6 +8,7 @@ import SubjectIndex from './pages/SubjectIndex.jsx'
 import Theory from './pages/Theory.jsx'
 import Programs from './pages/Programs.jsx'
 import Quiz from './pages/Quiz.jsx'
+import Playground from './pages/Playground.jsx'
 
 function ScrollTop() {
   const { pathname } = useLocation()
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/notes" element={<SectionPicker kind="notes" />} />
         <Route path="/programs" element={<SectionPicker kind="programs" />} />
         <Route path="/quiz" element={<SectionPicker kind="quiz" />} />
+        <Route path="/playground" element={<Playground />} />
         <Route path="/:slug" element={<SubjectIndex />} />
         <Route path="/:slug/theory/:topicId?" element={<Theory />} />
         <Route path="/:slug/programs/:num?" element={<Programs />} />

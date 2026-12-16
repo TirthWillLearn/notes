@@ -6,7 +6,7 @@ import SubjectIcon from './SubjectIcon.jsx'
 import SearchModal from './SearchModal.jsx'
 import { ChevronDown, ChevronRight, CloseIcon, MenuIcon, SearchIcon } from './icons.jsx'
 
-const RESERVED = ['notes', 'programs', 'quiz']
+const RESERVED = ['notes', 'programs', 'quiz', 'playground']
 const tab = (active) => `rounded-lg px-3.5 py-2 text-[15px] font-semibold transition ${active ? 'bg-brand-100 text-brand-700' : 'text-ink hover:bg-brand-50 hover:text-brand-600'}`
 
 function SubjectsDropdown({ active }) {
@@ -81,7 +81,7 @@ export default function Navbar() {
         </div>
         {mobile && (
           <nav className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-line bg-white px-4 pb-4 pt-2 lg:hidden" aria-label="Mobile">
-            {[['/', 'Home'], ['/notes', 'Notes'], ['/programs', 'Programs'], ['/quiz', 'Quiz']].map(([to, l]) => (
+            {[['/', 'Home'], ['/notes', 'Notes'], ['/programs', 'Programs'], ['/quiz', 'Quiz'], ['/playground', 'Playground']].map(([to, l]) => (
               <Link key={to} to={to} className="block rounded-lg px-3 py-3 font-semibold text-ink hover:bg-brand-50">{l}</Link>
             ))}
             <div className="mt-2 px-3 pb-1 text-xs font-bold uppercase tracking-wider text-muted">Subjects</div>
