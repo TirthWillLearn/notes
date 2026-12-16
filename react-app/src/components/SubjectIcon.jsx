@@ -1,10 +1,26 @@
+import { siMysql, siPhp, siPython } from 'simple-icons'
+
+const mark = (icon) => (
+  <svg viewBox="0 0 24 24" className="size-full" aria-hidden="true"><path d={icon.path} fill={`#${icon.hex}`} /></svg>
+)
+
+// Simple coffee-cup mark for the Java subjects (the Java logo is not in simple-icons).
+const javaCup = (
+  <svg viewBox="0 0 24 24" className="size-full" aria-hidden="true">
+    <path d="M9.5 2.5c2 1.8-1.6 3-.2 4.8M13 1.5c2.2 2-1.8 3.2-.2 5.4" stroke="#E76F00" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+    <path d="M5 9h11v4.5A4.5 4.5 0 0 1 11.500 18h-2A4.500 4.500 0 0 1 5 13.500Z" fill="#5382A1" />
+    <path d="M16 10.200h1.200a2.300 2.300 0 0 1 0 4.600H15.500" stroke="#5382A1" strokeWidth="1.500" fill="none" />
+    <path d="M4 20.500h13" stroke="#E76F00" strokeWidth="1.500" strokeLinecap="round" />
+  </svg>
+)
+
+const MARKS = { python: mark(siPython), mysql: mark(siMysql), php: mark(siPhp), java: javaCup, advjava: javaCup }
+
 export default function SubjectIcon({ subject, size = 44 }) {
+  const inner = Math.round(size * 0.64)
   return (
-    <span
-      className="grid shrink-0 place-items-center rounded-xl border border-brand-100 bg-brand-50 font-extrabold tracking-tight text-brand-600"
-      style={{ width: size, height: size, fontSize: size * (subject.short.length > 2 ? 0.3 : 0.4) }}
-    >
-      {subject.short}
+    <span className="grid shrink-0 place-items-center rounded-xl border border-brand-100 bg-brand-50 transition-transform duration-200 group-hover:scale-105" style={{ width: size, height: size }} aria-hidden="true">
+      <span style={{ width: inner, height: inner }}>{MARKS[subject.slug]}</span>
     </span>
   )
 }

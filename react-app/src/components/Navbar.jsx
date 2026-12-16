@@ -7,7 +7,7 @@ import SearchModal from './SearchModal.jsx'
 import { ChevronDown, ChevronRight, CloseIcon, MenuIcon, SearchIcon } from './icons.jsx'
 
 const RESERVED = ['notes', 'programs', 'quiz']
-const tab = (active) => `rounded-lg px-3.5 py-2 text-[15px] font-semibold transition ${active ? 'bg-brand-50 text-brand-600' : 'text-ink hover:bg-brand-50 hover:text-brand-600'}`
+const tab = (active) => `rounded-lg px-3.5 py-2 text-[15px] font-semibold transition ${active ? 'bg-brand-100 text-brand-700' : 'text-ink hover:bg-brand-50 hover:text-brand-600'}`
 
 function SubjectsDropdown({ active }) {
   const [open, setOpen] = useState(false)
