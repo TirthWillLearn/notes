@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { getSubject } from '../subjects.js'
 import CodeBlock from '../components/CodeBlock.jsx'
 import SubjectHeader from '../components/SubjectHeader.jsx'
@@ -12,6 +12,8 @@ import { highlightHtml, wordsFrom } from '../components/Highlight.jsx'
 import { CloseIcon, ListIcon } from '../components/icons.jsx'
 import { usePageMeta, subjectStats } from '../usePageMeta.js'
 import { META } from '../seoText.js'
+
+const ChallengePanel = lazy(() => import('../components/ChallengePanel.jsx')) // loads the SQL engine only when a challenge opens
 
 // Give every <h2> an id (for "On this page") and collect them.
 function prepare(topic, words) {
@@ -55,7 +57,7 @@ function OnThisPage({ headings }) {
   )
 }
 
-export default function Theory() {
+export default function Theory({ challenge = false }) {
   const { slug, topicId } = useParams()
   const s = getSubject(slug)
   const [drawer, setDrawer] = useState(false)
@@ -77,9 +79,18 @@ export default function Theory() {
   usePageMeta(!s ? META.home() : topicId && topic ? META.topic(subjectStats(s), topic) : META.subjectNotes(subjectStats(s)))
   if (!s) return <Navigate to="/" replace />
   if (!topic) return <Navigate to={`/${slug}/theory`} replace />
+  const ch = s.challenges?.items[topic.id]
+  if (challenge && !ch) return <Navigate to={`/${slug}/theory/${topic.id}`} replace />
+  const topicUrl = `/${slug}/theory/${topic.id}`
 
   const link = (t) => ({ to: `/${slug}/theory/${t.id}`, label: t.label.trim() })
-  const items = topics.map((t) => ({ key: t.id, label: t.label.trim(), to: `/${slug}/theory/${t.id}`, active: t.id === topic.id, visited: visited.includes(t.id) }))
+  const items = topics.map((t) => {
+    const url = `/${slug}/theory/${t.id}`
+    const has = !!s.challenges?.items[t.id]
+    const on = t.id === topic.id
+    return { key: t.id, label: t.label.trim(), to: url, active: on, visited: visited.includes(t.id),
+      sub: has ? [{ label: 'Lesson', to: url, active: on && !challenge }, { label: 'Challenge', to: `${url}/challenge`, active: on && challenge, challenge: true }] : undefined }
+  })
   const done = Math.round((visited.filter((v) => topics.some((t) => t.id === v)).length / topics.length) * 100)
 
   return (
@@ -87,7 +98,7 @@ export default function Theory() {
       <SubjectHeader subject={s} />
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
         <div className="flex items-center justify-between">
-          <Breadcrumbs items={[{ label: s.name, to: `/${slug}` }, { label: 'Theory', to: `/${slug}/theory` }, { label: topic.label.trim() }]} />
+          <Breadcrumbs items={[{ label: s.name, to: `/${slug}` }, { label: 'Theory', to: `/${slug}/theory` }, challenge ? { label: topic.label.trim(), to: topicUrl } : { label: topic.label.trim() }, ...(challenge ? [{ label: 'Challenge' }] : [])]} />
           <button type="button" onClick={() => setDrawer(true)} className="btn btn-secondary btn-sm lg:hidden"><ListIcon size={16} />Topics</button>
         </div>
         <div className="grid items-start gap-6 pb-6 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_260px]">
@@ -99,6 +110,14 @@ export default function Theory() {
             </div>
           </aside>
 
+          {challenge ? (
+            <article className="card min-w-0 p-5 sm:p-8">
+              <Suspense fallback={<p className="text-sm text-muted">Loading the challenge…</p>}>
+                <ChallengePanel key={topic.id} topicLabel={`Challenge: ${topic.label.trim()}`} challenge={ch} db={s.challenges.db} />
+              </Suspense>
+              <PrevNext prev={{ to: topicUrl, label: `Back to the ${topic.label.trim()} lesson` }} next={idx < topics.length - 1 ? link(topics[idx + 1]) : null} />
+            </article>
+          ) : (
           <article className="card min-w-0 p-5 sm:p-8">
             <MatchBar words={words} onClear={() => setParams({}, { replace: true })} />
             <div className="theory-content">
@@ -106,10 +125,17 @@ export default function Theory() {
                 ? <CodeBlock key={topic.id + i} code={seg.code} lang={seg.lang} words={words} />
                 : <div key={topic.id + i} dangerouslySetInnerHTML={{ __html: seg.v }} />)}
             </div>
+            {ch && (
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-brand-50 px-5 py-4">
+                <div><div className="font-semibold text-ink">Test yourself</div><div className="text-sm text-muted">Write a short query for this topic and check it on sample tables.</div></div>
+                <Link to={`${topicUrl}/challenge`} className="btn btn-primary">Take the challenge</Link>
+              </div>
+            )}
             <PrevNext prev={idx > 0 ? link(topics[idx - 1]) : null} next={idx < topics.length - 1 ? link(topics[idx + 1]) : null} />
           </article>
+          )}
 
-          <aside className="hidden space-y-4 xl:sticky xl:top-20 xl:block">
+          <aside className={`${challenge ? 'hidden' : 'hidden xl:block'} space-y-4 xl:sticky xl:top-20`}>
             <div className="card p-4">
               <div className="flex items-center justify-between"><span className="font-semibold text-ink">Your progress</span><span className="text-sm font-semibold text-brand-600">{done}% Complete</span></div>
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-brand-100"><div className="h-full rounded-full bg-brand-600" style={{ width: `${done}%` }} /></div>

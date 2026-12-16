@@ -66,7 +66,7 @@ export default function Home() {
           <Link to="/notes" className="btn btn-text btn-sm">View all</Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {subjects.slice(0, 8).map((s) => <SubjectCard key={s.slug} subject={s} to={`/${s.slug}`} count={`${s.theory.topics.length} topics`} action="Open subject" />)}
+          {subjects.slice(0, 12).map((s) => <SubjectCard key={s.slug} subject={s} to={`/${s.slug}`} count={`${s.theory.topics.length} topics`} action="Open subject" />)}
         </div>
       </section>
 

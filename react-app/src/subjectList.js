@@ -9,4 +9,5 @@ export const SUBJECT_LIST = [
   { slug: 'html', nav: 'HTML', card: 'HTML', subtitle: 'HTML: the structure of web pages', name: 'HTML', short: 'H', description: 'Build web pages with headings, links, images, tables, forms and semantic layout.' },
   { slug: 'css', nav: 'CSS', card: 'CSS', subtitle: 'CSS: styling web pages', name: 'CSS', short: 'C', description: 'Style pages with colours, the box model, Flexbox, Grid, animations and responsive design.' },
   { slug: 'javascript', nav: 'JavaScript', card: 'JavaScript', subtitle: 'JavaScript: making pages interactive', name: 'JavaScript', short: 'JS', description: 'Variables, functions, arrays, objects, the DOM, events, promises and async code.' },
+  { slug: 'sql', nav: 'SQL', card: 'SQL', subtitle: 'SQL: working with data in any database', name: 'SQL', short: 'SQL', description: 'Query, filter, join and summarise data with standard SQL, with sample tables and results.' },
 ]

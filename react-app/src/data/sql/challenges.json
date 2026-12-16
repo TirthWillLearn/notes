@@ -1,0 +1,434 @@
+{
+ "db": "CREATE TABLE departments (dept_id INTEGER PRIMARY KEY, dept_name VARCHAR(30));\nINSERT INTO departments VALUES (1,'Sales'),(2,'HR'),(3,'IT'),(4,'Finance');\nCREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(50), dept_id INTEGER, salary INTEGER, city VARCHAR(30));\nINSERT INTO employees VALUES\n(1,'Rahul Sharma',3,55000,'Pune'),(2,'Priya Singh',2,42000,'Mumbai'),(3,'Aman Verma',3,60000,'Delhi'),\n(4,'Sneha Patil',1,38000,'Pune'),(5,'Karan Mehta',1,45000,'Mumbai'),(6,'Neha Joshi',3,72000,'Pune'),\n(7,'Vikram Rao',2,40000,'Delhi'),(8,'Anita Desai',1,52000,'Mumbai'),(9,'Rohan Gupta',3,48000,'Delhi'),\n(10,'Meera Nair',NULL,35000,'Pune');",
+ "items": {
+  "select": {
+   "steps": [
+    "Select the <code>name</code> and <code>city</code> columns from the <code>employees</code> table"
+   ],
+   "solution": "SELECT name, city FROM employees;"
+  },
+  "distinct": {
+   "steps": [
+    "Select the <code>city</code> column from the <code>employees</code> table",
+    "Return each city only once, with <code>DISTINCT</code>"
+   ],
+   "solution": "SELECT DISTINCT city FROM employees;"
+  },
+  "where": {
+   "steps": [
+    "Select the <code>name</code> and <code>salary</code> columns from the <code>employees</code> table",
+    "Keep only the employees whose <code>city</code> is <code>'Pune'</code>"
+   ],
+   "solution": "SELECT name, salary FROM employees WHERE city = 'Pune';"
+  },
+  "order-by": {
+   "steps": [
+    "Select the <code>name</code> and <code>salary</code> columns from the <code>employees</code> table",
+    "Sort the result by <code>salary</code>, highest first"
+   ],
+   "solution": "SELECT name, salary FROM employees ORDER BY salary DESC;"
+  },
+  "and-or-not": {
+   "steps": [
+    "Select the <code>name</code> column from the <code>employees</code> table",
+    "Keep the employees who live in <code>'Pune'</code> <code>AND</code> earn more than <code>40000</code>"
+   ],
+   "solution": "SELECT name FROM employees WHERE city = 'Pune' AND salary > 40000;"
+  },
+  "null-values": {
+   "steps": [
+    "Select the <code>name</code> column from the <code>employees</code> table",
+    "Keep only the employees that have no department (their <code>dept_id</code> is <code>NULL</code>)"
+   ],
+   "solution": "SELECT name FROM employees WHERE dept_id IS NULL;"
+  },
+  "limit": {
+   "steps": [
+    "Select the <code>name</code> and <code>salary</code> columns from the <code>employees</code> table",
+    "Sort by salary, highest first",
+    "Return only the first <code>3</code> rows with <code>LIMIT</code>"
+   ],
+   "solution": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 3;"
+  },
+  "aggregate": {
+   "steps": [
+    "From the <code>employees</code> table, return the highest and the lowest <code>salary</code> in one row",
+    "Use <code>MAX</code> and <code>MIN</code>"
+   ],
+   "solution": "SELECT MAX(salary), MIN(salary) FROM employees;"
+  },
+  "count": {
+   "steps": [
+    "Count how many rows the <code>employees</code> table has",
+    "Use <code>COUNT(*)</code>"
+   ],
+   "solution": "SELECT COUNT(*) FROM employees;"
+  },
+  "avg": {
+   "steps": [
+    "Return the average <code>salary</code> of the employees who live in <code>'Mumbai'</code>",
+    "Use <code>AVG</code> and a <code>WHERE</code> clause"
+   ],
+   "solution": "SELECT AVG(salary) FROM employees WHERE city = 'Mumbai';"
+  },
+  "like": {
+   "steps": [
+    "Select the <code>name</code> column from the <code>employees</code> table",
+    "Keep only the names that start with the letter <code>'A'</code>, using <code>LIKE</code>"
+   ],
+   "solution": "SELECT name FROM employees WHERE name LIKE 'A%';"
+  },
+  "in": {
+   "steps": [
+    "Select the <code>name</code> and <code>city</code> columns from the <code>employees</code> table",
+    "Keep only the employees whose <code>city</code> is <code>'Delhi'</code> or <code>'Mumbai'</code>, using <code>IN</code>"
+   ],
+   "solution": "SELECT name, city FROM employees WHERE city IN ('Delhi', 'Mumbai');"
+  },
+  "between": {
+   "steps": [
+    "Select the <code>name</code> and <code>salary</code> columns from the <code>employees</code> table",
+    "Keep the employees who earn between <code>40000</code> and <code>50000</code>, using <code>BETWEEN</code>"
+   ],
+   "solution": "SELECT name, salary FROM employees WHERE salary BETWEEN 40000 AND 50000;"
+  },
+  "aliases": {
+   "steps": [
+    "Select the <code>name</code> column from the <code>employees</code> table",
+    "Show it with the column name <code>employee_name</code>, using <code>AS</code>"
+   ],
+   "solution": "SELECT name AS employee_name FROM employees;"
+  },
+  "inner-join": {
+   "steps": [
+    "Select the employee <code>name</code> and the <code>dept_name</code> for every employee that has a department",
+    "Join <code>employees</code> and <code>departments</code> on <code>dept_id</code>, using <code>INNER JOIN</code>"
+   ],
+   "solution": "SELECT employees.name, departments.dept_name FROM employees INNER JOIN departments ON employees.dept_id = departments.dept_id;"
+  },
+  "left-join": {
+   "steps": [
+    "Select every department's <code>dept_name</code> together with the <code>name</code> of its employees",
+    "Keep departments that have no employees too, using <code>LEFT JOIN</code> from <code>departments</code>"
+   ],
+   "solution": "SELECT departments.dept_name, employees.name FROM departments LEFT JOIN employees ON departments.dept_id = employees.dept_id;"
+  },
+  "group-by": {
+   "steps": [
+    "From the <code>employees</code> table, return each <code>city</code> with the number of employees in it",
+    "Use <code>COUNT(*)</code> and <code>GROUP BY</code>"
+   ],
+   "solution": "SELECT city, COUNT(*) FROM employees GROUP BY city;"
+  },
+  "having": {
+   "steps": [
+    "From the <code>employees</code> table, return each <code>city</code> and its number of employees",
+    "Keep only the cities that have more than <code>2</code> employees, using <code>HAVING</code>"
+   ],
+   "solution": "SELECT city, COUNT(*) FROM employees GROUP BY city HAVING COUNT(*) > 2;"
+  },
+  "update": {
+   "steps": [
+    "Give everyone in the <code>'Pune'</code> city a salary of <code>50000</code>",
+    "Then select the <code>name</code> and <code>salary</code> of the employees from <code>'Pune'</code>"
+   ],
+   "solution": "UPDATE employees SET salary = 50000 WHERE city = 'Pune';\nSELECT name, salary FROM employees WHERE city = 'Pune';"
+  },
+  "delete": {
+   "steps": [
+    "Delete the employees whose <code>salary</code> is below <code>40000</code>",
+    "Then select all the <code>name</code> values that are left"
+   ],
+   "solution": "DELETE FROM employees WHERE salary < 40000;\nSELECT name FROM employees;"
+  },
+  "insert": {
+   "steps": [
+    "Insert a new employee into <code>employees</code>: id <code>11</code>, name <code>'Isha Kapoor'</code>, department <code>2</code>, salary <code>44000</code>, city <code>'Pune'</code>",
+    "Then select the <code>name</code> of the employees whose <code>emp_id</code> is <code>11</code>"
+   ],
+   "solution": "INSERT INTO employees VALUES (11, 'Isha Kapoor', 2, 44000, 'Pune');\nSELECT name FROM employees WHERE emp_id = 11;"
+  },
+  "intro": {
+   "steps": [
+    "Select every column from the <code>employees</code> table",
+    "Use the star: <code>SELECT *</code>"
+   ],
+   "solution": "SELECT * FROM employees;"
+  },
+  "syntax": {
+   "steps": [
+    "Select the <code>emp_id</code> and <code>name</code> columns from the <code>employees</code> table",
+    "End your statement with a semicolon"
+   ],
+   "solution": "SELECT emp_id, name FROM employees;"
+  },
+  "min": {
+   "steps": [
+    "Return the lowest <code>salary</code> in the <code>employees</code> table",
+    "Use <code>MIN</code>"
+   ],
+   "solution": "SELECT MIN(salary) FROM employees;"
+  },
+  "max": {
+   "steps": [
+    "Return the highest <code>salary</code> among the employees who live in <code>'Delhi'</code>",
+    "Use <code>MAX</code> and a <code>WHERE</code> clause"
+   ],
+   "solution": "SELECT MAX(salary) FROM employees WHERE city = 'Delhi';"
+  },
+  "sum": {
+   "steps": [
+    "Return the total <code>salary</code> paid to the employees of department <code>3</code>",
+    "Use <code>SUM</code>"
+   ],
+   "solution": "SELECT SUM(salary) FROM employees WHERE dept_id = 3;"
+  },
+  "wildcards": {
+   "steps": [
+    "Select the <code>name</code> column from the <code>employees</code> table",
+    "Keep the names whose second letter is <code>'a'</code>",
+    "Use <code>LIKE</code> with the <code>_</code> and <code>%</code> wildcards"
+   ],
+   "solution": "SELECT name FROM employees WHERE name LIKE '_a%';"
+  },
+  "union": {
+   "steps": [
+    "Return all the different <code>city</code> values from <code>employees</code> together with all the <code>dept_name</code> values from <code>departments</code>",
+    "Use <code>UNION</code> so that duplicates are removed"
+   ],
+   "solution": "SELECT city FROM employees UNION SELECT dept_name FROM departments;"
+  },
+  "union-all": {
+   "steps": [
+    "Return the <code>dept_id</code> column of <code>employees</code> and the <code>dept_id</code> column of <code>departments</code> in one list",
+    "Use <code>UNION ALL</code> so that duplicates are kept"
+   ],
+   "solution": "SELECT dept_id FROM employees UNION ALL SELECT dept_id FROM departments;"
+  },
+  "joins": {
+   "steps": [
+    "Select the employee <code>name</code> and the <code>dept_name</code> for the employees that work in the <code>'IT'</code> department",
+    "Join <code>employees</code> and <code>departments</code> on <code>dept_id</code>"
+   ],
+   "solution": "SELECT e.name, d.dept_name FROM employees e JOIN departments d ON e.dept_id = d.dept_id WHERE d.dept_name = 'IT';"
+  },
+  "right-join": {
+   "steps": [
+    "Select the employee <code>name</code> and the <code>dept_name</code>, and keep every department even if it has no employees",
+    "Use <code>RIGHT JOIN</code> from <code>employees</code> to <code>departments</code>"
+   ],
+   "solution": "SELECT employees.name, departments.dept_name FROM employees RIGHT JOIN departments ON employees.dept_id = departments.dept_id;"
+  },
+  "full-join": {
+   "steps": [
+    "Select the employee <code>name</code> and the <code>dept_name</code>, keeping the rows that have no match on either side",
+    "Use <code>FULL JOIN</code>"
+   ],
+   "solution": "SELECT employees.name, departments.dept_name FROM employees FULL JOIN departments ON employees.dept_id = departments.dept_id;"
+  },
+  "self-join": {
+   "steps": [
+    "Join <code>employees</code> to itself to list pairs of employees who live in <code>'Delhi'</code>",
+    "Return the two names, and use <code>a.emp_id < b.emp_id</code> so each pair appears only once"
+   ],
+   "solution": "SELECT a.name, b.name FROM employees a JOIN employees b ON a.city = b.city AND a.emp_id < b.emp_id WHERE a.city = 'Delhi';"
+  },
+  "exists": {
+   "steps": [
+    "Select the <code>dept_name</code> of the departments that have at least one employee",
+    "Use <code>EXISTS</code> with a subquery on <code>employees</code>"
+   ],
+   "solution": "SELECT dept_name FROM departments d WHERE EXISTS (SELECT 1 FROM employees e WHERE e.dept_id = d.dept_id);"
+  },
+  "any-all": {
+   "steps": [
+    "Select the <code>name</code> of the employees who earn more than every employee of department <code>2</code>",
+    "Compare <code>salary</code> with <code>(SELECT MAX(salary) ...)</code> (the same idea as <code>> ALL</code>)"
+   ],
+   "solution": "SELECT name FROM employees WHERE salary > (SELECT MAX(salary) FROM employees WHERE dept_id = 2);"
+  },
+  "select-into": {
+   "steps": [
+    "Create a new table <code>it_staff</code> that holds the <code>name</code> and <code>salary</code> of the employees of department <code>3</code>",
+    "Use <code>CREATE TABLE ... AS SELECT</code> (SQLite's version of <code>SELECT INTO</code>)",
+    "Then select everything from <code>it_staff</code>"
+   ],
+   "solution": "CREATE TABLE it_staff AS SELECT name, salary FROM employees WHERE dept_id = 3;\nSELECT * FROM it_staff;"
+  },
+  "insert-select": {
+   "steps": [
+    "Create a table <code>pune_staff</code> with the columns <code>name</code> and <code>salary</code>",
+    "Copy the employees who live in <code>'Pune'</code> into it, using <code>INSERT INTO ... SELECT</code>",
+    "Then select everything from <code>pune_staff</code>"
+   ],
+   "solution": "CREATE TABLE pune_staff (name VARCHAR(50), salary INTEGER);\nINSERT INTO pune_staff SELECT name, salary FROM employees WHERE city = 'Pune';\nSELECT * FROM pune_staff;"
+  },
+  "case": {
+   "steps": [
+    "Select the <code>name</code> of every employee and a second column <code>level</code>",
+    "<code>level</code> is <code>'High'</code> when the salary is <code>50000</code> or more, otherwise <code>'Normal'</code>",
+    "Use <code>CASE</code>"
+   ],
+   "solution": "SELECT name, CASE WHEN salary >= 50000 THEN 'High' ELSE 'Normal' END AS level FROM employees;"
+  },
+  "null-functions": {
+   "steps": [
+    "Select the <code>name</code> and the <code>dept_id</code> of every employee",
+    "Show <code>0</code> instead of <code>NULL</code> when there is no department, using <code>COALESCE</code>"
+   ],
+   "solution": "SELECT name, COALESCE(dept_id, 0) FROM employees;"
+  },
+  "subqueries": {
+   "steps": [
+    "Select the <code>name</code> of the employees who earn more than the average salary",
+    "Use a subquery with <code>AVG(salary)</code>"
+   ],
+   "solution": "SELECT name FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);"
+  },
+  "functions": {
+   "steps": [
+    "Select every <code>name</code> in capital letters, together with the length of the name",
+    "Use <code>UPPER</code> and <code>LENGTH</code>"
+   ],
+   "solution": "SELECT UPPER(name), LENGTH(name) FROM employees;"
+  },
+  "comments": {
+   "steps": [
+    "Write a comment line that starts with <code>--</code>",
+    "Below it, select the <code>name</code> of the employee whose <code>emp_id</code> is <code>1</code>"
+   ],
+   "solution": "-- the first employee\nSELECT name FROM employees WHERE emp_id = 1;"
+  },
+  "operators": {
+   "steps": [
+    "Select the <code>name</code> and the yearly salary (<code>salary * 12</code>) as <code>yearly</code>",
+    "Keep the employees whose yearly salary is more than <code>600000</code>"
+   ],
+   "solution": "SELECT name, salary * 12 AS yearly FROM employees WHERE salary * 12 > 600000;"
+  },
+  "create-table": {
+   "steps": [
+    "Create a table <code>products</code> with <code>product_id</code> (integer, primary key), <code>product_name</code> (text) and <code>price</code> (integer)",
+    "Insert one row: <code>1</code>, <code>'Pen'</code>, <code>10</code>",
+    "Then select everything from the table"
+   ],
+   "solution": "CREATE TABLE products (product_id INTEGER PRIMARY KEY, product_name VARCHAR(50), price INTEGER);\nINSERT INTO products VALUES (1, 'Pen', 10);\nSELECT * FROM products;"
+  },
+  "drop-table": {
+   "steps": [
+    "Create a table <code>temp_data</code> with one integer column <code>id</code>",
+    "Remove it again with DROP TABLE",
+    "Then count how many tables named <code>'temp_data'</code> exist: <code>SELECT COUNT(*) FROM sqlite_master WHERE name = 'temp_data'</code>"
+   ],
+   "solution": "CREATE TABLE temp_data (id INTEGER);\nDROP TABLE temp_data;\nSELECT COUNT(*) FROM sqlite_master WHERE name = 'temp_data';"
+  },
+  "alter-table": {
+   "steps": [
+    "Add a new column <code>email</code> (text) to the <code>employees</code> table",
+    "Then select the <code>name</code> and <code>email</code> of the employee with <code>emp_id</code> <code>1</code>"
+   ],
+   "solution": "ALTER TABLE employees ADD COLUMN email VARCHAR(80);\nSELECT name, email FROM employees WHERE emp_id = 1;"
+  },
+  "data-types": {
+   "steps": [
+    "Create a table <code>items</code> with <code>item_id</code> (integer), <code>item_name</code> (text) and <code>price</code> (decimal)",
+    "Insert one row: <code>1</code>, <code>'Notebook'</code>, <code>49.5</code>",
+    "Then select everything from the table"
+   ],
+   "solution": "CREATE TABLE items (item_id INTEGER, item_name VARCHAR(30), price DECIMAL(8,2));\nINSERT INTO items VALUES (1, 'Notebook', 49.5);\nSELECT * FROM items;"
+  },
+  "constraints": {
+   "steps": [
+    "Create a table <code>students</code> with <code>student_id</code> (integer, primary key) and <code>name</code> (text, must not be empty: <code>NOT NULL</code>)",
+    "Insert one student: <code>1</code>, <code>'Isha'</code>",
+    "Then select everything from the table"
+   ],
+   "solution": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name VARCHAR(40) NOT NULL);\nINSERT INTO students VALUES (1, 'Isha');\nSELECT * FROM students;"
+  },
+  "not-null": {
+   "steps": [
+    "Create a table <code>courses</code> with <code>course_id</code> (integer) and <code>title</code> (text, <code>NOT NULL</code>)",
+    "Insert one course: <code>1</code>, <code>'SQL Basics'</code>",
+    "Then select the title"
+   ],
+   "solution": "CREATE TABLE courses (course_id INTEGER, title VARCHAR(50) NOT NULL);\nINSERT INTO courses VALUES (1, 'SQL Basics');\nSELECT title FROM courses;"
+  },
+  "unique": {
+   "steps": [
+    "Create a table <code>users</code> with <code>user_id</code> (integer, primary key) and <code>email</code> (text, <code>UNIQUE</code>)",
+    "Insert one user: <code>1</code>, <code>'isha@example.com'</code>",
+    "Then select the email"
+   ],
+   "solution": "CREATE TABLE users (user_id INTEGER PRIMARY KEY, email VARCHAR(60) UNIQUE);\nINSERT INTO users VALUES (1, 'isha@example.com');\nSELECT email FROM users;"
+  },
+  "primary-key": {
+   "steps": [
+    "Create a table <code>books</code> with <code>book_id</code> (integer, <code>PRIMARY KEY</code>) and <code>title</code> (text)",
+    "Insert two books: <code>1</code>, <code>'Maths'</code> and <code>2</code>, <code>'Science'</code>",
+    "Then count the rows in the table"
+   ],
+   "solution": "CREATE TABLE books (book_id INTEGER PRIMARY KEY, title VARCHAR(50));\nINSERT INTO books VALUES (1, 'Maths'), (2, 'Science');\nSELECT COUNT(*) FROM books;"
+  },
+  "foreign-key": {
+   "steps": [
+    "Create a table <code>orders</code> with <code>order_id</code> (integer, primary key) and <code>emp_id</code> (integer) that is a <code>FOREIGN KEY</code> to <code>employees(emp_id)</code>",
+    "Insert one order: <code>1</code>, <code>3</code>",
+    "Then select everything from the orders table"
+   ],
+   "solution": "CREATE TABLE orders (order_id INTEGER PRIMARY KEY, emp_id INTEGER, FOREIGN KEY (emp_id) REFERENCES employees(emp_id));\nINSERT INTO orders VALUES (1, 3);\nSELECT * FROM orders;"
+  },
+  "check": {
+   "steps": [
+    "Create a table <code>accounts</code> with <code>acc_id</code> (integer, primary key) and <code>balance</code> (integer, <code>CHECK</code> that it is <code>0</code> or more)",
+    "Insert one account: <code>1</code>, <code>500</code>",
+    "Then select everything from the table"
+   ],
+   "solution": "CREATE TABLE accounts (acc_id INTEGER PRIMARY KEY, balance INTEGER CHECK (balance >= 0));\nINSERT INTO accounts VALUES (1, 500);\nSELECT * FROM accounts;"
+  },
+  "default": {
+   "steps": [
+    "Create a table <code>tickets</code> with <code>ticket_id</code> (integer, primary key) and <code>status</code> (text, <code>DEFAULT</code> <code>'open'</code>)",
+    "Insert a ticket giving only the <code>ticket_id</code> <code>1</code>",
+    "Then select everything from the table"
+   ],
+   "solution": "CREATE TABLE tickets (ticket_id INTEGER PRIMARY KEY, status VARCHAR(10) DEFAULT 'open');\nINSERT INTO tickets (ticket_id) VALUES (1);\nSELECT * FROM tickets;"
+  },
+  "indexes": {
+   "steps": [
+    "Create an index named <code>idx_city</code> on the <code>city</code> column of <code>employees</code>",
+    "Then select its name from <code>sqlite_master</code>: <code>SELECT name FROM sqlite_master WHERE type = 'index' AND name = 'idx_city'</code>"
+   ],
+   "solution": "CREATE INDEX idx_city ON employees (city);\nSELECT name FROM sqlite_master WHERE type = 'index' AND name = 'idx_city';"
+  },
+  "auto-increment": {
+   "steps": [
+    "Create a table <code>tokens</code> with <code>token_id</code> (<code>INTEGER PRIMARY KEY AUTOINCREMENT</code>) and <code>label</code> (text)",
+    "Insert two rows giving only the label: <code>'a'</code> and <code>'b'</code>",
+    "Then select everything from the table"
+   ],
+   "solution": "CREATE TABLE tokens (token_id INTEGER PRIMARY KEY AUTOINCREMENT, label VARCHAR(20));\nINSERT INTO tokens (label) VALUES ('a'), ('b');\nSELECT * FROM tokens;"
+  },
+  "dates": {
+   "steps": [
+    "Add <code>7 days</code> to the date <code>'2024-03-15'</code>",
+    "Use the <code>date()</code> function with the modifier <code>'+7 days'</code>"
+   ],
+   "solution": "SELECT date('2024-03-15', '+7 days');"
+  },
+  "views": {
+   "steps": [
+    "Create a view <code>pune_view</code> with the <code>name</code> and <code>salary</code> of the employees who live in <code>'Pune'</code>",
+    "Then select everything from the view"
+   ],
+   "solution": "CREATE VIEW pune_view AS SELECT name, salary FROM employees WHERE city = 'Pune';\nSELECT * FROM pune_view;"
+  },
+  "transactions": {
+   "steps": [
+    "Start a transaction with <code>BEGIN</code>",
+    "Set every <code>salary</code> to <code>0</code>, then undo it with <code>ROLLBACK</code>",
+    "Then select the highest salary, to show nothing changed"
+   ],
+   "solution": "BEGIN;\nUPDATE employees SET salary = 0;\nROLLBACK;\nSELECT MAX(salary) FROM employees;"
+  }
+ }
+}

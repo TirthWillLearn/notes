@@ -14,7 +14,14 @@ const javaCup = (
   </svg>
 )
 
-const MARKS = { python: mark(siPython), mysql: mark(siMysql), php: mark(siPhp), java: javaCup, advjava: javaCup, html: mark(siHtml5), css: mark(siCss), javascript: mark(siJavascript) }
+// Generic database mark for SQL (there is no vendor-neutral SQL logo).
+const dbMark = (
+  <svg viewBox="0 0 24 24" className="size-full" aria-hidden="true" fill="none" stroke="#1769C2" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <ellipse cx="12" cy="5.500" rx="7.500" ry="3" /><path d="M4.500 5.500v6.500c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V5.500" /><path d="M4.500 12v6.500c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V12" />
+  </svg>
+)
+
+const MARKS = { sql: dbMark, python: mark(siPython), mysql: mark(siMysql), php: mark(siPhp), java: javaCup, advjava: javaCup, html: mark(siHtml5), css: mark(siCss), javascript: mark(siJavascript) }
 
 export default function SubjectIcon({ subject, size = 44 }) {
   const inner = Math.round(size * (subject.slug === 'mysql' ? 0.8 : 0.64))
