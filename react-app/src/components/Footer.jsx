@@ -30,11 +30,11 @@ const EXPLORE = [
 const ACADEMY = [] // e.g. { label: 'Classes', to: '/classes' }
 
 const goToSubjects = () => setTimeout(() => document.getElementById('explore-subjects')?.scrollIntoView({ behavior: 'smooth' }), 300)
-const linkCls = 'text-[13px] text-white/70 hover:text-white'
+const linkCls = 'inline-block text-[13px] text-white/70 hover:text-white'
 
 function Group({ icon: Icon, title, children, divider = true }) {
   return (
-    <div className={divider ? 'lg:border-l lg:border-white/10 lg:pl-8' : ''}>
+    <div className={divider ? 'lg:border-l lg:border-white/10 lg:pl-10' : ''}>
       <h3 className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-white">
         <Icon size={18} className="text-gold-400" />{title}
       </h3>
@@ -60,14 +60,12 @@ export default function Footer() {
   const academy = ACADEMY.filter((a) => a.to)
   const cols = 2 + (academy.length ? 1 : 0)
   return (
-    <footer className="relative mt-16 overflow-hidden bg-[#04122b] text-white">
+    <footer className="relative isolate mt-16 overflow-hidden text-white" style={{ background: 'radial-gradient(520px 300px at 0% 30%, rgba(23,105,194,.30), transparent 70%), radial-gradient(460px 260px at 100% 0%, rgba(37,137,232,.22), transparent 70%), radial-gradient(700px 180px at 50% 100%, rgba(23,105,194,.22), transparent 70%), #04122b' }}>
       <div className="h-[3px] bg-gradient-to-r from-gold-500 via-brand-500 to-gold-500 shadow-[0_0_12px_rgba(37,137,232,0.6)]" />
-      <div className="pointer-events-none absolute -left-32 top-8 size-[380px] rounded-full bg-brand-600/25 blur-[110px]" />
-      <div className="pointer-events-none absolute -right-24 top-0 size-[320px] rounded-full bg-brand-500/20 blur-[110px]" />
       <Waves />
 
-      <div className="relative mx-auto max-w-[1400px] px-4 pb-6 pt-10 sm:px-6">
-        <div className={`grid gap-8 md:grid-cols-2 lg:gap-8 ${cols === 3 ? 'lg:grid-cols-[1.2fr_0.7fr_0.8fr_1.6fr]' : 'lg:grid-cols-[1.3fr_0.8fr_1.7fr]'}`}>
+      <div className="relative mx-auto max-w-[1200px] px-4 pb-6 pt-10 sm:px-6">
+        <div className={`grid gap-8 md:grid-cols-2 lg:gap-10 ${cols === 3 ? 'lg:grid-cols-[1.2fr_0.7fr_0.8fr_1.5fr]' : 'lg:grid-cols-[1.15fr_0.6fr_1.35fr]'}`}>
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3.5">
@@ -99,9 +97,9 @@ export default function Footer() {
           <Group icon={PinIcon} title="Contact & Location">
             <ul className="mt-4 space-y-3 text-[13px] text-white/75">
               <li className="grid grid-cols-[18px_1fr] items-start gap-3"><MailIcon size={16} className="mt-0.5 text-gold-400" />
-                <a href={`mailto:${CONTACT.email}`} className="break-all hover:text-white">{CONTACT.email}</a></li>
+                <a href={`mailto:${CONTACT.email}`} className="inline-block w-fit break-all hover:text-white">{CONTACT.email}</a></li>
               <li className="grid grid-cols-[18px_1fr] items-start gap-3"><PhoneIcon size={16} className="mt-0.5 text-gold-400" />
-                <a href={CONTACT.phoneHref} className="hover:text-white">{CONTACT.phoneLabel}</a></li>
+                <a href={CONTACT.phoneHref} className="inline-block w-fit hover:text-white">{CONTACT.phoneLabel}</a></li>
               <li className="grid grid-cols-[18px_1fr] items-start gap-3"><ClockIcon size={16} className="mt-0.5 text-gold-400" />
                 <span className="leading-snug">{CONTACT.hours.map((h) => <span key={h} className="block">{h}</span>)}</span></li>
               <li className="grid grid-cols-[18px_1fr] items-start gap-3"><PinIcon size={16} className="mt-0.5 text-gold-400" />
