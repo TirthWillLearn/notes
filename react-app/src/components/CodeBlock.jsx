@@ -24,12 +24,12 @@ export default function CodeBlock({ code, lang, words }) {
     setTimeout(() => setCopied(false), 1500)
   }
   return (
-    <div className="my-5 overflow-hidden rounded-xl border border-[#1b2a44] bg-[#0f1b2e] shadow-card">
+    <div className="my-5 overflow-hidden rounded-xl border border-[#1b2a44] bg-[#0f1b2e]">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 text-xs text-[#9db0cc]">
         <span className="font-semibold tracking-wide">{lang}</span>
         <span className="flex items-center gap-2">
-          {runnable && <button type="button" onClick={() => { setDraft(code); setTrying(!trying) }} aria-pressed={trying} className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-semibold transition ${trying ? 'bg-gold-400 text-ink' : 'bg-gold-400/90 text-ink hover:bg-gold-400'}`}><PlayIcon size={12} />{trying ? 'Close' : 'Try it'}</button>}
-        <button type="button" onClick={copy} className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1 font-medium text-[#dbe6f7] transition hover:bg-white/20">
+          {runnable && <button type="button" onClick={() => { setDraft(code); setTrying(!trying) }} aria-pressed={trying} className={`btn btn-sm ${trying ? 'btn-ghost-dark' : 'btn-primary'}`}><PlayIcon size={12} />{trying ? 'Close' : 'Try it'}</button>}
+        <button type="button" onClick={copy} className="btn btn-sm btn-ghost-dark">
           {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}{copied ? 'Copied' : 'Copy'}
         </button>
         </span>

@@ -41,7 +41,7 @@ export default function SearchModal({ onClose }) {
   }
   return (
     <div className="fixed inset-0 z-[2000] flex items-start justify-center bg-ink/40 px-4 pt-[12vh]" onMouseDown={onClose}>
-      <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-line bg-white shadow-pop" onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-label="Search">
+      <div className="w-full max-w-2xl overflow-hidden rounded-xl border border-line bg-white shadow-pop" onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-label="Search">
         <div className="flex items-center gap-3 border-b border-line px-4">
           <SearchIcon className="text-muted" />
           <input ref={ref} value={q} onChange={(e) => { setQ(e.target.value); setActive(0) }} onKeyDown={onKey}

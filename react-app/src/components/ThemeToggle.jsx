@@ -17,7 +17,7 @@ export default function ThemeToggle({ className = '' }) {
 
   return (
     <button type="button" onClick={toggle} aria-pressed={dark} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}
-      className={`grid size-10 place-items-center rounded-lg text-ink transition hover:bg-brand-50 ${className}`}>
+      className={`btn-icon ${className}`}>
       {dark ? <SunIcon /> : <MoonIcon />}
     </button>
   )

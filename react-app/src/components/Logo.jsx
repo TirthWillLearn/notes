@@ -22,7 +22,7 @@ export default function Logo() {
     <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Cursor Computers Academy home">
       <LogoMark size={34} />
       <span className="leading-none">
-        <span className="block text-[14px] font-extrabold tracking-tight text-ink sm:text-[15px]">CURSOR COMPUTERS</span>
+        <span className="block text-[14px] font-bold tracking-tight text-ink sm:text-[15px]">CURSOR COMPUTERS</span>
         <span className="mt-1 block text-[10px] font-medium tracking-[0.42em] text-muted">ACADEMY</span>
       </span>
     </Link>

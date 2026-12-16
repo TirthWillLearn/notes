@@ -3,7 +3,7 @@
 
 /* ===== Design tokens: Cursor Computers Academy blue + gold ===== */
 @theme {
-  --font-sans: Inter, "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
   --color-brand-50: #f3f8ff;
   --color-brand-100: #e6f0fd;
@@ -19,8 +19,10 @@
   --color-ink: #172033;
   --color-muted: #64748b;
   --color-line: #e3eaf3;
-  --shadow-card: 0 1px 2px rgba(23, 32, 51, 0.04), 0 4px 14px rgba(23, 32, 51, 0.05);
-  --shadow-pop: 0 12px 32px rgba(18, 74, 145, 0.14);
+  --color-line-strong: #cbd5e3;
+  --color-canvas: #f7f9fc;
+  --shadow-card: 0 1px 2px rgba(23, 32, 51, 0.04);
+  --shadow-pop: 0 6px 20px rgba(23, 32, 51, 0.10);
 }
 
 /* ===== Light / dark theme variables ===== */
@@ -32,7 +34,7 @@
   color-scheme: dark;
   --surface: #0b1626; --surface-2: #0f1d33; --body-text: #c3cfe0; --cell-border: #1b2b45;
   --sb: #2a3d5e; --sb-hover: #3b5483; --art-1: #16315a; --art-2: #112447;
-  --color-ink: #e6edf8; --color-muted: #8fa3c0; --color-line: #22324d;
+  --color-ink: #e6edf8; --color-muted: #8fa3c0; --color-line: #22324d; --color-line-strong: #33466a; --color-canvas: #0a1424;
   --color-brand-50: #0f1d33; --color-brand-100: #13264a; --color-brand-200: #1f3d6b;
   --color-gold-100: #2b2310;
   --color-slate-50: #0f1d33; --color-slate-100: #14233b; --color-slate-300: #4a5d7a; --color-slate-400: #6b7f9c;
@@ -56,6 +58,53 @@
 .dark mark.search-hit { background: rgba(242, 199, 92, .9); color: #172033; }
 .dark .theory-content code { color: #8fc2ff; }
 
+
+/* =====================================================================
+   Design system (see design-system/MASTER.md)
+   Radius: 8px controls, 12px cards. Shadows: one hairline for cards, one soft shadow for floating layers.
+   Buttons: 40px (32px small). One primary action per view.
+   ===================================================================== */
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border: 1px solid transparent; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .005em; line-height: 1; white-space: nowrap; cursor: pointer; text-decoration: none; transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease; }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+  .btn:active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(1px); }
+  .btn-sm { height: 32px; padding: 0 14px; font-size: 13px; border-radius: 8px; }
+  /* Primary: solid royal blue with a fine top highlight and a darker bottom edge, so it reads as a pressable key */
+  .btn-primary { background: var(--color-brand-600); color: #fff; border-color: #115199; box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 1px 2px rgba(18,74,145,.28); }
+  .btn-primary:hover { background: #1a75d4; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 4px 10px rgba(23,105,194,.25); }
+  .btn-primary:active { background: var(--color-brand-700); box-shadow: inset 0 1px 2px rgba(0,0,0,.2); }
+  .btn-secondary { background: var(--surface); color: var(--color-ink); border-color: var(--color-line-strong); box-shadow: 0 1px 2px rgba(23,32,51,.06); }
+  .btn-secondary:hover { background: var(--color-brand-50); border-color: var(--color-brand-500); color: var(--color-brand-700); box-shadow: 0 2px 6px rgba(23,32,51,.08); }
+  .btn-secondary:active { background: var(--color-brand-100); box-shadow: none; }
+  .btn-text { height: auto; padding: 6px 10px; margin-inline: -10px; border-radius: 8px; color: var(--color-brand-600); background: transparent; }
+  .btn-text:hover { background: var(--color-brand-50); color: var(--color-brand-700); }
+  .btn-danger { background: #c62828; color: #fff; border-color: #a31f1f; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px rgba(120,20,20,.3); }
+  .btn-danger:hover { background: #d63232; }
+  .btn-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 10px; color: var(--color-ink); background: transparent; border: 0; cursor: pointer; transition: background-color .15s; }
+  .btn-icon:hover { background: var(--color-brand-50); }
+  .btn-icon.btn-sm { width: 32px; height: 32px; }
+  .btn:disabled, .btn[aria-disabled="true"] { background: #eef2f7; color: #64748b; border-color: #eef2f7; box-shadow: none; cursor: not-allowed; }
+  .dark .btn-text, .dark .btn-text:hover { color: #7db8ff; }
+  .dark .btn:disabled, .dark .btn[aria-disabled="true"] { background: #14233b; color: #8fa3c0; border-color: #14233b; }
+  .dark .btn-primary { border-color: #3d8de0; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.4); }
+  .dark .btn-secondary:hover { color: #7db8ff; }
+  /* buttons sitting on the dark code panels */
+  .btn-ghost-dark { background: rgba(255,255,255,.08); color: #dbe6f7; border-color: rgba(255,255,255,.12); box-shadow: none; }
+  .btn-ghost-dark:hover { background: rgba(255,255,255,.16); }
+
+  .card { background: var(--surface); border: 1px solid var(--color-line); border-radius: 12px; box-shadow: var(--shadow-card); }
+  .card-link { transition: border-color .15s, box-shadow .15s; }
+  .card-link:hover { border-color: var(--color-brand-500); box-shadow: 0 8px 24px rgba(23,32,51,.08); }
+  .card-link:hover .card-action { background: var(--color-brand-600); border-color: #115199; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 1px 2px rgba(18,74,145,.28); }
+
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-brand-600); }
+  .dark .eyebrow { color: #7db8ff; }
+  .page-title { font-size: 32px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink); }
+  .page-lead { margin-top: 12px; max-width: 62ch; font-size: 16px; line-height: 1.65; color: var(--color-muted); }
+  .section-title { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; color: var(--color-ink); }
+  @media (min-width: 768px) { .page-title { font-size: 40px; } .page-lead { font-size: 17px; } }
+}
+
 html { scroll-behavior: smooth; }
 ::selection { background: var(--color-gold-400); color: var(--color-brand-900); }
 * { scrollbar-width: thin; scrollbar-color: var(--sb) transparent; }
@@ -63,17 +112,10 @@ html { scroll-behavior: smooth; }
 ::-webkit-scrollbar-thumb { background: var(--sb); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
 ::-webkit-scrollbar-thumb:hover { background: var(--sb-hover); background-clip: content-box; border: 2px solid transparent; }
 
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise .5s cubic-bezier(.22,.8,.3,1) both; }
-@media (prefers-reduced-motion: reduce) { .rise { animation: none; } html { scroll-behavior: auto; } * { transition-duration: 0s !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: 0s !important; } }
 
-.hero-bg { background:
-  radial-gradient(800px 360px at 85% -10%, rgba(37,137,232,.14), transparent 60%),
-  radial-gradient(520px 260px at 5% 0%, rgba(229,173,34,.10), transparent 60%),
-  linear-gradient(to bottom, var(--color-brand-50), var(--surface)); }
-.dot-grid { background-image: radial-gradient(rgba(23,105,194,.13) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(to bottom, #000, transparent 85%); -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%); }
 
-body { margin: 0; background: var(--surface); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 /* In the base layer so utilities such as `outline-none` (search boxes, code editors) can override it. */
 @layer base { :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; border-radius: 6px; } }
 

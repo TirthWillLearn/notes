@@ -41,12 +41,12 @@ export default function Runner({ lang, code, onChange, initial, minRows = 8, emb
 
   const lines = code.split('\n').length
   return (
-    <div className="overflow-hidden rounded-xl border border-[#1b2a44] bg-[#0f1b2e] shadow-card">
+    <div className="overflow-hidden rounded-xl border border-[#1b2a44] bg-[#0f1b2e]">
       <div className="flex flex-wrap items-center gap-2 border-b border-white/10 px-3 py-2">
         {running
-          ? <button type="button" onClick={stop} className="inline-flex items-center gap-1.5 rounded-md bg-red-500 px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-red-600"><StopIcon size={14} />Stop</button>
-          : <button type="button" onClick={go} className="inline-flex items-center gap-1.5 rounded-md bg-gold-400 px-3.5 py-1.5 text-sm font-semibold text-ink hover:bg-gold-500"><PlayIcon size={14} />Run</button>}
-        <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1.5 text-xs font-medium text-[#dbe6f7] hover:bg-white/20"><ResetIcon size={14} />Reset</button>
+          ? <button type="button" onClick={stop} className="btn btn-sm btn-danger"><StopIcon size={14} />Stop</button>
+          : <button type="button" onClick={go} className="btn btn-sm btn-primary"><PlayIcon size={14} />Run</button>}
+        <button type="button" onClick={reset} className="btn btn-sm btn-ghost-dark"><ResetIcon size={14} />Reset</button>
         <span className="ml-auto hidden text-[11px] text-[#7f93b2] sm:inline">⌘/Ctrl + Enter to run</span>
       </div>
 
