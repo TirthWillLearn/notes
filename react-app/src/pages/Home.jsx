@@ -80,7 +80,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1400px] px-4 pt-14 sm:px-6">
+      <section id="explore-subjects" className="mx-auto max-w-[1400px] scroll-mt-24 px-4 pt-14 sm:px-6">
         <div className="mb-5 flex items-end justify-between">
           <div><span className="text-xs font-bold uppercase tracking-[0.16em] text-gold-500">Library</span><h2 className="mt-1 text-2xl font-extrabold tracking-tight text-ink">Explore Subjects</h2></div>
           <Link to="/notes" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">View All Subjects <ArrowRight size={16} /></Link>
@@ -117,7 +117,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1400px] px-4 pt-14 sm:px-6">
+      <section className="mx-auto max-w-[1400px] scroll-mt-24 px-4 pt-14 sm:px-6">
         <div className="relative flex flex-col items-start justify-between gap-5 overflow-hidden rounded-2xl bg-gradient-to-r from-brand-900 via-brand-700 to-brand-600 px-7 py-8 sm:flex-row sm:items-center">
           <div className="pointer-events-none absolute -right-10 -top-16 size-56 rounded-full bg-gold-500/20 blur-2xl" />
           <div className="relative flex items-center gap-4">
