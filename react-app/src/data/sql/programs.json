@@ -1,0 +1,2944 @@
+[
+  {
+    "num": 1,
+    "title": "Create a Table",
+    "question": "Write a SQL query to create a table named students with roll number, name, course and marks.",
+    "solution": "-- Create the table with a primary key and four columns\nCREATE TABLE students (\n  roll_no INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  course VARCHAR(30),\n  marks INTEGER\n);",
+    "output": {
+      "type": "text",
+      "text": "Table students created (0 rows)"
+    }
+  },
+  {
+    "num": 2,
+    "title": "Insert a Single Row",
+    "question": "Write a SQL query to create a students table, insert one student and display the table.",
+    "solution": "CREATE TABLE students (\n  roll_no INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  course VARCHAR(30),\n  marks INTEGER\n);\n-- Insert one complete row\nINSERT INTO students VALUES (1, 'Rahul', 'Maths', 78);\nSELECT * FROM students;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "roll_no",
+        "name",
+        "course",
+        "marks"
+      ],
+      "rows": [
+        [
+          "1",
+          "Rahul",
+          "Maths",
+          "78"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 3,
+    "title": "Insert Multiple Rows at Once",
+    "question": "Write a SQL query to insert three students with a single INSERT statement and show them.",
+    "solution": "CREATE TABLE students (\n  roll_no INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  course VARCHAR(30),\n  marks INTEGER\n);\n-- One INSERT, three rows separated by commas\nINSERT INTO students VALUES\n  (1, 'Rahul', 'Maths', 78),\n  (2, 'Priya', 'Science', 91),\n  (3, 'Aman', 'Maths', 65);\nSELECT * FROM students;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "roll_no",
+        "name",
+        "course",
+        "marks"
+      ],
+      "rows": [
+        [
+          "1",
+          "Rahul",
+          "Maths",
+          "78"
+        ],
+        [
+          "2",
+          "Priya",
+          "Science",
+          "91"
+        ],
+        [
+          "3",
+          "Aman",
+          "Maths",
+          "65"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 4,
+    "title": "Insert with a Column List",
+    "question": "Write a SQL query to insert a student by naming the columns, leaving the marks column empty.",
+    "solution": "CREATE TABLE students (\n  roll_no INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  course VARCHAR(30),\n  marks INTEGER\n);\n-- Name the columns we want to fill; marks is skipped so it becomes NULL\nINSERT INTO students (roll_no, name, course) VALUES (1, 'Sneha', 'English');\nSELECT * FROM students;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "roll_no",
+        "name",
+        "course",
+        "marks"
+      ],
+      "rows": [
+        [
+          "1",
+          "Sneha",
+          "English",
+          "NULL"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 5,
+    "title": "Table with NOT NULL and DEFAULT",
+    "question": "Write a SQL query to create a table where name cannot be empty and city has a default value, then insert a row without a city.",
+    "solution": "CREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY,\n  name VARCHAR(50) NOT NULL,\n  city VARCHAR(30) DEFAULT 'Mumbai'\n);\n-- city is not given, so the default value is used\nINSERT INTO customers (customer_id, name) VALUES (1, 'Priya');\nINSERT INTO customers (customer_id, name, city) VALUES (2, 'Aman', 'Delhi');\nSELECT * FROM customers ORDER BY customer_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "customer_id",
+        "name",
+        "city"
+      ],
+      "rows": [
+        [
+          "1",
+          "Priya",
+          "Mumbai"
+        ],
+        [
+          "2",
+          "Aman",
+          "Delhi"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 6,
+    "title": "Create a Products Table with Decimal Prices",
+    "question": "Write a SQL query to create a products table with a DECIMAL price column, insert two products and display them.",
+    "solution": "CREATE TABLE products (\n  product_id INTEGER PRIMARY KEY,\n  product_name VARCHAR(50),\n  price DECIMAL(10,2)\n);\nINSERT INTO products VALUES (1, 'Pen', 10.50);\nINSERT INTO products VALUES (2, 'Notebook', 45.00);\nSELECT * FROM products;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "rows": [
+        [
+          "1",
+          "Pen",
+          "10.5"
+        ],
+        [
+          "2",
+          "Notebook",
+          "45"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 7,
+    "title": "Select All Columns",
+    "question": "Write a SQL query to display every column and row of the employees table.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- * means all columns\nSELECT * FROM employees;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "emp_id",
+        "name",
+        "department",
+        "salary",
+        "city"
+      ],
+      "rows": [
+        [
+          "1",
+          "Rahul",
+          "Sales",
+          "55000",
+          "Mumbai"
+        ],
+        [
+          "2",
+          "Priya",
+          "IT",
+          "72000",
+          "Pune"
+        ],
+        [
+          "3",
+          "Aman",
+          "Sales",
+          "48000",
+          "Delhi"
+        ],
+        [
+          "4",
+          "Sneha",
+          "HR",
+          "45000",
+          "Mumbai"
+        ],
+        [
+          "5",
+          "Karan",
+          "IT",
+          "65000",
+          "Delhi"
+        ],
+        [
+          "6",
+          "Neha",
+          "IT",
+          "80000",
+          "Pune"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 8,
+    "title": "Select Specific Columns",
+    "question": "Write a SQL query to display only the name and salary of all employees.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- List only the columns you need\nSELECT name, salary FROM employees;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "55000"
+        ],
+        [
+          "Priya",
+          "72000"
+        ],
+        [
+          "Aman",
+          "48000"
+        ],
+        [
+          "Sneha",
+          "45000"
+        ],
+        [
+          "Karan",
+          "65000"
+        ],
+        [
+          "Neha",
+          "80000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 9,
+    "title": "Select with a Calculation",
+    "question": "Write a SQL query to show each employee's name and yearly salary (monthly salary x 12).",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- An expression can be used in the SELECT list\nSELECT name, salary * 12 AS yearly_salary FROM employees;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "yearly_salary"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "660000"
+        ],
+        [
+          "Priya",
+          "864000"
+        ],
+        [
+          "Aman",
+          "576000"
+        ],
+        [
+          "Sneha",
+          "540000"
+        ],
+        [
+          "Karan",
+          "780000"
+        ],
+        [
+          "Neha",
+          "960000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 10,
+    "title": "Select Distinct Values",
+    "question": "Write a SQL query to list each department only once.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- DISTINCT removes duplicate values\nSELECT DISTINCT department FROM employees ORDER BY department;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "department"
+      ],
+      "rows": [
+        [
+          "HR"
+        ],
+        [
+          "IT"
+        ],
+        [
+          "Sales"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 11,
+    "title": "Distinct on Two Columns",
+    "question": "Write a SQL query to list each unique department and city combination.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- DISTINCT works on the whole row of selected columns\nSELECT DISTINCT department, city FROM employees ORDER BY department, city;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "department",
+        "city"
+      ],
+      "rows": [
+        [
+          "HR",
+          "Mumbai"
+        ],
+        [
+          "IT",
+          "Delhi"
+        ],
+        [
+          "IT",
+          "Pune"
+        ],
+        [
+          "Sales",
+          "Delhi"
+        ],
+        [
+          "Sales",
+          "Mumbai"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 12,
+    "title": "Filter with Equals",
+    "question": "Write a SQL query to display employees who work in the IT department.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\nSELECT name, department, salary\nFROM employees\nWHERE department = 'IT'\nORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "department",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Priya",
+          "IT",
+          "72000"
+        ],
+        [
+          "Karan",
+          "IT",
+          "65000"
+        ],
+        [
+          "Neha",
+          "IT",
+          "80000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 13,
+    "title": "Filter with Greater Than",
+    "question": "Write a SQL query to display employees earning more than 50000.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\nSELECT name, salary\nFROM employees\nWHERE salary > 50000\nORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "55000"
+        ],
+        [
+          "Priya",
+          "72000"
+        ],
+        [
+          "Karan",
+          "65000"
+        ],
+        [
+          "Neha",
+          "80000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 14,
+    "title": "Filter with Not Equal",
+    "question": "Write a SQL query to display employees who do not live in Mumbai.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- <> means not equal\nSELECT name, city\nFROM employees\nWHERE city <> 'Mumbai'\nORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "city"
+      ],
+      "rows": [
+        [
+          "Priya",
+          "Pune"
+        ],
+        [
+          "Aman",
+          "Delhi"
+        ],
+        [
+          "Karan",
+          "Delhi"
+        ],
+        [
+          "Neha",
+          "Pune"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 15,
+    "title": "WHERE with AND",
+    "question": "Write a SQL query to display IT employees who earn more than 70000.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- Both conditions must be true\nSELECT name, department, salary\nFROM employees\nWHERE department = 'IT' AND salary > 70000\nORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "department",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Priya",
+          "IT",
+          "72000"
+        ],
+        [
+          "Neha",
+          "IT",
+          "80000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 16,
+    "title": "WHERE with OR",
+    "question": "Write a SQL query to display employees who live in Pune or Delhi.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- At least one condition must be true\nSELECT name, city\nFROM employees\nWHERE city = 'Pune' OR city = 'Delhi'\nORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "city"
+      ],
+      "rows": [
+        [
+          "Priya",
+          "Pune"
+        ],
+        [
+          "Aman",
+          "Delhi"
+        ],
+        [
+          "Karan",
+          "Delhi"
+        ],
+        [
+          "Neha",
+          "Pune"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 17,
+    "title": "WHERE with NOT",
+    "question": "Write a SQL query to display employees who are not in the Sales department.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\nSELECT name, department\nFROM employees\nWHERE NOT department = 'Sales'\nORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "department"
+      ],
+      "rows": [
+        [
+          "Priya",
+          "IT"
+        ],
+        [
+          "Sneha",
+          "HR"
+        ],
+        [
+          "Karan",
+          "IT"
+        ],
+        [
+          "Neha",
+          "IT"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 18,
+    "title": "Combine AND and OR with Brackets",
+    "question": "Write a SQL query to display employees from Sales or IT who earn at least 55000.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- Brackets decide which condition is checked first\nSELECT name, department, salary\nFROM employees\nWHERE (department = 'Sales' OR department = 'IT') AND salary >= 55000\nORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "department",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "Sales",
+          "55000"
+        ],
+        [
+          "Priya",
+          "IT",
+          "72000"
+        ],
+        [
+          "Karan",
+          "IT",
+          "65000"
+        ],
+        [
+          "Neha",
+          "IT",
+          "80000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 19,
+    "title": "Sort in Ascending Order",
+    "question": "Write a SQL query to list employees sorted by salary from lowest to highest.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\nSELECT name, salary\nFROM employees\nORDER BY salary ASC;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Sneha",
+          "45000"
+        ],
+        [
+          "Aman",
+          "48000"
+        ],
+        [
+          "Rahul",
+          "55000"
+        ],
+        [
+          "Karan",
+          "65000"
+        ],
+        [
+          "Priya",
+          "72000"
+        ],
+        [
+          "Neha",
+          "80000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 20,
+    "title": "Sort in Descending Order",
+    "question": "Write a SQL query to list employees sorted by salary from highest to lowest.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\nSELECT name, salary\nFROM employees\nORDER BY salary DESC;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Neha",
+          "80000"
+        ],
+        [
+          "Priya",
+          "72000"
+        ],
+        [
+          "Karan",
+          "65000"
+        ],
+        [
+          "Rahul",
+          "55000"
+        ],
+        [
+          "Aman",
+          "48000"
+        ],
+        [
+          "Sneha",
+          "45000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 21,
+    "title": "Sort by Multiple Columns",
+    "question": "Write a SQL query to sort employees by department, and by salary (highest first) inside each department.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- First sort by department, ties are sorted by salary\nSELECT department, name, salary\nFROM employees\nORDER BY department ASC, salary DESC;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "department",
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "HR",
+          "Sneha",
+          "45000"
+        ],
+        [
+          "IT",
+          "Neha",
+          "80000"
+        ],
+        [
+          "IT",
+          "Priya",
+          "72000"
+        ],
+        [
+          "IT",
+          "Karan",
+          "65000"
+        ],
+        [
+          "Sales",
+          "Rahul",
+          "55000"
+        ],
+        [
+          "Sales",
+          "Aman",
+          "48000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 22,
+    "title": "Limit the Number of Rows",
+    "question": "Write a SQL query to show only the first 3 employees.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\nSELECT emp_id, name\nFROM employees\nORDER BY emp_id\nLIMIT 3;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "emp_id",
+        "name"
+      ],
+      "rows": [
+        [
+          "1",
+          "Rahul"
+        ],
+        [
+          "2",
+          "Priya"
+        ],
+        [
+          "3",
+          "Aman"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 23,
+    "title": "Top 3 Highest Salaries",
+    "question": "Write a SQL query to find the three highest paid employees.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- Sort first, then keep the top rows\nSELECT name, salary\nFROM employees\nORDER BY salary DESC\nLIMIT 3;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Neha",
+          "80000"
+        ],
+        [
+          "Priya",
+          "72000"
+        ],
+        [
+          "Karan",
+          "65000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 24,
+    "title": "Skip Rows with OFFSET",
+    "question": "Write a SQL query to skip the first 2 employees and show the next 2.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\nSELECT emp_id, name\nFROM employees\nORDER BY emp_id\nLIMIT 2 OFFSET 2;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "emp_id",
+        "name"
+      ],
+      "rows": [
+        [
+          "3",
+          "Aman"
+        ],
+        [
+          "4",
+          "Sneha"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 25,
+    "title": "Pagination of Results",
+    "question": "Write a SQL query to show page 2 of the students list when each page has 2 rows.",
+    "solution": "CREATE TABLE students (\n  roll_no INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  course VARCHAR(30),\n  marks INTEGER\n);\nINSERT INTO students VALUES\n  (1, 'Rahul', 'Maths', 78),\n  (2, 'Priya', 'Science', 91),\n  (3, 'Aman', 'Maths', 65),\n  (4, 'Sneha', 'English', 84),\n  (5, 'Karan', 'Science', 55),\n  (6, 'Anita', 'English', 72);\n\n-- Page 2 with 2 rows per page: skip (2 - 1) * 2 = 2 rows\nSELECT roll_no, name\nFROM students\nORDER BY roll_no\nLIMIT 2 OFFSET 2;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "roll_no",
+        "name"
+      ],
+      "rows": [
+        [
+          "3",
+          "Aman"
+        ],
+        [
+          "4",
+          "Sneha"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 26,
+    "title": "Find Missing Values with IS NULL",
+    "question": "Write a SQL query to find employees who have no phone number.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  phone VARCHAR(15),\n  salary INTEGER\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', '98200', 55000),\n  (2, 'Priya', NULL, 72000),\n  (3, 'Aman', '98111', NULL),\n  (4, 'Sneha', NULL, 45000),\n  (5, 'Karan', '99887', 65000);\n\n-- Use IS NULL, never = NULL\nSELECT name\nFROM employees\nWHERE phone IS NULL\nORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name"
+      ],
+      "rows": [
+        [
+          "Priya"
+        ],
+        [
+          "Sneha"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 27,
+    "title": "Find Existing Values with IS NOT NULL",
+    "question": "Write a SQL query to list employees whose salary is known.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  phone VARCHAR(15),\n  salary INTEGER\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', '98200', 55000),\n  (2, 'Priya', NULL, 72000),\n  (3, 'Aman', '98111', NULL),\n  (4, 'Sneha', NULL, 45000),\n  (5, 'Karan', '99887', 65000);\n\nSELECT name, salary\nFROM employees\nWHERE salary IS NOT NULL\nORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "55000"
+        ],
+        [
+          "Priya",
+          "72000"
+        ],
+        [
+          "Sneha",
+          "45000"
+        ],
+        [
+          "Karan",
+          "65000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 28,
+    "title": "Replace NULL with COALESCE",
+    "question": "Write a SQL query to show 'Not given' wherever the phone number is NULL.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  phone VARCHAR(15),\n  salary INTEGER\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', '98200', 55000),\n  (2, 'Priya', NULL, 72000),\n  (3, 'Aman', '98111', NULL),\n  (4, 'Sneha', NULL, 45000),\n  (5, 'Karan', '99887', 65000);\n\n-- COALESCE returns the first value that is not NULL\nSELECT name, COALESCE(phone, 'Not given') AS phone\nFROM employees\nORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "phone"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "98200"
+        ],
+        [
+          "Priya",
+          "Not given"
+        ],
+        [
+          "Aman",
+          "98111"
+        ],
+        [
+          "Sneha",
+          "Not given"
+        ],
+        [
+          "Karan",
+          "99887"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 29,
+    "title": "Equals NULL Does Not Work",
+    "question": "Write a SQL query to compare the result of phone = NULL with phone IS NULL by counting rows.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  phone VARCHAR(15),\n  salary INTEGER\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', '98200', 55000),\n  (2, 'Priya', NULL, 72000),\n  (3, 'Aman', '98111', NULL),\n  (4, 'Sneha', NULL, 45000),\n  (5, 'Karan', '99887', 65000);\n\n-- Comparing with = NULL is never true, so the first count is 0\nSELECT\n  (SELECT COUNT(*) FROM employees WHERE phone = NULL) AS using_equals,\n  (SELECT COUNT(*) FROM employees WHERE phone IS NULL) AS using_is_null;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "using_equals",
+        "using_is_null"
+      ],
+      "rows": [
+        [
+          "0",
+          "2"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 30,
+    "title": "Update a Single Row",
+    "question": "Write a SQL query to change Rahul's salary to 60000 and show the table.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- WHERE picks the row to change\nUPDATE employees SET salary = 60000 WHERE name = 'Rahul';\nSELECT name, salary FROM employees ORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "60000"
+        ],
+        [
+          "Priya",
+          "72000"
+        ],
+        [
+          "Aman",
+          "48000"
+        ],
+        [
+          "Sneha",
+          "45000"
+        ],
+        [
+          "Karan",
+          "65000"
+        ],
+        [
+          "Neha",
+          "80000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 31,
+    "title": "Update Many Rows with a Formula",
+    "question": "Write a SQL query to give a 10% raise to everyone in the IT department.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\nUPDATE employees SET salary = salary + salary / 10 WHERE department = 'IT';\nSELECT name, department, salary FROM employees ORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "department",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "Sales",
+          "55000"
+        ],
+        [
+          "Priya",
+          "IT",
+          "79200"
+        ],
+        [
+          "Aman",
+          "Sales",
+          "48000"
+        ],
+        [
+          "Sneha",
+          "HR",
+          "45000"
+        ],
+        [
+          "Karan",
+          "IT",
+          "71500"
+        ],
+        [
+          "Neha",
+          "IT",
+          "88000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 32,
+    "title": "Update Several Columns",
+    "question": "Write a SQL query to move Sneha to the Sales department in Pune.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- Separate the columns with commas\nUPDATE employees SET department = 'Sales', city = 'Pune' WHERE name = 'Sneha';\nSELECT name, department, city FROM employees ORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "department",
+        "city"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "Sales",
+          "Mumbai"
+        ],
+        [
+          "Priya",
+          "IT",
+          "Pune"
+        ],
+        [
+          "Aman",
+          "Sales",
+          "Delhi"
+        ],
+        [
+          "Sneha",
+          "Sales",
+          "Pune"
+        ],
+        [
+          "Karan",
+          "IT",
+          "Delhi"
+        ],
+        [
+          "Neha",
+          "IT",
+          "Pune"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 33,
+    "title": "Delete a Single Row",
+    "question": "Write a SQL query to delete the employee with emp_id 4 and show the rest.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\nDELETE FROM employees WHERE emp_id = 4;\nSELECT emp_id, name FROM employees ORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "emp_id",
+        "name"
+      ],
+      "rows": [
+        [
+          "1",
+          "Rahul"
+        ],
+        [
+          "2",
+          "Priya"
+        ],
+        [
+          "3",
+          "Aman"
+        ],
+        [
+          "5",
+          "Karan"
+        ],
+        [
+          "6",
+          "Neha"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 34,
+    "title": "Delete Rows with a Condition",
+    "question": "Write a SQL query to delete all employees earning less than 50000.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- Always use WHERE, otherwise every row is deleted\nDELETE FROM employees WHERE salary < 50000;\nSELECT name, salary FROM employees ORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "55000"
+        ],
+        [
+          "Priya",
+          "72000"
+        ],
+        [
+          "Karan",
+          "65000"
+        ],
+        [
+          "Neha",
+          "80000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 35,
+    "title": "Count All Rows",
+    "question": "Write a SQL query to count how many employees there are.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\nSELECT COUNT(*) AS total_employees FROM employees;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "total_employees"
+      ],
+      "rows": [
+        [
+          "6"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 36,
+    "title": "COUNT(*) Compared with COUNT(column)",
+    "question": "Write a SQL query to compare the number of rows with the number of phone numbers stored.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  phone VARCHAR(15),\n  salary INTEGER\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', '98200', 55000),\n  (2, 'Priya', NULL, 72000),\n  (3, 'Aman', '98111', NULL),\n  (4, 'Sneha', NULL, 45000),\n  (5, 'Karan', '99887', 65000);\n\n-- COUNT(column) ignores NULL values\nSELECT COUNT(*) AS all_rows, COUNT(phone) AS phones_given FROM employees;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "all_rows",
+        "phones_given"
+      ],
+      "rows": [
+        [
+          "5",
+          "3"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 37,
+    "title": "Sum of a Column",
+    "question": "Write a SQL query to find the total salary paid to all employees.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\nSELECT SUM(salary) AS total_salary FROM employees;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "total_salary"
+      ],
+      "rows": [
+        [
+          "365000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 38,
+    "title": "Average of a Column",
+    "question": "Write a SQL query to find the average marks of all students.",
+    "solution": "CREATE TABLE students (\n  roll_no INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  course VARCHAR(30),\n  marks INTEGER\n);\nINSERT INTO students VALUES\n  (1, 'Rahul', 'Maths', 78),\n  (2, 'Priya', 'Science', 91),\n  (3, 'Aman', 'Maths', 65),\n  (4, 'Sneha', 'English', 84),\n  (5, 'Karan', 'Science', 55),\n  (6, 'Anita', 'English', 72);\n\nSELECT AVG(marks) AS average_marks FROM students;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "average_marks"
+      ],
+      "rows": [
+        [
+          "74.16666666666667"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 39,
+    "title": "Minimum and Maximum",
+    "question": "Write a SQL query to find the lowest and highest marks.",
+    "solution": "CREATE TABLE students (\n  roll_no INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  course VARCHAR(30),\n  marks INTEGER\n);\nINSERT INTO students VALUES\n  (1, 'Rahul', 'Maths', 78),\n  (2, 'Priya', 'Science', 91),\n  (3, 'Aman', 'Maths', 65),\n  (4, 'Sneha', 'English', 84),\n  (5, 'Karan', 'Science', 55),\n  (6, 'Anita', 'English', 72);\n\nSELECT MIN(marks) AS lowest, MAX(marks) AS highest FROM students;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "lowest",
+        "highest"
+      ],
+      "rows": [
+        [
+          "55",
+          "91"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 40,
+    "title": "Several Aggregates with Aliases",
+    "question": "Write a SQL query to show count, total, average and highest salary of the IT department.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\nSELECT COUNT(*) AS staff,\n       SUM(salary) AS total,\n       AVG(salary) AS average,\n       MAX(salary) AS highest\nFROM employees\nWHERE department = 'IT';",
+    "output": {
+      "type": "table",
+      "headers": [
+        "staff",
+        "total",
+        "average",
+        "highest"
+      ],
+      "rows": [
+        [
+          "3",
+          "217000",
+          "72333.33333333333",
+          "80000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 41,
+    "title": "LIKE Starts With",
+    "question": "Write a SQL query to find employees whose name starts with S.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- % matches any number of characters\nSELECT name FROM employees WHERE name LIKE 'S%' ORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name"
+      ],
+      "rows": [
+        [
+          "Sneha"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 42,
+    "title": "LIKE Contains",
+    "question": "Write a SQL query to find students whose name contains the letter n.",
+    "solution": "CREATE TABLE students (\n  roll_no INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  course VARCHAR(30),\n  marks INTEGER\n);\nINSERT INTO students VALUES\n  (1, 'Rahul', 'Maths', 78),\n  (2, 'Priya', 'Science', 91),\n  (3, 'Aman', 'Maths', 65),\n  (4, 'Sneha', 'English', 84),\n  (5, 'Karan', 'Science', 55),\n  (6, 'Anita', 'English', 72);\n\nSELECT name FROM students WHERE name LIKE '%n%' ORDER BY roll_no;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name"
+      ],
+      "rows": [
+        [
+          "Aman"
+        ],
+        [
+          "Sneha"
+        ],
+        [
+          "Karan"
+        ],
+        [
+          "Anita"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 43,
+    "title": "LIKE with Underscore",
+    "question": "Write a SQL query to find products whose name is exactly 3 letters long.",
+    "solution": "CREATE TABLE products (\n  product_id INTEGER PRIMARY KEY,\n  product_name VARCHAR(50),\n  category VARCHAR(30),\n  price DECIMAL(10,2),\n  stock INTEGER\n);\nINSERT INTO products VALUES\n  (1, 'Pen', 'Stationery', 10.00, 200),\n  (2, 'Notebook', 'Stationery', 45.50, 120),\n  (3, 'Backpack', 'Bags', 899.00, 25),\n  (4, 'Lunch Box', 'Kitchen', 250.00, 40),\n  (5, 'Water Bottle', 'Kitchen', 175.00, 60),\n  (6, 'Pencil Box', 'Stationery', 60.00, 80);\n\n-- Each _ matches exactly one character\nSELECT product_name FROM products WHERE product_name LIKE '___' ORDER BY product_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "product_name"
+      ],
+      "rows": [
+        [
+          "Pen"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 44,
+    "title": "NOT LIKE",
+    "question": "Write a SQL query to list products whose category does not start with S.",
+    "solution": "CREATE TABLE products (\n  product_id INTEGER PRIMARY KEY,\n  product_name VARCHAR(50),\n  category VARCHAR(30),\n  price DECIMAL(10,2),\n  stock INTEGER\n);\nINSERT INTO products VALUES\n  (1, 'Pen', 'Stationery', 10.00, 200),\n  (2, 'Notebook', 'Stationery', 45.50, 120),\n  (3, 'Backpack', 'Bags', 899.00, 25),\n  (4, 'Lunch Box', 'Kitchen', 250.00, 40),\n  (5, 'Water Bottle', 'Kitchen', 175.00, 60),\n  (6, 'Pencil Box', 'Stationery', 60.00, 80);\n\nSELECT product_name, category\nFROM products\nWHERE category NOT LIKE 'S%'\nORDER BY product_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "product_name",
+        "category"
+      ],
+      "rows": [
+        [
+          "Backpack",
+          "Bags"
+        ],
+        [
+          "Lunch Box",
+          "Kitchen"
+        ],
+        [
+          "Water Bottle",
+          "Kitchen"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 45,
+    "title": "Match a List with IN",
+    "question": "Write a SQL query to find employees who live in Mumbai or Delhi using IN.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- IN is a short way to write several OR conditions\nSELECT name, city FROM employees WHERE city IN ('Mumbai', 'Delhi') ORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "city"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "Mumbai"
+        ],
+        [
+          "Aman",
+          "Delhi"
+        ],
+        [
+          "Sneha",
+          "Mumbai"
+        ],
+        [
+          "Karan",
+          "Delhi"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 46,
+    "title": "Exclude a List with NOT IN",
+    "question": "Write a SQL query to list employees who are not in the HR or Sales departments.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\nSELECT name, department\nFROM employees\nWHERE department NOT IN ('HR', 'Sales')\nORDER BY emp_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "department"
+      ],
+      "rows": [
+        [
+          "Priya",
+          "IT"
+        ],
+        [
+          "Karan",
+          "IT"
+        ],
+        [
+          "Neha",
+          "IT"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 47,
+    "title": "Range with BETWEEN",
+    "question": "Write a SQL query to find products priced between 50 and 300 (both included).",
+    "solution": "CREATE TABLE products (\n  product_id INTEGER PRIMARY KEY,\n  product_name VARCHAR(50),\n  category VARCHAR(30),\n  price DECIMAL(10,2),\n  stock INTEGER\n);\nINSERT INTO products VALUES\n  (1, 'Pen', 'Stationery', 10.00, 200),\n  (2, 'Notebook', 'Stationery', 45.50, 120),\n  (3, 'Backpack', 'Bags', 899.00, 25),\n  (4, 'Lunch Box', 'Kitchen', 250.00, 40),\n  (5, 'Water Bottle', 'Kitchen', 175.00, 60),\n  (6, 'Pencil Box', 'Stationery', 60.00, 80);\n\n-- BETWEEN includes both end values\nSELECT product_name, price\nFROM products\nWHERE price BETWEEN 50 AND 300\nORDER BY product_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "product_name",
+        "price"
+      ],
+      "rows": [
+        [
+          "Lunch Box",
+          "250"
+        ],
+        [
+          "Water Bottle",
+          "175"
+        ],
+        [
+          "Pencil Box",
+          "60"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 48,
+    "title": "Column Aliases with AS",
+    "question": "Write a SQL query to show product name and price with friendlier column titles.",
+    "solution": "CREATE TABLE products (\n  product_id INTEGER PRIMARY KEY,\n  product_name VARCHAR(50),\n  category VARCHAR(30),\n  price DECIMAL(10,2),\n  stock INTEGER\n);\nINSERT INTO products VALUES\n  (1, 'Pen', 'Stationery', 10.00, 200),\n  (2, 'Notebook', 'Stationery', 45.50, 120),\n  (3, 'Backpack', 'Bags', 899.00, 25),\n  (4, 'Lunch Box', 'Kitchen', 250.00, 40),\n  (5, 'Water Bottle', 'Kitchen', 175.00, 60),\n  (6, 'Pencil Box', 'Stationery', 60.00, 80);\n\nSELECT product_name AS item, price AS cost_in_rupees\nFROM products\nORDER BY product_id;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "item",
+        "cost_in_rupees"
+      ],
+      "rows": [
+        [
+          "Pen",
+          "10"
+        ],
+        [
+          "Notebook",
+          "45.5"
+        ],
+        [
+          "Backpack",
+          "899"
+        ],
+        [
+          "Lunch Box",
+          "250"
+        ],
+        [
+          "Water Bottle",
+          "175"
+        ],
+        [
+          "Pencil Box",
+          "60"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 49,
+    "title": "Group Rows and Count",
+    "question": "Write a SQL query to count how many employees work in each department.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- One result row per department\nSELECT department, COUNT(*) AS staff\nFROM employees\nGROUP BY department\nORDER BY department;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "department",
+        "staff"
+      ],
+      "rows": [
+        [
+          "HR",
+          "1"
+        ],
+        [
+          "IT",
+          "3"
+        ],
+        [
+          "Sales",
+          "2"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 50,
+    "title": "Filter Groups with HAVING",
+    "question": "Write a SQL query to show departments whose average salary is above 55000.",
+    "solution": "CREATE TABLE employees (\n  emp_id INTEGER PRIMARY KEY,\n  name VARCHAR(50),\n  department VARCHAR(30),\n  salary INTEGER,\n  city VARCHAR(30)\n);\nINSERT INTO employees VALUES\n  (1, 'Rahul', 'Sales', 55000, 'Mumbai'),\n  (2, 'Priya', 'IT', 72000, 'Pune'),\n  (3, 'Aman', 'Sales', 48000, 'Delhi'),\n  (4, 'Sneha', 'HR', 45000, 'Mumbai'),\n  (5, 'Karan', 'IT', 65000, 'Delhi'),\n  (6, 'Neha', 'IT', 80000, 'Pune');\n\n-- WHERE filters rows, HAVING filters groups\nSELECT department, AVG(salary) AS avg_salary\nFROM employees\nGROUP BY department\nHAVING AVG(salary) > 55000\nORDER BY department;",
+    "output": {
+      "type": "table",
+      "headers": [
+        "department",
+        "avg_salary"
+      ],
+      "rows": [
+        [
+          "IT",
+          "72333.33333333333"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 51,
+    "title": "INNER JOIN Employees With Departments",
+    "question": "Write a SQL query to show each employee with the name of his or her department using INNER JOIN.",
+    "solution": "CREATE TABLE departments (dept_id INTEGER PRIMARY KEY, dept_name VARCHAR(30));\nINSERT INTO departments VALUES (1, 'IT'), (2, 'HR'), (3, 'Sales'), (4, 'Legal');\nCREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), dept_id INTEGER, salary INTEGER);\nINSERT INTO employees VALUES (1, 'Rahul', 1, 55000), (2, 'Priya', 2, 42000), (3, 'Aman', 1, 65000),\n  (4, 'Sneha', 3, 48000), (5, 'Vikram', NULL, 45000), (6, 'Neha', 1, 72000);\n\n-- INNER JOIN keeps only rows that have a match in both tables\nSELECT e.name, d.dept_name\nFROM employees e\nINNER JOIN departments d ON e.dept_id = d.dept_id\nORDER BY e.emp_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "dept_name"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "IT"
+        ],
+        [
+          "Priya",
+          "HR"
+        ],
+        [
+          "Aman",
+          "IT"
+        ],
+        [
+          "Sneha",
+          "Sales"
+        ],
+        [
+          "Neha",
+          "IT"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 52,
+    "title": "INNER JOIN With a WHERE Filter",
+    "question": "Write a SQL query to list the IT employees with their salary using a join and a WHERE condition.",
+    "solution": "CREATE TABLE departments (dept_id INTEGER PRIMARY KEY, dept_name VARCHAR(30));\nINSERT INTO departments VALUES (1, 'IT'), (2, 'HR'), (3, 'Sales'), (4, 'Legal');\nCREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), dept_id INTEGER, salary INTEGER);\nINSERT INTO employees VALUES (1, 'Rahul', 1, 55000), (2, 'Priya', 2, 42000), (3, 'Aman', 1, 65000),\n  (4, 'Sneha', 3, 48000), (5, 'Vikram', NULL, 45000), (6, 'Neha', 1, 72000);\n\n-- join first, then filter the joined rows\nSELECT e.name, e.salary\nFROM employees e\nJOIN departments d ON e.dept_id = d.dept_id\nWHERE d.dept_name = 'IT' AND e.salary > 60000\nORDER BY e.salary DESC;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Neha",
+          "72000"
+        ],
+        [
+          "Aman",
+          "65000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 53,
+    "title": "LEFT JOIN Keeps All Employees",
+    "question": "Write a SQL query to list all employees with their department name, even if an employee has no department.",
+    "solution": "CREATE TABLE departments (dept_id INTEGER PRIMARY KEY, dept_name VARCHAR(30));\nINSERT INTO departments VALUES (1, 'IT'), (2, 'HR'), (3, 'Sales'), (4, 'Legal');\nCREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), dept_id INTEGER, salary INTEGER);\nINSERT INTO employees VALUES (1, 'Rahul', 1, 55000), (2, 'Priya', 2, 42000), (3, 'Aman', 1, 65000),\n  (4, 'Sneha', 3, 48000), (5, 'Vikram', NULL, 45000), (6, 'Neha', 1, 72000);\n\n-- LEFT JOIN keeps every row of the left table; missing matches become NULL\nSELECT e.name, d.dept_name\nFROM employees e\nLEFT JOIN departments d ON e.dept_id = d.dept_id\nORDER BY e.emp_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "dept_name"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "IT"
+        ],
+        [
+          "Priya",
+          "HR"
+        ],
+        [
+          "Aman",
+          "IT"
+        ],
+        [
+          "Sneha",
+          "Sales"
+        ],
+        [
+          "Vikram",
+          "NULL"
+        ],
+        [
+          "Neha",
+          "IT"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 54,
+    "title": "Departments With No Employees",
+    "question": "Write a SQL query to find the departments that have no employees using LEFT JOIN and IS NULL.",
+    "solution": "CREATE TABLE departments (dept_id INTEGER PRIMARY KEY, dept_name VARCHAR(30));\nINSERT INTO departments VALUES (1, 'IT'), (2, 'HR'), (3, 'Sales'), (4, 'Legal');\nCREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), dept_id INTEGER, salary INTEGER);\nINSERT INTO employees VALUES (1, 'Rahul', 1, 55000), (2, 'Priya', 2, 42000), (3, 'Aman', 1, 65000),\n  (4, 'Sneha', 3, 48000), (5, 'Vikram', NULL, 45000), (6, 'Neha', 1, 72000);\n\n-- rows with no match on the right side have NULL in the right table's columns\nSELECT d.dept_name\nFROM departments d\nLEFT JOIN employees e ON d.dept_id = e.dept_id\nWHERE e.emp_id IS NULL;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "dept_name"
+      ],
+      "rows": [
+        [
+          "Legal"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 55,
+    "title": "RIGHT JOIN Departments First",
+    "question": "Write a SQL query using RIGHT JOIN to list every department with its employees, including departments that have none.",
+    "solution": "CREATE TABLE departments (dept_id INTEGER PRIMARY KEY, dept_name VARCHAR(30));\nINSERT INTO departments VALUES (1, 'IT'), (2, 'HR'), (3, 'Sales'), (4, 'Legal');\nCREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), dept_id INTEGER, salary INTEGER);\nINSERT INTO employees VALUES (1, 'Rahul', 1, 55000), (2, 'Priya', 2, 42000), (3, 'Aman', 1, 65000),\n  (4, 'Sneha', 3, 48000), (5, 'Vikram', NULL, 45000), (6, 'Neha', 1, 72000);\n\n-- RIGHT JOIN keeps every row of the right table (departments)\nSELECT d.dept_name, e.name\nFROM employees e\nRIGHT JOIN departments d ON e.dept_id = d.dept_id\nORDER BY d.dept_id, e.emp_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "dept_name",
+        "name"
+      ],
+      "rows": [
+        [
+          "IT",
+          "Rahul"
+        ],
+        [
+          "IT",
+          "Aman"
+        ],
+        [
+          "IT",
+          "Neha"
+        ],
+        [
+          "HR",
+          "Priya"
+        ],
+        [
+          "Sales",
+          "Sneha"
+        ],
+        [
+          "Legal",
+          "NULL"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 56,
+    "title": "FULL OUTER JOIN Both Sides",
+    "question": "Write a SQL query using FULL OUTER JOIN to show all employees and all departments, matched where possible.",
+    "solution": "CREATE TABLE departments (dept_id INTEGER PRIMARY KEY, dept_name VARCHAR(30));\nINSERT INTO departments VALUES (1, 'IT'), (2, 'HR'), (3, 'Sales'), (4, 'Legal');\nCREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), dept_id INTEGER, salary INTEGER);\nINSERT INTO employees VALUES (1, 'Rahul', 1, 55000), (2, 'Priya', 2, 42000), (3, 'Aman', 1, 65000),\n  (4, 'Sneha', 3, 48000), (5, 'Vikram', NULL, 45000), (6, 'Neha', 1, 72000);\n\n-- FULL JOIN keeps unmatched rows from both tables\nSELECT e.name, d.dept_name\nFROM employees e\nFULL OUTER JOIN departments d ON e.dept_id = d.dept_id\nORDER BY e.emp_id, d.dept_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "dept_name"
+      ],
+      "rows": [
+        [
+          "NULL",
+          "Legal"
+        ],
+        [
+          "Rahul",
+          "IT"
+        ],
+        [
+          "Priya",
+          "HR"
+        ],
+        [
+          "Aman",
+          "IT"
+        ],
+        [
+          "Sneha",
+          "Sales"
+        ],
+        [
+          "Vikram",
+          "NULL"
+        ],
+        [
+          "Neha",
+          "IT"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 57,
+    "title": "CROSS JOIN All Combinations",
+    "question": "Write a SQL query to show every combination of size and colour for a T-shirt shop using CROSS JOIN.",
+    "solution": "CREATE TABLE sizes (size VARCHAR(5));\nINSERT INTO sizes VALUES ('S'), ('M'), ('L');\nCREATE TABLE colors (color VARCHAR(10));\nINSERT INTO colors VALUES ('Red'), ('Blue');\n\n-- CROSS JOIN pairs every row of one table with every row of the other (3 x 2 = 6 rows)\nSELECT s.size, c.color\nFROM sizes s\nCROSS JOIN colors c\nORDER BY s.size DESC, c.color;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "size",
+        "color"
+      ],
+      "rows": [
+        [
+          "S",
+          "Blue"
+        ],
+        [
+          "S",
+          "Red"
+        ],
+        [
+          "M",
+          "Blue"
+        ],
+        [
+          "M",
+          "Red"
+        ],
+        [
+          "L",
+          "Blue"
+        ],
+        [
+          "L",
+          "Red"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 58,
+    "title": "Self Join Employee and Manager",
+    "question": "Write a SQL query to show each employee with the name of his or her manager using a self join.",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), department VARCHAR(30), salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1, 'Rahul', 'IT', 55000, 3), (2, 'Priya', 'HR', 42000, 4), (3, 'Aman', 'IT', 65000, NULL),\n  (4, 'Sneha', 'HR', 50000, NULL), (5, 'Neha', 'IT', 72000, 3), (6, 'Karan', 'HR', 39000, 4);\n\n-- the same table is used twice with different aliases\nSELECT e.name AS employee, m.name AS manager\nFROM employees e\nLEFT JOIN employees m ON e.manager_id = m.emp_id\nORDER BY e.emp_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "employee",
+        "manager"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "Aman"
+        ],
+        [
+          "Priya",
+          "Sneha"
+        ],
+        [
+          "Aman",
+          "NULL"
+        ],
+        [
+          "Sneha",
+          "NULL"
+        ],
+        [
+          "Neha",
+          "Aman"
+        ],
+        [
+          "Karan",
+          "Sneha"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 59,
+    "title": "Self Join Colleagues in Same Department",
+    "question": "Write a SQL query to list all pairs of employees who work in the same department.",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), department VARCHAR(30), salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1, 'Rahul', 'IT', 55000, 3), (2, 'Priya', 'HR', 42000, 4), (3, 'Aman', 'IT', 65000, NULL),\n  (4, 'Sneha', 'HR', 50000, NULL), (5, 'Neha', 'IT', 72000, 3), (6, 'Karan', 'HR', 39000, 4);\n\n-- a.emp_id < b.emp_id stops repeats like (A,B) and (B,A) and pairs with self\nSELECT a.name AS employee1, b.name AS employee2, a.department\nFROM employees a\nJOIN employees b ON a.department = b.department AND a.emp_id < b.emp_id\nORDER BY a.department, a.emp_id, b.emp_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "employee1",
+        "employee2",
+        "department"
+      ],
+      "rows": [
+        [
+          "Priya",
+          "Sneha",
+          "HR"
+        ],
+        [
+          "Priya",
+          "Karan",
+          "HR"
+        ],
+        [
+          "Sneha",
+          "Karan",
+          "HR"
+        ],
+        [
+          "Rahul",
+          "Aman",
+          "IT"
+        ],
+        [
+          "Rahul",
+          "Neha",
+          "IT"
+        ],
+        [
+          "Aman",
+          "Neha",
+          "IT"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 60,
+    "title": "Count Employees Per Department With LEFT JOIN",
+    "question": "Write a SQL query to show how many employees each department has, including departments with zero employees.",
+    "solution": "CREATE TABLE departments (dept_id INTEGER PRIMARY KEY, dept_name VARCHAR(30));\nINSERT INTO departments VALUES (1, 'IT'), (2, 'HR'), (3, 'Sales'), (4, 'Legal');\nCREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), dept_id INTEGER, salary INTEGER);\nINSERT INTO employees VALUES (1, 'Rahul', 1, 55000), (2, 'Priya', 2, 42000), (3, 'Aman', 1, 65000),\n  (4, 'Sneha', 3, 48000), (5, 'Vikram', NULL, 45000), (6, 'Neha', 1, 72000);\n\n-- COUNT(e.emp_id) ignores NULLs, so empty departments show 0\nSELECT d.dept_name, COUNT(e.emp_id) AS total_employees\nFROM departments d\nLEFT JOIN employees e ON d.dept_id = e.dept_id\nGROUP BY d.dept_name\nORDER BY total_employees DESC, d.dept_name;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "dept_name",
+        "total_employees"
+      ],
+      "rows": [
+        [
+          "IT",
+          "3"
+        ],
+        [
+          "HR",
+          "1"
+        ],
+        [
+          "Sales",
+          "1"
+        ],
+        [
+          "Legal",
+          "0"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 61,
+    "title": "Join Three Tables",
+    "question": "Write a SQL query to show student names with the courses they are enrolled in by joining three tables.",
+    "solution": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name VARCHAR(30));\nINSERT INTO students VALUES (1, 'Rahul'), (2, 'Priya'), (3, 'Aman');\nCREATE TABLE courses (course_id INTEGER PRIMARY KEY, title VARCHAR(30));\nINSERT INTO courses VALUES (10, 'SQL'), (20, 'Python');\nCREATE TABLE enrollments (student_id INTEGER, course_id INTEGER);\nINSERT INTO enrollments VALUES (1, 10), (1, 20), (2, 10), (3, 20);\n\n-- enrollments links students and courses (a many-to-many relation)\nSELECT s.name, c.title\nFROM students s\nJOIN enrollments e ON s.student_id = e.student_id\nJOIN courses c ON e.course_id = c.course_id\nORDER BY s.name, c.title;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "title"
+      ],
+      "rows": [
+        [
+          "Aman",
+          "Python"
+        ],
+        [
+          "Priya",
+          "SQL"
+        ],
+        [
+          "Rahul",
+          "Python"
+        ],
+        [
+          "Rahul",
+          "SQL"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 62,
+    "title": "UNION of Two City Lists",
+    "question": "Write a SQL query to get one list of distinct cities from the customers and suppliers tables using UNION.",
+    "solution": "CREATE TABLE customers (name VARCHAR(30), city VARCHAR(30));\nINSERT INTO customers VALUES ('Rahul', 'Mumbai'), ('Priya', 'Delhi'), ('Aman', 'Pune');\nCREATE TABLE suppliers (name VARCHAR(30), city VARCHAR(30));\nINSERT INTO suppliers VALUES ('Fresh Mart', 'Delhi'), ('Agro Ltd', 'Nashik'), ('Daily Needs', 'Mumbai');\n\n-- UNION removes duplicate rows\nSELECT city FROM customers\nUNION\nSELECT city FROM suppliers\nORDER BY city;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "city"
+      ],
+      "rows": [
+        [
+          "Delhi"
+        ],
+        [
+          "Mumbai"
+        ],
+        [
+          "Nashik"
+        ],
+        [
+          "Pune"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 63,
+    "title": "UNION ALL Keeps Duplicates",
+    "question": "Write a SQL query to combine the sales of two years into one result with UNION ALL.",
+    "solution": "CREATE TABLE sales_2023 (product VARCHAR(20), amount INTEGER);\nINSERT INTO sales_2023 VALUES ('Pen', 500), ('Book', 900);\nCREATE TABLE sales_2024 (product VARCHAR(20), amount INTEGER);\nINSERT INTO sales_2024 VALUES ('Pen', 650), ('Book', 900), ('Bag', 1200);\n\n-- UNION ALL does not remove duplicates, and it is faster than UNION\nSELECT 2023 AS year, product, amount FROM sales_2023\nUNION ALL\nSELECT 2024, product, amount FROM sales_2024\nORDER BY year, product;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "year",
+        "product",
+        "amount"
+      ],
+      "rows": [
+        [
+          "2023",
+          "Book",
+          "900"
+        ],
+        [
+          "2023",
+          "Pen",
+          "500"
+        ],
+        [
+          "2024",
+          "Bag",
+          "1200"
+        ],
+        [
+          "2024",
+          "Book",
+          "900"
+        ],
+        [
+          "2024",
+          "Pen",
+          "650"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 64,
+    "title": "INTERSECT Common Customers",
+    "question": "Write a SQL query to find the people who are both in the online_buyers and the store_buyers tables.",
+    "solution": "CREATE TABLE online_buyers (name VARCHAR(30));\nINSERT INTO online_buyers VALUES ('Rahul'), ('Priya'), ('Aman'), ('Neha');\nCREATE TABLE store_buyers (name VARCHAR(30));\nINSERT INTO store_buyers VALUES ('Priya'), ('Sneha'), ('Neha');\n\n-- INTERSECT returns only the rows found in both results\nSELECT name FROM online_buyers\nINTERSECT\nSELECT name FROM store_buyers\nORDER BY name;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name"
+      ],
+      "rows": [
+        [
+          "Neha"
+        ],
+        [
+          "Priya"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 65,
+    "title": "EXCEPT Only Online Buyers",
+    "question": "Write a SQL query to find the people who buy online but never in the store using EXCEPT.",
+    "solution": "CREATE TABLE online_buyers (name VARCHAR(30));\nINSERT INTO online_buyers VALUES ('Rahul'), ('Priya'), ('Aman'), ('Neha');\nCREATE TABLE store_buyers (name VARCHAR(30));\nINSERT INTO store_buyers VALUES ('Priya'), ('Sneha'), ('Neha');\n\n-- EXCEPT (MINUS in Oracle) returns rows of the first query that are not in the second\nSELECT name FROM online_buyers\nEXCEPT\nSELECT name FROM store_buyers\nORDER BY name;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name"
+      ],
+      "rows": [
+        [
+          "Aman"
+        ],
+        [
+          "Rahul"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 66,
+    "title": "EXISTS Customers Who Placed Orders",
+    "question": "Write a SQL query to list the customers who have placed at least one order using EXISTS.",
+    "solution": "CREATE TABLE customers (cust_id INTEGER PRIMARY KEY, name VARCHAR(30), city VARCHAR(30));\nINSERT INTO customers VALUES (1, 'Rahul', 'Mumbai'), (2, 'Priya', 'Delhi'), (3, 'Aman', 'Pune'), (4, 'Sneha', 'Mumbai');\nCREATE TABLE orders (order_id INTEGER PRIMARY KEY, cust_id INTEGER, amount INTEGER, order_date DATE);\nINSERT INTO orders VALUES (101, 1, 2500, '2024-01-05'), (102, 1, 1200, '2024-01-18'), (103, 2, 3000, '2024-02-02'),\n  (104, 4, 800, '2024-02-10'), (105, 2, 1500, '2024-03-01');\n\n-- EXISTS is true when the subquery returns at least one row\nSELECT c.name\nFROM customers c\nWHERE EXISTS (SELECT 1 FROM orders o WHERE o.cust_id = c.cust_id)\nORDER BY c.name;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name"
+      ],
+      "rows": [
+        [
+          "Priya"
+        ],
+        [
+          "Rahul"
+        ],
+        [
+          "Sneha"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 67,
+    "title": "NOT EXISTS Customers Without Orders",
+    "question": "Write a SQL query to list customers who have never placed an order using NOT EXISTS.",
+    "solution": "CREATE TABLE customers (cust_id INTEGER PRIMARY KEY, name VARCHAR(30), city VARCHAR(30));\nINSERT INTO customers VALUES (1, 'Rahul', 'Mumbai'), (2, 'Priya', 'Delhi'), (3, 'Aman', 'Pune'), (4, 'Sneha', 'Mumbai');\nCREATE TABLE orders (order_id INTEGER PRIMARY KEY, cust_id INTEGER, amount INTEGER, order_date DATE);\nINSERT INTO orders VALUES (101, 1, 2500, '2024-01-05'), (102, 1, 1200, '2024-01-18'), (103, 2, 3000, '2024-02-02'),\n  (104, 4, 800, '2024-02-10'), (105, 2, 1500, '2024-03-01');\n\nSELECT c.name, c.city\nFROM customers c\nWHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.cust_id = c.cust_id);\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "city"
+      ],
+      "rows": [
+        [
+          "Aman",
+          "Pune"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 68,
+    "title": "Salary Greater Than ANY HR Salary",
+    "question": "Write a SQL query to find non-HR employees who earn more than at least one HR employee (the ANY idea).",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), department VARCHAR(30), salary INTEGER, city VARCHAR(30));\nINSERT INTO employees VALUES (1, 'Rahul', 'IT', 55000, 'Mumbai'), (2, 'Priya', 'HR', 42000, 'Delhi'), (3, 'Aman', 'IT', 65000, 'Pune'),\n  (4, 'Sneha', 'Sales', 48000, 'Mumbai'), (5, 'Vikram', 'Sales', 48000, 'Delhi'), (6, 'Neha', 'IT', 72000, 'Pune'),\n  (7, 'Karan', 'HR', 39000, 'Mumbai'), (8, 'Anita', 'Finance', 60000, 'Delhi');\n\n-- MySQL/PostgreSQL: salary > ANY (SELECT salary ...) means greater than at least one value.\n-- SQLite has no ANY, so we write the same thing with the smallest value:\nSELECT name, department, salary\nFROM employees\nWHERE salary > (SELECT MIN(salary) FROM employees WHERE department = 'HR')\n  AND department <> 'HR'\nORDER BY salary;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "department",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Sneha",
+          "Sales",
+          "48000"
+        ],
+        [
+          "Vikram",
+          "Sales",
+          "48000"
+        ],
+        [
+          "Rahul",
+          "IT",
+          "55000"
+        ],
+        [
+          "Anita",
+          "Finance",
+          "60000"
+        ],
+        [
+          "Aman",
+          "IT",
+          "65000"
+        ],
+        [
+          "Neha",
+          "IT",
+          "72000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 69,
+    "title": "Salary Greater Than ALL Sales Salaries",
+    "question": "Write a SQL query to find employees who earn more than every Sales employee (the ALL idea).",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), department VARCHAR(30), salary INTEGER, city VARCHAR(30));\nINSERT INTO employees VALUES (1, 'Rahul', 'IT', 55000, 'Mumbai'), (2, 'Priya', 'HR', 42000, 'Delhi'), (3, 'Aman', 'IT', 65000, 'Pune'),\n  (4, 'Sneha', 'Sales', 48000, 'Mumbai'), (5, 'Vikram', 'Sales', 48000, 'Delhi'), (6, 'Neha', 'IT', 72000, 'Pune'),\n  (7, 'Karan', 'HR', 39000, 'Mumbai'), (8, 'Anita', 'Finance', 60000, 'Delhi');\n\n-- MySQL/PostgreSQL: salary > ALL (SELECT salary ...) means greater than every value.\n-- SQLite has no ALL, so we write the same thing with the largest value:\nSELECT name, department, salary\nFROM employees\nWHERE salary > (SELECT MAX(salary) FROM employees WHERE department = 'Sales')\nORDER BY salary;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "department",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "IT",
+          "55000"
+        ],
+        [
+          "Anita",
+          "Finance",
+          "60000"
+        ],
+        [
+          "Aman",
+          "IT",
+          "65000"
+        ],
+        [
+          "Neha",
+          "IT",
+          "72000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 70,
+    "title": "CASE to Grade Students",
+    "question": "Write a SQL query to give each student a grade (A, B, C or Fail) based on marks using CASE.",
+    "solution": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name VARCHAR(30), marks INTEGER);\nINSERT INTO students VALUES (1, 'Rahul', 92), (2, 'Priya', 78), (3, 'Aman', 55), (4, 'Sneha', 34), (5, 'Neha', 67);\n\n-- CASE checks the conditions from top to bottom and returns the first match\nSELECT name, marks,\n  CASE\n    WHEN marks >= 80 THEN 'A'\n    WHEN marks >= 60 THEN 'B'\n    WHEN marks >= 40 THEN 'C'\n    ELSE 'Fail'\n  END AS grade\nFROM students\nORDER BY marks DESC;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "marks",
+        "grade"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "92",
+          "A"
+        ],
+        [
+          "Priya",
+          "78",
+          "B"
+        ],
+        [
+          "Neha",
+          "67",
+          "B"
+        ],
+        [
+          "Aman",
+          "55",
+          "C"
+        ],
+        [
+          "Sneha",
+          "34",
+          "Fail"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 71,
+    "title": "Count With CASE Inside SUM",
+    "question": "Write a SQL query to count how many students passed and how many failed in one row using CASE.",
+    "solution": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name VARCHAR(30), marks INTEGER);\nINSERT INTO students VALUES (1, 'Rahul', 92), (2, 'Priya', 78), (3, 'Aman', 55), (4, 'Sneha', 34), (5, 'Neha', 67);\n\n-- each CASE gives 1 or 0, and SUM adds them up\nSELECT\n  SUM(CASE WHEN marks >= 40 THEN 1 ELSE 0 END) AS passed,\n  SUM(CASE WHEN marks < 40 THEN 1 ELSE 0 END) AS failed\nFROM students;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "passed",
+        "failed"
+      ],
+      "rows": [
+        [
+          "4",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 72,
+    "title": "Scalar Subquery Above Average Salary",
+    "question": "Write a SQL query to find employees who earn more than the average salary.",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), department VARCHAR(30), salary INTEGER, city VARCHAR(30));\nINSERT INTO employees VALUES (1, 'Rahul', 'IT', 55000, 'Mumbai'), (2, 'Priya', 'HR', 42000, 'Delhi'), (3, 'Aman', 'IT', 65000, 'Pune'),\n  (4, 'Sneha', 'Sales', 48000, 'Mumbai'), (5, 'Vikram', 'Sales', 48000, 'Delhi'), (6, 'Neha', 'IT', 72000, 'Pune'),\n  (7, 'Karan', 'HR', 39000, 'Mumbai'), (8, 'Anita', 'Finance', 60000, 'Delhi');\n\n-- the inner query returns a single value (the average)\nSELECT name, salary\nFROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees)\nORDER BY salary DESC;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Neha",
+          "72000"
+        ],
+        [
+          "Aman",
+          "65000"
+        ],
+        [
+          "Anita",
+          "60000"
+        ],
+        [
+          "Rahul",
+          "55000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 73,
+    "title": "IN Subquery for Mumbai Customers' Orders",
+    "question": "Write a SQL query to list the orders placed by customers who live in Mumbai using an IN subquery.",
+    "solution": "CREATE TABLE customers (cust_id INTEGER PRIMARY KEY, name VARCHAR(30), city VARCHAR(30));\nINSERT INTO customers VALUES (1, 'Rahul', 'Mumbai'), (2, 'Priya', 'Delhi'), (3, 'Aman', 'Pune'), (4, 'Sneha', 'Mumbai');\nCREATE TABLE orders (order_id INTEGER PRIMARY KEY, cust_id INTEGER, amount INTEGER, order_date DATE);\nINSERT INTO orders VALUES (101, 1, 2500, '2024-01-05'), (102, 1, 1200, '2024-01-18'), (103, 2, 3000, '2024-02-02'),\n  (104, 4, 800, '2024-02-10'), (105, 2, 1500, '2024-03-01');\n\nSELECT order_id, cust_id, amount\nFROM orders\nWHERE cust_id IN (SELECT cust_id FROM customers WHERE city = 'Mumbai')\nORDER BY order_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "order_id",
+        "cust_id",
+        "amount"
+      ],
+      "rows": [
+        [
+          "101",
+          "1",
+          "2500"
+        ],
+        [
+          "102",
+          "1",
+          "1200"
+        ],
+        [
+          "104",
+          "4",
+          "800"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 74,
+    "title": "NOT IN Subquery Unassigned Employees",
+    "question": "Write a SQL query to list the employees whose department id is not present in the departments table list of 'IT' and 'HR'.",
+    "solution": "CREATE TABLE departments (dept_id INTEGER PRIMARY KEY, dept_name VARCHAR(30));\nINSERT INTO departments VALUES (1, 'IT'), (2, 'HR'), (3, 'Sales'), (4, 'Legal');\nCREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), dept_id INTEGER, salary INTEGER);\nINSERT INTO employees VALUES (1, 'Rahul', 1, 55000), (2, 'Priya', 2, 42000), (3, 'Aman', 1, 65000),\n  (4, 'Sneha', 3, 48000), (5, 'Vikram', NULL, 45000), (6, 'Neha', 1, 72000);\n\n-- NOT IN with a subquery; the subquery never returns NULL here, so it is safe\nSELECT name, dept_id\nFROM employees\nWHERE dept_id IS NOT NULL\n  AND dept_id NOT IN (SELECT dept_id FROM departments WHERE dept_name IN ('IT', 'HR'))\nORDER BY emp_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "dept_id"
+      ],
+      "rows": [
+        [
+          "Sneha",
+          "3"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 75,
+    "title": "Correlated Subquery Above Department Average",
+    "question": "Write a SQL query to find employees who earn more than the average salary of their own department.",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), department VARCHAR(30), salary INTEGER, city VARCHAR(30));\nINSERT INTO employees VALUES (1, 'Rahul', 'IT', 55000, 'Mumbai'), (2, 'Priya', 'HR', 42000, 'Delhi'), (3, 'Aman', 'IT', 65000, 'Pune'),\n  (4, 'Sneha', 'Sales', 48000, 'Mumbai'), (5, 'Vikram', 'Sales', 48000, 'Delhi'), (6, 'Neha', 'IT', 72000, 'Pune'),\n  (7, 'Karan', 'HR', 39000, 'Mumbai'), (8, 'Anita', 'Finance', 60000, 'Delhi');\n\n-- the inner query uses e.department from the outer query, so it runs for each row\nSELECT e.name, e.department, e.salary\nFROM employees e\nWHERE e.salary > (SELECT AVG(x.salary) FROM employees x WHERE x.department = e.department)\nORDER BY e.department, e.salary DESC;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "department",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Priya",
+          "HR",
+          "42000"
+        ],
+        [
+          "Neha",
+          "IT",
+          "72000"
+        ],
+        [
+          "Aman",
+          "IT",
+          "65000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 76,
+    "title": "UPPER LOWER and LENGTH",
+    "question": "Write a SQL query to show each name in capital letters, in small letters and its length.",
+    "solution": "CREATE TABLE students (id INTEGER PRIMARY KEY, name VARCHAR(30));\nINSERT INTO students VALUES (1, 'Rahul'), (2, 'Priya'), (3, 'Sneha');\n\nSELECT name, UPPER(name) AS upper_name, LOWER(name) AS lower_name, LENGTH(name) AS name_length\nFROM students\nORDER BY id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "upper_name",
+        "lower_name",
+        "name_length"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "RAHUL",
+          "rahul",
+          "5"
+        ],
+        [
+          "Priya",
+          "PRIYA",
+          "priya",
+          "5"
+        ],
+        [
+          "Sneha",
+          "SNEHA",
+          "sneha",
+          "5"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 77,
+    "title": "SUBSTR to Cut Part of a Text",
+    "question": "Write a SQL query to show the first 3 letters of each name and the 2-letter city code.",
+    "solution": "CREATE TABLE people (id INTEGER PRIMARY KEY, name VARCHAR(30), city VARCHAR(30));\nINSERT INTO people VALUES (1, 'Rahul', 'Mumbai'), (2, 'Priya', 'Delhi'), (3, 'Sneha', 'Pune');\n\n-- SUBSTR(text, start, length): the first character is position 1\nSELECT name, SUBSTR(name, 1, 3) AS short_name, UPPER(SUBSTR(city, 1, 2)) AS city_code\nFROM people\nORDER BY id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "short_name",
+        "city_code"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "Rah",
+          "MU"
+        ],
+        [
+          "Priya",
+          "Pri",
+          "DE"
+        ],
+        [
+          "Sneha",
+          "Sne",
+          "PU"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 78,
+    "title": "ROUND and ABS Functions",
+    "question": "Write a SQL query to round prices to one decimal place and to show the absolute difference from a target price of 100.",
+    "solution": "CREATE TABLE products (id INTEGER PRIMARY KEY, name VARCHAR(20), price DECIMAL(10,2));\nINSERT INTO products VALUES (1, 'Pen', 99.46), (2, 'Book', 120.75), (3, 'Bag', 100.04);\n\nSELECT name, price, ROUND(price, 1) AS rounded, ABS(price - 100) AS difference\nFROM products\nORDER BY id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "price",
+        "rounded",
+        "difference"
+      ],
+      "rows": [
+        [
+          "Pen",
+          "99.46",
+          "99.5",
+          "0.5400000000000063"
+        ],
+        [
+          "Book",
+          "120.75",
+          "120.8",
+          "20.75"
+        ],
+        [
+          "Bag",
+          "100.04",
+          "100.0",
+          "0.04000000000000625"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 79,
+    "title": "COALESCE Replaces NULL",
+    "question": "Write a SQL query to show 'Not given' wherever a phone number is NULL using COALESCE.",
+    "solution": "CREATE TABLE contacts (id INTEGER PRIMARY KEY, name VARCHAR(30), phone VARCHAR(15));\nINSERT INTO contacts VALUES (1, 'Rahul', '9876543210'), (2, 'Priya', NULL), (3, 'Aman', '9123456780'), (4, 'Sneha', NULL);\n\n-- COALESCE returns the first value that is not NULL\nSELECT name, COALESCE(phone, 'Not given') AS phone\nFROM contacts\nORDER BY id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "phone"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "9876543210"
+        ],
+        [
+          "Priya",
+          "Not given"
+        ],
+        [
+          "Aman",
+          "9123456780"
+        ],
+        [
+          "Sneha",
+          "Not given"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 80,
+    "title": "CREATE TABLE With PRIMARY KEY NOT NULL UNIQUE",
+    "question": "Write a SQL script to create a users table with a primary key, a NOT NULL name and a UNIQUE email, then insert and show rows.",
+    "solution": "CREATE TABLE users (\n  user_id INTEGER PRIMARY KEY,        -- unique and not NULL\n  name    VARCHAR(30) NOT NULL,       -- must always have a value\n  email   VARCHAR(50) UNIQUE          -- no two users can share an email\n);\nINSERT INTO users VALUES (1, 'Rahul', 'rahul@example.com');\nINSERT INTO users VALUES (2, 'Priya', 'priya@example.com');\n\nSELECT * FROM users ORDER BY user_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "user_id",
+        "name",
+        "email"
+      ],
+      "rows": [
+        [
+          "1",
+          "Rahul",
+          "rahul@example.com"
+        ],
+        [
+          "2",
+          "Priya",
+          "priya@example.com"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 81,
+    "title": "CHECK and DEFAULT Constraints",
+    "question": "Write a SQL script to create an accounts table where balance cannot be negative and status defaults to 'active'.",
+    "solution": "CREATE TABLE accounts (\n  acc_id  INTEGER PRIMARY KEY,\n  holder  VARCHAR(30) NOT NULL,\n  balance DECIMAL(10,2) CHECK (balance >= 0),   -- rejects negative values\n  status  VARCHAR(10) DEFAULT 'active'           -- used when no value is given\n);\nINSERT INTO accounts (acc_id, holder, balance) VALUES (1, 'Rahul', 5000);\nINSERT INTO accounts (acc_id, holder, balance, status) VALUES (2, 'Priya', 0, 'closed');\n\nSELECT * FROM accounts ORDER BY acc_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "acc_id",
+        "holder",
+        "balance",
+        "status"
+      ],
+      "rows": [
+        [
+          "1",
+          "Rahul",
+          "5000",
+          "active"
+        ],
+        [
+          "2",
+          "Priya",
+          "0",
+          "closed"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 82,
+    "title": "FOREIGN KEY Links Two Tables",
+    "question": "Write a SQL script that creates a parent table and a child table linked with a FOREIGN KEY, then join them.",
+    "solution": "CREATE TABLE departments (dept_id INTEGER PRIMARY KEY, dept_name VARCHAR(30) NOT NULL);\nCREATE TABLE employees (\n  emp_id  INTEGER PRIMARY KEY,\n  name    VARCHAR(30) NOT NULL,\n  dept_id INTEGER,\n  FOREIGN KEY (dept_id) REFERENCES departments (dept_id)   -- must match an existing department\n);\nINSERT INTO departments VALUES (1, 'IT'), (2, 'HR');\nINSERT INTO employees VALUES (1, 'Rahul', 1), (2, 'Priya', 2), (3, 'Aman', 1);\n\nSELECT e.name, d.dept_name\nFROM employees e\nJOIN departments d ON e.dept_id = d.dept_id\nORDER BY e.emp_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "dept_name"
+      ],
+      "rows": [
+        [
+          "Rahul",
+          "IT"
+        ],
+        [
+          "Priya",
+          "HR"
+        ],
+        [
+          "Aman",
+          "IT"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 83,
+    "title": "ALTER TABLE ADD COLUMN",
+    "question": "Write a SQL script to add a new column city to an existing students table and fill it for one student.",
+    "solution": "CREATE TABLE students (id INTEGER PRIMARY KEY, name VARCHAR(30));\nINSERT INTO students VALUES (1, 'Rahul'), (2, 'Priya');\n\n-- add a column: existing rows get NULL\nALTER TABLE students ADD COLUMN city VARCHAR(30);\nUPDATE students SET city = 'Mumbai' WHERE id = 1;\n\nSELECT * FROM students ORDER BY id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "id",
+        "name",
+        "city"
+      ],
+      "rows": [
+        [
+          "1",
+          "Rahul",
+          "Mumbai"
+        ],
+        [
+          "2",
+          "Priya",
+          "NULL"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 84,
+    "title": "DROP TABLE Removes a Table",
+    "question": "Write a SQL script that drops a temporary table and checks that the other table is still there.",
+    "solution": "CREATE TABLE temp_notes (id INTEGER, note VARCHAR(50));\nCREATE TABLE students (id INTEGER PRIMARY KEY, name VARCHAR(30));\nINSERT INTO students VALUES (1, 'Rahul'), (2, 'Priya');\n\n-- DROP TABLE deletes the table and all its data\nDROP TABLE temp_notes;\n\nSELECT * FROM students ORDER BY id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "id",
+        "name"
+      ],
+      "rows": [
+        [
+          "1",
+          "Rahul"
+        ],
+        [
+          "2",
+          "Priya"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 85,
+    "title": "CREATE INDEX for Faster Search",
+    "question": "Write a SQL script to create an index on the email column and then search by email.",
+    "solution": "CREATE TABLE users (user_id INTEGER PRIMARY KEY, name VARCHAR(30), email VARCHAR(50));\nINSERT INTO users VALUES (1, 'Rahul', 'rahul@example.com'), (2, 'Priya', 'priya@example.com'), (3, 'Aman', 'aman@example.com');\n\n-- an index lets the database find rows by email without reading the whole table\nCREATE INDEX idx_users_email ON users (email);\n\nSELECT user_id, name FROM users WHERE email = 'priya@example.com';\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "user_id",
+        "name"
+      ],
+      "rows": [
+        [
+          "2",
+          "Priya"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 86,
+    "title": "CREATE VIEW for IT Employees",
+    "question": "Write a SQL script to create a view that shows only IT employees and then query the view.",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), department VARCHAR(30), salary INTEGER, city VARCHAR(30));\nINSERT INTO employees VALUES (1, 'Rahul', 'IT', 55000, 'Mumbai'), (2, 'Priya', 'HR', 42000, 'Delhi'), (3, 'Aman', 'IT', 65000, 'Pune'),\n  (4, 'Sneha', 'Sales', 48000, 'Mumbai'), (5, 'Vikram', 'Sales', 48000, 'Delhi'), (6, 'Neha', 'IT', 72000, 'Pune'),\n  (7, 'Karan', 'HR', 39000, 'Mumbai'), (8, 'Anita', 'Finance', 60000, 'Delhi');\n\n-- a view is a saved SELECT query that behaves like a table\nCREATE VIEW it_employees AS\nSELECT emp_id, name, salary FROM employees WHERE department = 'IT';\n\nSELECT * FROM it_employees ORDER BY emp_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "emp_id",
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "1",
+          "Rahul",
+          "55000"
+        ],
+        [
+          "3",
+          "Aman",
+          "65000"
+        ],
+        [
+          "6",
+          "Neha",
+          "72000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 87,
+    "title": "View With Department Summary",
+    "question": "Write a SQL script to create a view with the total salary of each department and read the departments that cost more than 100000.",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), department VARCHAR(30), salary INTEGER, city VARCHAR(30));\nINSERT INTO employees VALUES (1, 'Rahul', 'IT', 55000, 'Mumbai'), (2, 'Priya', 'HR', 42000, 'Delhi'), (3, 'Aman', 'IT', 65000, 'Pune'),\n  (4, 'Sneha', 'Sales', 48000, 'Mumbai'), (5, 'Vikram', 'Sales', 48000, 'Delhi'), (6, 'Neha', 'IT', 72000, 'Pune'),\n  (7, 'Karan', 'HR', 39000, 'Mumbai'), (8, 'Anita', 'Finance', 60000, 'Delhi');\n\nCREATE VIEW dept_summary AS\nSELECT department, COUNT(*) AS employees, SUM(salary) AS total_salary\nFROM employees\nGROUP BY department;\n\n-- a view can be filtered and sorted like any table\nSELECT * FROM dept_summary WHERE total_salary > 100000 ORDER BY total_salary DESC;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "department",
+        "employees",
+        "total_salary"
+      ],
+      "rows": [
+        [
+          "IT",
+          "3",
+          "192000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 88,
+    "title": "Transaction With COMMIT",
+    "question": "Write a SQL script that moves 1000 rupees from one account to another inside a transaction and saves it with COMMIT.",
+    "solution": "CREATE TABLE accounts (acc_id INTEGER PRIMARY KEY, holder VARCHAR(30), balance INTEGER);\nBEGIN;\nINSERT INTO accounts VALUES (1, 'Rahul', 5000), (2, 'Priya', 3000);\nCOMMIT;\n\n-- the transfer: both updates succeed together or not at all\nBEGIN;\nUPDATE accounts SET balance = balance - 1000 WHERE acc_id = 1;\nUPDATE accounts SET balance = balance + 1000 WHERE acc_id = 2;\nCOMMIT;   -- both changes are saved together\n\nSELECT * FROM accounts ORDER BY acc_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "acc_id",
+        "holder",
+        "balance"
+      ],
+      "rows": [
+        [
+          "1",
+          "Rahul",
+          "4000"
+        ],
+        [
+          "2",
+          "Priya",
+          "4000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 89,
+    "title": "Transaction With ROLLBACK",
+    "question": "Write a SQL script that starts a transaction, deletes all rows by mistake and undoes it with ROLLBACK.",
+    "solution": "CREATE TABLE products (id INTEGER PRIMARY KEY, name VARCHAR(20));\nBEGIN;\nINSERT INTO products VALUES (1, 'Pen'), (2, 'Book'), (3, 'Bag');\nCOMMIT;\n\nBEGIN;\nDELETE FROM products;   -- oops, no WHERE clause\nROLLBACK;               -- undo everything since BEGIN\n\nSELECT * FROM products ORDER BY id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "id",
+        "name"
+      ],
+      "rows": [
+        [
+          "1",
+          "Pen"
+        ],
+        [
+          "2",
+          "Book"
+        ],
+        [
+          "3",
+          "Bag"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 90,
+    "title": "Second Highest Salary",
+    "question": "Write a SQL query to find the second highest salary.",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), department VARCHAR(30), salary INTEGER, city VARCHAR(30));\nINSERT INTO employees VALUES (1, 'Rahul', 'IT', 55000, 'Mumbai'), (2, 'Priya', 'HR', 42000, 'Delhi'), (3, 'Aman', 'IT', 65000, 'Pune'),\n  (4, 'Sneha', 'Sales', 48000, 'Mumbai'), (5, 'Vikram', 'Sales', 48000, 'Delhi'), (6, 'Neha', 'IT', 72000, 'Pune'),\n  (7, 'Karan', 'HR', 39000, 'Mumbai'), (8, 'Anita', 'Finance', 60000, 'Delhi');\n\n-- the biggest salary that is smaller than the maximum\nSELECT MAX(salary) AS second_highest\nFROM employees\nWHERE salary < (SELECT MAX(salary) FROM employees);\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "second_highest"
+      ],
+      "rows": [
+        [
+          "65000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 91,
+    "title": "Find Duplicate Rows",
+    "question": "Write a SQL query to find the email addresses that appear more than once.",
+    "solution": "CREATE TABLE users (id INTEGER PRIMARY KEY, name VARCHAR(30), email VARCHAR(50));\nINSERT INTO users VALUES (1, 'Rahul', 'rahul@example.com'), (2, 'Priya', 'priya@example.com'),\n  (3, 'Rahul K', 'rahul@example.com'), (4, 'Aman', 'aman@example.com'), (5, 'Priya S', 'priya@example.com'),\n  (6, 'Rahul Kumar', 'rahul@example.com');\n\n-- group by the column and keep groups with more than one row\nSELECT email, COUNT(*) AS times\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1\nORDER BY times DESC, email;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "email",
+        "times"
+      ],
+      "rows": [
+        [
+          "rahul@example.com",
+          "3"
+        ],
+        [
+          "priya@example.com",
+          "2"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 92,
+    "title": "Delete Duplicate Rows Keep One",
+    "question": "Write a SQL script to delete duplicate emails but keep the row with the smallest id.",
+    "solution": "CREATE TABLE users (id INTEGER PRIMARY KEY, email VARCHAR(50));\nINSERT INTO users VALUES (1, 'rahul@example.com'), (2, 'priya@example.com'), (3, 'rahul@example.com'),\n  (4, 'aman@example.com'), (5, 'priya@example.com');\n\n-- keep only the smallest id of every email\nDELETE FROM users\nWHERE id NOT IN (SELECT MIN(id) FROM users GROUP BY email);\n\nSELECT * FROM users ORDER BY id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "id",
+        "email"
+      ],
+      "rows": [
+        [
+          "1",
+          "rahul@example.com"
+        ],
+        [
+          "2",
+          "priya@example.com"
+        ],
+        [
+          "4",
+          "aman@example.com"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 93,
+    "title": "Top 2 Salaries in Each Department",
+    "question": "Write a SQL query to find the two highest paid employees in every department.",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), department VARCHAR(30), salary INTEGER, city VARCHAR(30));\nINSERT INTO employees VALUES (1, 'Rahul', 'IT', 55000, 'Mumbai'), (2, 'Priya', 'HR', 42000, 'Delhi'), (3, 'Aman', 'IT', 65000, 'Pune'),\n  (4, 'Sneha', 'Sales', 48000, 'Mumbai'), (5, 'Vikram', 'Sales', 48000, 'Delhi'), (6, 'Neha', 'IT', 72000, 'Pune'),\n  (7, 'Karan', 'HR', 39000, 'Mumbai'), (8, 'Anita', 'Finance', 60000, 'Delhi');\n\n-- an employee is in the top 2 if fewer than 2 colleagues in the department earn more\nSELECT e.department, e.name, e.salary\nFROM employees e\nWHERE (SELECT COUNT(*) FROM employees x\n       WHERE x.department = e.department AND x.salary > e.salary) < 2\nORDER BY e.department, e.salary DESC, e.name;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "department",
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Finance",
+          "Anita",
+          "60000"
+        ],
+        [
+          "HR",
+          "Priya",
+          "42000"
+        ],
+        [
+          "HR",
+          "Karan",
+          "39000"
+        ],
+        [
+          "IT",
+          "Neha",
+          "72000"
+        ],
+        [
+          "IT",
+          "Aman",
+          "65000"
+        ],
+        [
+          "Sales",
+          "Sneha",
+          "48000"
+        ],
+        [
+          "Sales",
+          "Vikram",
+          "48000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 94,
+    "title": "Running Total With Correlated Subquery",
+    "question": "Write a SQL query to show each order with the running total of the amounts so far.",
+    "solution": "CREATE TABLE customers (cust_id INTEGER PRIMARY KEY, name VARCHAR(30), city VARCHAR(30));\nINSERT INTO customers VALUES (1, 'Rahul', 'Mumbai'), (2, 'Priya', 'Delhi'), (3, 'Aman', 'Pune'), (4, 'Sneha', 'Mumbai');\nCREATE TABLE orders (order_id INTEGER PRIMARY KEY, cust_id INTEGER, amount INTEGER, order_date DATE);\nINSERT INTO orders VALUES (101, 1, 2500, '2024-01-05'), (102, 1, 1200, '2024-01-18'), (103, 2, 3000, '2024-02-02'),\n  (104, 4, 800, '2024-02-10'), (105, 2, 1500, '2024-03-01');\n\n-- for every order, add up all orders up to that order id\nSELECT o.order_id, o.amount,\n  (SELECT SUM(x.amount) FROM orders x WHERE x.order_id <= o.order_id) AS running_total\nFROM orders o\nORDER BY o.order_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "order_id",
+        "amount",
+        "running_total"
+      ],
+      "rows": [
+        [
+          "101",
+          "2500",
+          "2500"
+        ],
+        [
+          "102",
+          "1200",
+          "3700"
+        ],
+        [
+          "103",
+          "3000",
+          "6700"
+        ],
+        [
+          "104",
+          "800",
+          "7500"
+        ],
+        [
+          "105",
+          "1500",
+          "9000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 95,
+    "title": "Employees Earning More Than Their Manager",
+    "question": "Write a SQL query to find employees whose salary is higher than their manager's salary.",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1, 'Aman', 65000, NULL), (2, 'Rahul', 55000, 1), (3, 'Neha', 72000, 1),\n  (4, 'Sneha', 50000, NULL), (5, 'Priya', 42000, 4), (6, 'Karan', 52000, 4);\n\nSELECT e.name AS employee, e.salary, m.name AS manager, m.salary AS manager_salary\nFROM employees e\nJOIN employees m ON e.manager_id = m.emp_id\nWHERE e.salary > m.salary\nORDER BY e.emp_id;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "employee",
+        "salary",
+        "manager",
+        "manager_salary"
+      ],
+      "rows": [
+        [
+          "Neha",
+          "72000",
+          "Aman",
+          "65000"
+        ],
+        [
+          "Karan",
+          "52000",
+          "Sneha",
+          "50000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 96,
+    "title": "Customers With No Orders Using NOT IN",
+    "question": "Write a SQL query to find customers who have not placed any order using NOT IN.",
+    "solution": "CREATE TABLE customers (cust_id INTEGER PRIMARY KEY, name VARCHAR(30), city VARCHAR(30));\nINSERT INTO customers VALUES (1, 'Rahul', 'Mumbai'), (2, 'Priya', 'Delhi'), (3, 'Aman', 'Pune'), (4, 'Sneha', 'Mumbai');\nCREATE TABLE orders (order_id INTEGER PRIMARY KEY, cust_id INTEGER, amount INTEGER, order_date DATE);\nINSERT INTO orders VALUES (101, 1, 2500, '2024-01-05'), (102, 1, 1200, '2024-01-18'), (103, 2, 3000, '2024-02-02'),\n  (104, 4, 800, '2024-02-10'), (105, 2, 1500, '2024-03-01');\n\n-- orders.cust_id has no NULLs here, so NOT IN is safe\nSELECT name, city\nFROM customers\nWHERE cust_id NOT IN (SELECT cust_id FROM orders)\nORDER BY name;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "city"
+      ],
+      "rows": [
+        [
+          "Aman",
+          "Pune"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 97,
+    "title": "Nth Highest Salary",
+    "question": "Write a SQL query to find the 3rd highest distinct salary.",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), department VARCHAR(30), salary INTEGER, city VARCHAR(30));\nINSERT INTO employees VALUES (1, 'Rahul', 'IT', 55000, 'Mumbai'), (2, 'Priya', 'HR', 42000, 'Delhi'), (3, 'Aman', 'IT', 65000, 'Pune'),\n  (4, 'Sneha', 'Sales', 48000, 'Mumbai'), (5, 'Vikram', 'Sales', 48000, 'Delhi'), (6, 'Neha', 'IT', 72000, 'Pune'),\n  (7, 'Karan', 'HR', 39000, 'Mumbai'), (8, 'Anita', 'Finance', 60000, 'Delhi');\n\n-- a salary is the 3rd highest when exactly 2 distinct salaries are bigger\nSELECT DISTINCT e.salary AS third_highest\nFROM employees e\nWHERE (SELECT COUNT(DISTINCT x.salary) FROM employees x WHERE x.salary > e.salary) = 2;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "third_highest"
+      ],
+      "rows": [
+        [
+          "60000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 98,
+    "title": "Department With Highest Total Salary",
+    "question": "Write a SQL query to find the department that spends the most on salaries.",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), department VARCHAR(30), salary INTEGER, city VARCHAR(30));\nINSERT INTO employees VALUES (1, 'Rahul', 'IT', 55000, 'Mumbai'), (2, 'Priya', 'HR', 42000, 'Delhi'), (3, 'Aman', 'IT', 65000, 'Pune'),\n  (4, 'Sneha', 'Sales', 48000, 'Mumbai'), (5, 'Vikram', 'Sales', 48000, 'Delhi'), (6, 'Neha', 'IT', 72000, 'Pune'),\n  (7, 'Karan', 'HR', 39000, 'Mumbai'), (8, 'Anita', 'Finance', 60000, 'Delhi');\n\nSELECT department, SUM(salary) AS total_salary\nFROM employees\nGROUP BY department\nORDER BY total_salary DESC\nLIMIT 1;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "department",
+        "total_salary"
+      ],
+      "rows": [
+        [
+          "IT",
+          "192000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 99,
+    "title": "Highest Paid Employee in Each Department",
+    "question": "Write a SQL query to show the highest paid employee of every department.",
+    "solution": "CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, name VARCHAR(30), department VARCHAR(30), salary INTEGER, city VARCHAR(30));\nINSERT INTO employees VALUES (1, 'Rahul', 'IT', 55000, 'Mumbai'), (2, 'Priya', 'HR', 42000, 'Delhi'), (3, 'Aman', 'IT', 65000, 'Pune'),\n  (4, 'Sneha', 'Sales', 48000, 'Mumbai'), (5, 'Vikram', 'Sales', 48000, 'Delhi'), (6, 'Neha', 'IT', 72000, 'Pune'),\n  (7, 'Karan', 'HR', 39000, 'Mumbai'), (8, 'Anita', 'Finance', 60000, 'Delhi');\n\n-- compare each salary with the maximum of its own department\nSELECT e.department, e.name, e.salary\nFROM employees e\nWHERE e.salary = (SELECT MAX(x.salary) FROM employees x WHERE x.department = e.department)\nORDER BY e.department, e.name;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "department",
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Finance",
+          "Anita",
+          "60000"
+        ],
+        [
+          "HR",
+          "Priya",
+          "42000"
+        ],
+        [
+          "IT",
+          "Neha",
+          "72000"
+        ],
+        [
+          "Sales",
+          "Sneha",
+          "48000"
+        ],
+        [
+          "Sales",
+          "Vikram",
+          "48000"
+        ]
+      ]
+    }
+  },
+  {
+    "num": 100,
+    "title": "Latest Order of Each Customer",
+    "question": "Write a SQL query to show the most recent order of every customer who has ordered.",
+    "solution": "CREATE TABLE customers (cust_id INTEGER PRIMARY KEY, name VARCHAR(30), city VARCHAR(30));\nINSERT INTO customers VALUES (1, 'Rahul', 'Mumbai'), (2, 'Priya', 'Delhi'), (3, 'Aman', 'Pune'), (4, 'Sneha', 'Mumbai');\nCREATE TABLE orders (order_id INTEGER PRIMARY KEY, cust_id INTEGER, amount INTEGER, order_date DATE);\nINSERT INTO orders VALUES (101, 1, 2500, '2024-01-05'), (102, 1, 1200, '2024-01-18'), (103, 2, 3000, '2024-02-02'),\n  (104, 4, 800, '2024-02-10'), (105, 2, 1500, '2024-03-01');\n\nSELECT c.name, o.order_id, o.order_date, o.amount\nFROM customers c\nJOIN orders o ON o.cust_id = c.cust_id\nWHERE o.order_date = (SELECT MAX(x.order_date) FROM orders x WHERE x.cust_id = c.cust_id)\nORDER BY c.name;\n",
+    "output": {
+      "type": "table",
+      "headers": [
+        "name",
+        "order_id",
+        "order_date",
+        "amount"
+      ],
+      "rows": [
+        [
+          "Priya",
+          "105",
+          "2024-03-01",
+          "1500"
+        ],
+        [
+          "Rahul",
+          "102",
+          "2024-01-18",
+          "1200"
+        ],
+        [
+          "Sneha",
+          "104",
+          "2024-02-10",
+          "800"
+        ]
+      ]
+    }
+  }
+]

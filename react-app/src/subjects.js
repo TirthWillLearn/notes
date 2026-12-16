@@ -25,6 +25,10 @@ import css_quiz from './data/css/quiz.json'
 import javascript_theory from './data/javascript/theory.json'
 import javascript_programs from './data/javascript/programs.json'
 import javascript_quiz from './data/javascript/quiz.json'
+import sql_theory from './data/sql/theory.json'
+import sql_programs from './data/sql/programs.json'
+import sql_quiz from './data/sql/quiz.json'
+import sql_challenges from './data/sql/challenges.json'
 
 const DATA = {
   python: { theory: python_theory, programs: python_programs, quiz: python_quiz },
@@ -35,6 +39,7 @@ const DATA = {
   html: { theory: html_theory, programs: html_programs, quiz: html_quiz },
   css: { theory: css_theory, programs: css_programs, quiz: css_quiz },
   javascript: { theory: javascript_theory, programs: javascript_programs, quiz: javascript_quiz },
+  sql: { theory: sql_theory, programs: sql_programs, quiz: sql_quiz, challenges: sql_challenges },
 }
 
 export const subjects = SUBJECT_LIST.map((m) => ({ ...m, ...DATA[m.slug] }))

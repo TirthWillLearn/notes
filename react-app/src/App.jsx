@@ -34,6 +34,7 @@ export default function App() {
         <Route path="/classes" element={<Classes />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/:slug" element={<SubjectIndex />} />
+        <Route path="/:slug/theory/:topicId/challenge" element={<Theory challenge />} />
         <Route path="/:slug/theory/:topicId?" element={<Theory />} />
         <Route path="/:slug/programs/:num?" element={<Programs />} />
         <Route path="/:slug/quiz" element={<Quiz />} />
