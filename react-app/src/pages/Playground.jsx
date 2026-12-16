@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Runner from '../components/Runner.jsx'
+import HtmlRunner from '../components/HtmlRunner.jsx'
 import { TerminalIcon } from '../components/icons.jsx'
 
 const LANGS = {
   python: { label: 'Python', code: `# Edit this code and press Run\nname = input("Your name: ")\nprint("Hello,", name + "!")\n\nfor i in range(1, 6):\n    print(i, "x 7 =", i * 7)\n` , input: 'Asha' },
   javascript: { label: 'JavaScript', code: `// Edit this code and press Run\nconst names = ["Asha", "Ravi", "Meera"];\n\nfor (const n of names) {\n  console.log("Hello, " + n + "!");\n}\n\nconsole.log(names.map((n) => n.length));\n` },
+  html: { label: 'HTML + CSS', code: `<style>\n  .card { max-width: 260px; padding: 16px; border-radius: 12px; background: #eaf3ff; text-align: center; }\n  button { padding: 8px 16px; border: 0; border-radius: 8px; background: #1769c2; color: white; cursor: pointer; }\n</style>\n\n<div class="card">\n  <h2>Hello!</h2>\n  <p>Edit this code and press Run.</p>\n  <button onclick="this.textContent = 'Clicked'">Click me</button>\n</div>\n` },
 }
 const KEY = (l) => `cca-playground-${l}`
 
@@ -24,7 +26,7 @@ export default function Playground() {
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><TerminalIcon size={24} /></span>
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Code Playground</h1>
-          <p className="mt-1 text-muted">Write and run Python or JavaScript right here in your browser. Nothing is installed and nothing is sent to a server.</p>
+          <p className="mt-1 text-muted">Write and run Python, JavaScript or HTML and CSS right here in your browser. Nothing is installed and nothing is sent to a server.</p>
         </div>
       </div>
 
@@ -36,13 +38,15 @@ export default function Playground() {
       </div>
 
       <div className="mt-4">
-        <Runner key={lang} lang={lang} code={code} onChange={change} initial={LANGS[lang].code} minRows={14} />
+        {lang === 'html'
+          ? <HtmlRunner key={lang} code={code} onChange={change} initial={LANGS[lang].code} minRows={14} />
+          : <Runner key={lang} lang={lang} code={code} onChange={change} initial={LANGS[lang].code} minRows={14} />}
       </div>
 
       <div className="mt-6 grid gap-3 text-sm text-slate-600 sm:grid-cols-3">
         <p className="rounded-lg border border-line bg-white p-4"><strong className="text-ink">Saved for you.</strong> Your code is kept in this browser, so it's still here next time.</p>
         <p className="rounded-lg border border-line bg-white p-4"><strong className="text-ink">Safe to experiment.</strong> Stuck in a loop? Press Stop. Programs also stop on their own after 20 seconds.</p>
-        <p className="rounded-lg border border-line bg-white p-4"><strong className="text-ink">Try the examples.</strong> Every Python example in the <Link to="/python/theory" className="font-semibold text-brand-700 hover:underline">notes</Link> has a Try it button.</p>
+        <p className="rounded-lg border border-line bg-white p-4"><strong className="text-ink">Try the examples.</strong> Every Python, JavaScript and HTML example in the <Link to="/python/theory" className="font-semibold text-brand-700 hover:underline">notes</Link> has a Try it button.</p>
       </div>
       <p className="mt-4 text-xs text-muted">Java, PHP and SQL can't run in a browser without a server, so those examples are read-only.</p>
     </main>

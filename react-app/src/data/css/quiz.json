@@ -1,0 +1,302 @@
+[
+  {
+    "question": "What does CSS stand for?",
+    "options": [
+      "Cascading Style Sheets",
+      "Creative Style System",
+      "Computer Style Sheets",
+      "Colorful Style Syntax"
+    ],
+    "answer": 0,
+    "explanation": "CSS stands for Cascading Style Sheets. It describes how HTML elements look on the screen.",
+    "level": "easy"
+  },
+  {
+    "question": "Which property changes the colour of text?",
+    "options": [
+      "font-color",
+      "color",
+      "text-color",
+      "fgcolor"
+    ],
+    "answer": 1,
+    "explanation": "The color property sets the text colour. font-color and text-color do not exist in CSS.",
+    "level": "easy"
+  },
+  {
+    "question": "How do you select an element with the class \"menu\"?",
+    "options": [
+      "#menu",
+      "menu",
+      ".menu",
+      ">menu"
+    ],
+    "answer": 2,
+    "explanation": "A dot selects a class (.menu). A hash (#menu) selects an id.",
+    "level": "easy"
+  },
+  {
+    "question": "Which CSS comment syntax is correct?",
+    "options": [
+      "// comment",
+      "<!-- comment -->",
+      "# comment",
+      "/* comment */"
+    ],
+    "answer": 3,
+    "explanation": "CSS comments start with /* and end with */. The other forms belong to JavaScript, HTML and other languages.",
+    "level": "easy"
+  },
+  {
+    "question": "Which property adds space inside an element, between content and border?",
+    "options": [
+      "padding",
+      "margin",
+      "spacing",
+      "gap"
+    ],
+    "answer": 0,
+    "explanation": "Padding is the space inside the border around the content. Margin is the space outside the border.",
+    "level": "easy"
+  },
+  {
+    "question": "Which declaration makes text bold?",
+    "options": [
+      "text-style: bold;",
+      "font-weight: bold;",
+      "font-style: bold;",
+      "text-bold: true;"
+    ],
+    "answer": 1,
+    "explanation": "font-weight controls boldness. font-style is used for italic.",
+    "level": "easy"
+  },
+  {
+    "question": "Which tag is the standard way to put CSS rules directly in an HTML page?",
+    "options": [
+      "<css>",
+      "<script>",
+      "<style>",
+      "<link>"
+    ],
+    "answer": 2,
+    "explanation": "CSS rules written inside a page go in a <style> element. <link> is used to attach an external CSS file.",
+    "level": "easy"
+  },
+  {
+    "question": "What does display: none do?",
+    "options": [
+      "Makes the element transparent but keeps its space",
+      "Makes the element tiny",
+      "Moves the element off screen",
+      "Removes the element from the page layout"
+    ],
+    "answer": 3,
+    "explanation": "display: none removes the element completely, so it takes no space. visibility: hidden or opacity: 0 keep the space.",
+    "level": "easy"
+  },
+  {
+    "question": "Which value makes an element a flex container?",
+    "options": [
+      "display: flex;",
+      "flex: container;",
+      "position: flex;",
+      "float: flex;"
+    ],
+    "answer": 0,
+    "explanation": "display: flex turns an element into a flex container, and its children become flex items.",
+    "level": "easy"
+  },
+  {
+    "question": "In the box model, what is the order from inside to outside?",
+    "options": [
+      "Content, margin, border, padding",
+      "Content, padding, border, margin",
+      "Padding, content, border, margin",
+      "Content, border, padding, margin"
+    ],
+    "answer": 1,
+    "explanation": "The box model layers are content, then padding, then border, then margin on the outside.",
+    "level": "medium"
+  },
+  {
+    "question": "What does box-sizing: border-box change?",
+    "options": [
+      "Margins are removed",
+      "The border becomes rounded",
+      "The width includes padding and border",
+      "The box becomes a circle"
+    ],
+    "answer": 2,
+    "explanation": "With border-box, the width and height you set include padding and border, which makes layouts easier to calculate.",
+    "level": "medium"
+  },
+  {
+    "question": "Which rule wins when two selectors have the same specificity?",
+    "options": [
+      "The one written first",
+      "The one with more properties",
+      "The shorter one",
+      "The one written last"
+    ],
+    "answer": 3,
+    "explanation": "With equal specificity the later rule in the stylesheet overrides the earlier one. This is the 'cascade' part of CSS.",
+    "level": "medium"
+  },
+  {
+    "question": "Which selector has the highest specificity?",
+    "options": [
+      "#intro",
+      "p.note",
+      "p",
+      "div p"
+    ],
+    "answer": 0,
+    "explanation": "An id selector beats classes, which beat element selectors. Inline styles beat all of them.",
+    "level": "medium"
+  },
+  {
+    "question": "What does the selector ul > li select?",
+    "options": [
+      "All li inside ul at any depth",
+      "Only li that are direct children of ul",
+      "The li right after a ul",
+      "All ul and li elements"
+    ],
+    "answer": 1,
+    "explanation": "The > combinator matches only direct children. A space would match descendants at any depth.",
+    "level": "medium"
+  },
+  {
+    "question": "What does position: absolute use as its reference?",
+    "options": [
+      "The parent always",
+      "The element's old position",
+      "The nearest positioned ancestor",
+      "The window always"
+    ],
+    "answer": 2,
+    "explanation": "An absolutely positioned element is placed relative to the nearest ancestor that has a position other than static; otherwise to the page.",
+    "level": "medium"
+  },
+  {
+    "question": "In a flex row, which property centres items vertically?",
+    "options": [
+      "justify-content",
+      "flex-wrap",
+      "text-align",
+      "align-items"
+    ],
+    "answer": 3,
+    "explanation": "In a row, justify-content works on the main (horizontal) axis and align-items on the cross (vertical) axis.",
+    "level": "medium"
+  },
+  {
+    "question": "What does grid-template-columns: repeat(3, 1fr) create?",
+    "options": [
+      "Three equal-width columns",
+      "One column three times taller",
+      "Three rows",
+      "Three fixed 1px columns"
+    ],
+    "answer": 0,
+    "explanation": "repeat(3, 1fr) makes three columns, each taking one equal share of the free space.",
+    "level": "medium"
+  },
+  {
+    "question": "Which code makes a background change smoothly over 0.5 seconds on hover?",
+    "options": [
+      "animation: 0.5s;",
+      "transition: background 0.5s;",
+      "transform: 0.5s;",
+      "delay: 0.5s;"
+    ],
+    "answer": 1,
+    "explanation": "transition animates a property change between two states, such as normal and :hover. animation needs @keyframes.",
+    "level": "medium"
+  },
+  {
+    "question": "How do you write a CSS variable and use it?",
+    "options": [
+      "$main: red; color: $main;",
+      "@main: red; color: @main;",
+      "--main: red; color: var(--main);",
+      "var main = red; color: main;"
+    ],
+    "answer": 2,
+    "explanation": "Custom properties start with two dashes and are read with var(). They are often defined on :root.",
+    "level": "medium"
+  },
+  {
+    "question": "What is the difference between visibility: hidden and display: none?",
+    "options": [
+      "No difference",
+      "hidden only works on text",
+      "none keeps the space, hidden removes it",
+      "hidden keeps the space, none removes it"
+    ],
+    "answer": 3,
+    "explanation": "visibility: hidden hides the element but it still occupies its space. display: none removes it from the layout.",
+    "level": "hard"
+  },
+  {
+    "question": "Why might a parent collapse to zero height when all its children are floated?",
+    "options": [
+      "Floated children are taken out of normal flow",
+      "Floats are not allowed in div",
+      "The parent has no border",
+      "Floats need position: relative"
+    ],
+    "answer": 0,
+    "explanation": "Floated elements leave the normal flow, so the parent does not count their height. A clearfix or overflow: hidden fixes it.",
+    "level": "hard"
+  },
+  {
+    "question": "Which media query applies styles only on screens up to 600px wide?",
+    "options": [
+      "@media (min-width: 600px)",
+      "@media (max-width: 600px)",
+      "@media screen > 600",
+      "@media (width = small)"
+    ],
+    "answer": 1,
+    "explanation": "max-width matches when the viewport is 600px or narrower. min-width is for 600px or wider.",
+    "level": "hard"
+  },
+  {
+    "question": "What does :nth-child(2n+1) select?",
+    "options": [
+      "Every second element",
+      "Only the first child",
+      "Odd-numbered children (1st, 3rd, 5th...)",
+      "The first two children"
+    ],
+    "answer": 2,
+    "explanation": "2n+1 produces 1, 3, 5 and so on, which is the same as the odd keyword.",
+    "level": "hard"
+  },
+  {
+    "question": "What is required for ::before to show something?",
+    "options": [
+      "position: fixed",
+      "A display: none rule",
+      "An id on the element",
+      "A content property"
+    ],
+    "answer": 3,
+    "explanation": "A ::before or ::after pseudo-element is only created when it has a content property, even an empty string.",
+    "level": "hard"
+  },
+  {
+    "question": "An element has z-index: 10 but still appears behind another one. What is a likely cause?",
+    "options": [
+      "The element has position: static",
+      "z-index needs a number below 5",
+      "z-index only works on text",
+      "Margins are too large"
+    ],
+    "answer": 0,
+    "explanation": "z-index works on positioned elements (and flex/grid items). A statically positioned block ignores it.",
+    "level": "hard"
+  }
+]

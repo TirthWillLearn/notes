@@ -1,0 +1,1002 @@
+[
+  {
+    "num": 1,
+    "title": "Hello World",
+    "question": "Write a JavaScript program to print \"Hello, World!\" on the console.",
+    "solution": "// console.log prints a message to the console\nconsole.log(\"Hello, World!\");",
+    "output": {
+      "type": "text",
+      "text": "Hello, World!"
+    }
+  },
+  {
+    "num": 2,
+    "title": "Add Two Numbers",
+    "question": "Write a program to find the sum of two numbers.",
+    "solution": "const a = 10;\nconst b = 20;\nconst sum = a + b;\nconsole.log(\"Sum =\", sum);",
+    "output": {
+      "type": "text",
+      "text": "Sum = 30"
+    }
+  },
+  {
+    "num": 3,
+    "title": "Variables with let and const",
+    "question": "Write a program that shows the difference between let and const.",
+    "solution": "let score = 5;   // let can be changed\nscore = 8;\nconst pi = 3.14; // const cannot be changed\nconsole.log(score, pi);\ntry {\n  pi = 3; // this causes an error\n} catch (e) {\n  console.log(\"Error:\", e.message);\n}",
+    "output": {
+      "type": "text",
+      "text": "8 3.14\nError: Assignment to constant variable."
+    }
+  },
+  {
+    "num": 4,
+    "title": "Arithmetic Operators",
+    "question": "Write a program to show all arithmetic operators on two numbers.",
+    "solution": "const x = 17, y = 5;\nconsole.log(\"x + y =\", x + y);\nconsole.log(\"x - y =\", x - y);\nconsole.log(\"x * y =\", x * y);\nconsole.log(\"x / y =\", x / y);\nconsole.log(\"x % y =\", x % y);\nconsole.log(\"x ** 2 =\", x ** 2);",
+    "output": {
+      "type": "text",
+      "text": "x + y = 22\nx - y = 12\nx * y = 85\nx / y = 3.4\nx % y = 2\nx ** 2 = 289"
+    }
+  },
+  {
+    "num": 5,
+    "title": "Area of a Rectangle",
+    "question": "Write a program to find the area and perimeter of a rectangle.",
+    "solution": "const length = 12;\nconst width = 5;\nconsole.log(\"Area =\", length * width);\nconsole.log(\"Perimeter =\", 2 * (length + width));",
+    "output": {
+      "type": "text",
+      "text": "Area = 60\nPerimeter = 34"
+    }
+  },
+  {
+    "num": 6,
+    "title": "Swap Two Variables",
+    "question": "Write a program to swap two variables without a third variable.",
+    "solution": "let p = 3, q = 7;\nconsole.log(\"Before:\", p, q);\n// array destructuring swaps the values\n[p, q] = [q, p];\nconsole.log(\"After:\", p, q);",
+    "output": {
+      "type": "text",
+      "text": "Before: 3 7\nAfter: 7 3"
+    }
+  },
+  {
+    "num": 7,
+    "title": "Celsius to Fahrenheit",
+    "question": "Write a program to convert a temperature from Celsius to Fahrenheit.",
+    "solution": "const celsius = 36.5;\nconst fahrenheit = celsius * 9 / 5 + 32;\nconsole.log(celsius + \"C = \" + fahrenheit + \"F\");",
+    "output": {
+      "type": "text",
+      "text": "36.5C = 97.7F"
+    }
+  },
+  {
+    "num": 8,
+    "title": "typeof Operator",
+    "question": "Write a program to print the data type of different values using typeof.",
+    "solution": "console.log(typeof 42);\nconsole.log(typeof \"hi\");\nconsole.log(typeof true);\nconsole.log(typeof undefined);\nconsole.log(typeof null);\nconsole.log(typeof [1, 2]);\nconsole.log(typeof { a: 1 });\nconsole.log(typeof function () {});",
+    "output": {
+      "type": "text",
+      "text": "number\nstring\nboolean\nundefined\nobject\nobject\nobject\nfunction"
+    }
+  },
+  {
+    "num": 9,
+    "title": "String Concatenation and Template Literals",
+    "question": "Write a program to join strings using + and template literals.",
+    "solution": "const first = \"Asha\";\nconst last = \"Patel\";\nconsole.log(first + \" \" + last);\n// backticks let us put variables inside ${ }\nconsole.log(`Full name: ${first} ${last}, length ${first.length + last.length}`);",
+    "output": {
+      "type": "text",
+      "text": "Asha Patel\nFull name: Asha Patel, length 9"
+    }
+  },
+  {
+    "num": 10,
+    "title": "Common String Methods",
+    "question": "Write a program that uses common string methods.",
+    "solution": "const s = \"  Hello JavaScript  \";\nconst t = s.trim();\nconsole.log(t.toUpperCase());\nconsole.log(t.toLowerCase());\nconsole.log(t.length);\nconsole.log(t.slice(0, 5));\nconsole.log(t.indexOf(\"Script\"));\nconsole.log(t.replace(\"Hello\", \"Hi\"));\nconsole.log(t.includes(\"Java\"));",
+    "output": {
+      "type": "text",
+      "text": "HELLO JAVASCRIPT\nhello javascript\n16\nHello\n10\nHi JavaScript\ntrue"
+    }
+  },
+  {
+    "num": 11,
+    "title": "Number Methods",
+    "question": "Write a program to round numbers and convert strings to numbers.",
+    "solution": "const n = 3.14159;\nconsole.log(n.toFixed(2));\nconsole.log(Math.round(2.5), Math.floor(2.9), Math.ceil(2.1));\nconsole.log(parseInt(\"42px\"));\nconsole.log(parseFloat(\"3.5kg\"));\nconsole.log(Number(\"12\") + 1);\nconsole.log(Number(\"abc\"));\nconsole.log(Math.max(4, 9, 2), Math.min(4, 9, 2));",
+    "output": {
+      "type": "text",
+      "text": "3.14\n3 2 3\n42\n3.5\n13\nNaN\n9 2"
+    }
+  },
+  {
+    "num": 12,
+    "title": "Even or Odd",
+    "question": "Write a program to check whether a number is even or odd.",
+    "solution": "const num = 27;\nif (num % 2 === 0) {\n  console.log(num + \" is even\");\n} else {\n  console.log(num + \" is odd\");\n}",
+    "output": {
+      "type": "text",
+      "text": "27 is odd"
+    }
+  },
+  {
+    "num": 13,
+    "title": "Largest of Three Numbers",
+    "question": "Write a program to find the largest of three numbers using if-else.",
+    "solution": "const a1 = 14, b1 = 31, c1 = 22;\nlet largest;\nif (a1 >= b1 && a1 >= c1) {\n  largest = a1;\n} else if (b1 >= c1) {\n  largest = b1;\n} else {\n  largest = c1;\n}\nconsole.log(\"Largest =\", largest);",
+    "output": {
+      "type": "text",
+      "text": "Largest = 31"
+    }
+  },
+  {
+    "num": 14,
+    "title": "Grade Calculator",
+    "question": "Write a program that prints a grade from marks using if / else if.",
+    "solution": "const marks = 78;\nlet grade;\nif (marks >= 90) grade = \"A\";\nelse if (marks >= 75) grade = \"B\";\nelse if (marks >= 50) grade = \"C\";\nelse grade = \"F\";\nconsole.log(`Marks ${marks} -> Grade ${grade}`);",
+    "output": {
+      "type": "text",
+      "text": "Marks 78 -> Grade B"
+    }
+  },
+  {
+    "num": 15,
+    "title": "Switch Statement Day Name",
+    "question": "Write a program that prints the day name from a number using switch.",
+    "solution": "const day = 3;\nlet name;\nswitch (day) {\n  case 1: name = \"Monday\"; break;\n  case 2: name = \"Tuesday\"; break;\n  case 3: name = \"Wednesday\"; break;\n  default: name = \"Unknown\";\n}\nconsole.log(name);",
+    "output": {
+      "type": "text",
+      "text": "Wednesday"
+    }
+  },
+  {
+    "num": 16,
+    "title": "Leap Year Check",
+    "question": "Write a program to check whether a year is a leap year.",
+    "solution": "function isLeap(year) {\n  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;\n}\nfor (const y of [1900, 2000, 2024, 2023]) {\n  console.log(y, isLeap(y) ? \"is a leap year\" : \"is not a leap year\");\n}",
+    "output": {
+      "type": "text",
+      "text": "1900 is not a leap year\n2000 is a leap year\n2024 is a leap year\n2023 is not a leap year"
+    }
+  },
+  {
+    "num": 17,
+    "title": "Ternary and Logical Operators",
+    "question": "Write a program using the ternary operator, ||, && and ??.",
+    "solution": "const age = 20;\nconsole.log(age >= 18 ? \"Adult\" : \"Minor\");\nconst nickname = \"\";\nconsole.log(nickname || \"No nickname\");   // || treats \"\" as false\nconsole.log(nickname ?? \"No nickname\");   // ?? only checks null/undefined\nconsole.log(age > 10 && age < 30);",
+    "output": {
+      "type": "text",
+      "text": "Adult\nNo nickname\n\ntrue"
+    }
+  },
+  {
+    "num": 18,
+    "title": "Equality: == vs ===",
+    "question": "Write a program that shows the difference between == and ===.",
+    "solution": "console.log(5 == \"5\");   // true, types are converted\nconsole.log(5 === \"5\");  // false, types differ\nconsole.log(0 == false);\nconsole.log(0 === false);\nconsole.log(null == undefined);\nconsole.log(null === undefined);\nconsole.log(NaN === NaN);\nconsole.log(Number.isNaN(NaN));",
+    "output": {
+      "type": "text",
+      "text": "true\nfalse\ntrue\nfalse\ntrue\nfalse\nfalse\ntrue"
+    }
+  },
+  {
+    "num": 19,
+    "title": "Print 1 to 10 with a for Loop",
+    "question": "Write a program to print numbers from 1 to 10.",
+    "solution": "for (let i = 1; i <= 10; i++) {\n  console.log(i);\n}",
+    "output": {
+      "type": "text",
+      "text": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10"
+    }
+  },
+  {
+    "num": 20,
+    "title": "Multiplication Table",
+    "question": "Write a program to print the multiplication table of 7.",
+    "solution": "const n7 = 7;\nfor (let i = 1; i <= 10; i++) {\n  console.log(`${n7} x ${i} = ${n7 * i}`);\n}",
+    "output": {
+      "type": "text",
+      "text": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70"
+    }
+  },
+  {
+    "num": 21,
+    "title": "Sum of 1 to N",
+    "question": "Write a program to find the sum of the first N natural numbers using a while loop.",
+    "solution": "const N = 100;\nlet i = 1, total = 0;\nwhile (i <= N) {\n  total += i;\n  i++;\n}\nconsole.log(\"Sum of 1 to \" + N + \" =\", total);",
+    "output": {
+      "type": "text",
+      "text": "Sum of 1 to 100 = 5050"
+    }
+  },
+  {
+    "num": 22,
+    "title": "do...while Loop",
+    "question": "Write a program that uses a do...while loop to count down from 5.",
+    "solution": "let count = 5;\ndo {\n  console.log(count);\n  count--;\n} while (count > 0);\nconsole.log(\"Liftoff!\");",
+    "output": {
+      "type": "text",
+      "text": "5\n4\n3\n2\n1\nLiftoff!"
+    }
+  },
+  {
+    "num": 23,
+    "title": "Star Triangle Pattern",
+    "question": "Write a program to print a right triangle pattern of stars.",
+    "solution": "for (let row = 1; row <= 5; row++) {\n  console.log(\"*\".repeat(row));\n}",
+    "output": {
+      "type": "text",
+      "text": "*\n**\n***\n****\n*****"
+    }
+  },
+  {
+    "num": 24,
+    "title": "Break and Continue",
+    "question": "Write a program that skips 3 with continue and stops at 7 with break.",
+    "solution": "for (let i = 1; i <= 10; i++) {\n  if (i === 3) continue; // skip this round\n  if (i === 7) break;    // leave the loop\n  console.log(i);\n}",
+    "output": {
+      "type": "text",
+      "text": "1\n2\n4\n5\n6"
+    }
+  },
+  {
+    "num": 25,
+    "title": "Number Pyramid",
+    "question": "Write a program to print a pyramid of numbers using nested loops.",
+    "solution": "const rows = 4;\nfor (let i = 1; i <= rows; i++) {\n  let line = \" \".repeat(rows - i);\n  for (let j = 1; j <= i; j++) {\n    line += j + \" \";\n  }\n  console.log(line.trimEnd());\n}",
+    "output": {
+      "type": "text",
+      "text": "   1\n  1 2\n 1 2 3\n1 2 3 4"
+    }
+  },
+  {
+    "num": 26,
+    "title": "Function Declaration",
+    "question": "Write a function that adds two numbers and returns the result.",
+    "solution": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(5, 7));\nconsole.log(add(2.5, 0.5));",
+    "output": {
+      "type": "text",
+      "text": "12\n3"
+    }
+  },
+  {
+    "num": 27,
+    "title": "Default and Rest Parameters",
+    "question": "Write functions that use a default parameter and a rest parameter.",
+    "solution": "function greet(name = \"friend\") {\n  return \"Hello, \" + name + \"!\";\n}\nfunction sumAll(...numbers) {\n  let total = 0;\n  for (const n of numbers) total += n;\n  return total;\n}\nconsole.log(greet());\nconsole.log(greet(\"Maya\"));\nconsole.log(sumAll(1, 2, 3, 4, 5));",
+    "output": {
+      "type": "text",
+      "text": "Hello, friend!\nHello, Maya!\n15"
+    }
+  },
+  {
+    "num": 28,
+    "title": "Arrow Functions",
+    "question": "Write the same function as a normal function and as an arrow function.",
+    "solution": "const square = function (n) {\n  return n * n;\n};\nconst squareArrow = (n) => n * n;      // short form\nconst cube = n => n * n * n;\nconsole.log(square(4), squareArrow(4), cube(3));",
+    "output": {
+      "type": "text",
+      "text": "16 16 27"
+    }
+  },
+  {
+    "num": 29,
+    "title": "Array Basics",
+    "question": "Write a program that creates an array and uses push, pop, shift and unshift.",
+    "solution": "const fruits = [\"apple\", \"banana\"];\nfruits.push(\"cherry\");     // add at end\nfruits.unshift(\"mango\");   // add at start\nconsole.log(fruits);\nfruits.pop();              // remove last\nfruits.shift();            // remove first\nconsole.log(fruits, fruits.length);",
+    "output": {
+      "type": "text",
+      "text": "[ 'mango', 'apple', 'banana', 'cherry' ]\n[ 'apple', 'banana' ] 2"
+    }
+  },
+  {
+    "num": 30,
+    "title": "Loop Through an Array",
+    "question": "Write a program to print every item of an array in three different ways.",
+    "solution": "const colors = [\"red\", \"green\", \"blue\"];\nfor (let i = 0; i < colors.length; i++) {\n  console.log(i, colors[i]);\n}\nfor (const c of colors) console.log(c);\ncolors.forEach((c, index) => console.log(index + \": \" + c));",
+    "output": {
+      "type": "text",
+      "text": "0 red\n1 green\n2 blue\nred\ngreen\nblue\n0: red\n1: green\n2: blue"
+    }
+  },
+  {
+    "num": 31,
+    "title": "Sum and Average of an Array",
+    "question": "Write a program to find the sum and the average of numbers in an array.",
+    "solution": "const marks = [70, 85, 90, 65, 80];\nlet sum = 0;\nfor (const m of marks) sum += m;\nconsole.log(\"Sum:\", sum);\nconsole.log(\"Average:\", sum / marks.length);",
+    "output": {
+      "type": "text",
+      "text": "Sum: 390\nAverage: 78"
+    }
+  },
+  {
+    "num": 32,
+    "title": "Largest and Smallest in an Array",
+    "question": "Write a program to find the largest and smallest number in an array.",
+    "solution": "const nums = [34, 7, 89, 21, 56];\nlet max = nums[0], min = nums[0];\nfor (const n of nums) {\n  if (n > max) max = n;\n  if (n < min) min = n;\n}\nconsole.log(\"Max:\", max);\nconsole.log(\"Min:\", min);\nconsole.log(Math.max(...nums), Math.min(...nums)); // spread shortcut",
+    "output": {
+      "type": "text",
+      "text": "Max: 89\nMin: 7\n89 7"
+    }
+  },
+  {
+    "num": 33,
+    "title": "Reverse a String",
+    "question": "Write a function to reverse a string.",
+    "solution": "function reverseString(str) {\n  return str.split(\"\").reverse().join(\"\");\n}\nconsole.log(reverseString(\"JavaScript\"));\nconsole.log(reverseString(\"level\"));",
+    "output": {
+      "type": "text",
+      "text": "tpircSavaJ\nlevel"
+    }
+  },
+  {
+    "num": 34,
+    "title": "Palindrome Check",
+    "question": "Write a function to check whether a word is a palindrome.",
+    "solution": "function isPalindrome(word) {\n  const clean = word.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  return clean === clean.split(\"\").reverse().join(\"\");\n}\nconsole.log(isPalindrome(\"Madam\"));\nconsole.log(isPalindrome(\"A man, a plan, a canal: Panama\"));\nconsole.log(isPalindrome(\"Hello\"));",
+    "output": {
+      "type": "text",
+      "text": "true\ntrue\nfalse"
+    }
+  },
+  {
+    "num": 35,
+    "title": "Count Vowels",
+    "question": "Write a function to count the vowels in a string.",
+    "solution": "function countVowels(text) {\n  let count = 0;\n  for (const ch of text.toLowerCase()) {\n    if (\"aeiou\".includes(ch)) count++;\n  }\n  return count;\n}\nconsole.log(countVowels(\"Hello World\"));\nconsole.log(countVowels(\"JavaScript\"));",
+    "output": {
+      "type": "text",
+      "text": "3\n3"
+    }
+  },
+  {
+    "num": 36,
+    "title": "Capitalize Each Word",
+    "question": "Write a function to make the first letter of every word a capital letter.",
+    "solution": "function titleCase(sentence) {\n  return sentence\n    .split(\" \")\n    .map(w => w[0].toUpperCase() + w.slice(1).toLowerCase())\n    .join(\" \");\n}\nconsole.log(titleCase(\"learn javaSCRIPT the easy way\"));",
+    "output": {
+      "type": "text",
+      "text": "Learn Javascript The Easy Way"
+    }
+  },
+  {
+    "num": 37,
+    "title": "Factorial with a Loop",
+    "question": "Write a function to find the factorial of a number using a loop.",
+    "solution": "function factorial(n) {\n  let result = 1;\n  for (let i = 2; i <= n; i++) result *= i;\n  return result;\n}\nconsole.log(\"5! =\", factorial(5));\nconsole.log(\"10! =\", factorial(10));\nconsole.log(\"0! =\", factorial(0));",
+    "output": {
+      "type": "text",
+      "text": "5! = 120\n10! = 3628800\n0! = 1"
+    }
+  },
+  {
+    "num": 38,
+    "title": "Prime Number Check",
+    "question": "Write a function to check whether a number is prime.",
+    "solution": "function isPrime(n) {\n  if (n < 2) return false;\n  for (let i = 2; i * i <= n; i++) {\n    if (n % i === 0) return false;\n  }\n  return true;\n}\nfor (const n of [1, 2, 9, 17, 25, 29]) {\n  console.log(n, isPrime(n) ? \"is prime\" : \"is not prime\");\n}",
+    "output": {
+      "type": "text",
+      "text": "1 is not prime\n2 is prime\n9 is not prime\n17 is prime\n25 is not prime\n29 is prime"
+    }
+  },
+  {
+    "num": 39,
+    "title": "Prime Numbers up to N",
+    "question": "Write a program to list all prime numbers up to 50.",
+    "solution": "const primes = [];\nfor (let n = 2; n <= 50; n++) {\n  let prime = true;\n  for (let d = 2; d * d <= n; d++) {\n    if (n % d === 0) { prime = false; break; }\n  }\n  if (prime) primes.push(n);\n}\nconsole.log(primes.join(\" \"));",
+    "output": {
+      "type": "text",
+      "text": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47"
+    }
+  },
+  {
+    "num": 40,
+    "title": "Fibonacci Series",
+    "question": "Write a program to print the first 10 Fibonacci numbers.",
+    "solution": "let a = 0, b = 1;\nconst series = [];\nfor (let i = 0; i < 10; i++) {\n  series.push(a);\n  [a, b] = [b, a + b];\n}\nconsole.log(series.join(\", \"));",
+    "output": {
+      "type": "text",
+      "text": "0, 1, 1, 2, 3, 5, 8, 13, 21, 34"
+    }
+  },
+  {
+    "num": 41,
+    "title": "Sum of Digits",
+    "question": "Write a function to find the sum of the digits of a number.",
+    "solution": "function sumDigits(n) {\n  let sum = 0;\n  while (n > 0) {\n    sum += n % 10;      // last digit\n    n = Math.floor(n / 10);\n  }\n  return sum;\n}\nconsole.log(sumDigits(1234));\nconsole.log(sumDigits(99999));",
+    "output": {
+      "type": "text",
+      "text": "10\n45"
+    }
+  },
+  {
+    "num": 42,
+    "title": "Reverse a Number",
+    "question": "Write a function to reverse the digits of a number.",
+    "solution": "function reverseNumber(n) {\n  let rev = 0;\n  while (n > 0) {\n    rev = rev * 10 + (n % 10);\n    n = Math.floor(n / 10);\n  }\n  return rev;\n}\nconsole.log(reverseNumber(12345));\nconsole.log(reverseNumber(1200));",
+    "output": {
+      "type": "text",
+      "text": "54321\n21"
+    }
+  },
+  {
+    "num": 43,
+    "title": "Armstrong Number",
+    "question": "Write a function to check whether a number is an Armstrong number.",
+    "solution": "function isArmstrong(n) {\n  const digits = String(n).split(\"\");\n  const power = digits.length;\n  const total = digits.reduce((sum, d) => sum + Number(d) ** power, 0);\n  return total === n;\n}\nconsole.log(isArmstrong(153));\nconsole.log(isArmstrong(9474));\nconsole.log(isArmstrong(123));",
+    "output": {
+      "type": "text",
+      "text": "true\ntrue\nfalse"
+    }
+  },
+  {
+    "num": 44,
+    "title": "GCD and LCM",
+    "question": "Write functions to find the GCD and LCM of two numbers.",
+    "solution": "function gcd(a, b) {\n  while (b !== 0) {\n    [a, b] = [b, a % b];   // Euclid's algorithm\n  }\n  return a;\n}\nfunction lcm(a, b) {\n  return (a * b) / gcd(a, b);\n}\nconsole.log(\"GCD(48, 18) =\", gcd(48, 18));\nconsole.log(\"LCM(4, 6) =\", lcm(4, 6));",
+    "output": {
+      "type": "text",
+      "text": "GCD(48, 18) = 6\nLCM(4, 6) = 12"
+    }
+  },
+  {
+    "num": 45,
+    "title": "Anagram Check",
+    "question": "Write a function to check whether two words are anagrams.",
+    "solution": "function isAnagram(a, b) {\n  const sortChars = s => s.toLowerCase().split(\"\").sort().join(\"\");\n  return sortChars(a) === sortChars(b);\n}\nconsole.log(isAnagram(\"listen\", \"silent\"));\nconsole.log(isAnagram(\"Triangle\", \"Integral\"));\nconsole.log(isAnagram(\"apple\", \"pale\"));",
+    "output": {
+      "type": "text",
+      "text": "true\ntrue\nfalse"
+    }
+  },
+  {
+    "num": 46,
+    "title": "Remove Duplicates from an Array",
+    "question": "Write a program to remove duplicate values from an array.",
+    "solution": "const withDuplicates = [1, 2, 2, 3, 4, 4, 4, 5];\nconst unique = [...new Set(withDuplicates)];\nconsole.log(unique);\nconst unique2 = withDuplicates.filter((v, i, arr) => arr.indexOf(v) === i);\nconsole.log(unique2);",
+    "output": {
+      "type": "text",
+      "text": "[ 1, 2, 3, 4, 5 ]\n[ 1, 2, 3, 4, 5 ]"
+    }
+  },
+  {
+    "num": 47,
+    "title": "Count Character Frequency",
+    "question": "Write a program to count how many times each character appears in a word.",
+    "solution": "const word = \"banana\";\nconst freq = {};\nfor (const ch of word) {\n  freq[ch] = (freq[ch] || 0) + 1;\n}\nconsole.log(freq);",
+    "output": {
+      "type": "text",
+      "text": "{ b: 1, a: 3, n: 2 }"
+    }
+  },
+  {
+    "num": 48,
+    "title": "Linear Search",
+    "question": "Write a function to search a value in an array using linear search.",
+    "solution": "function linearSearch(arr, target) {\n  for (let i = 0; i < arr.length; i++) {\n    if (arr[i] === target) return i;\n  }\n  return -1;\n}\nconst data = [8, 3, 9, 1, 6];\nconsole.log(linearSearch(data, 9));\nconsole.log(linearSearch(data, 5));",
+    "output": {
+      "type": "text",
+      "text": "2\n-1"
+    }
+  },
+  {
+    "num": 49,
+    "title": "Binary Search",
+    "question": "Write a function to search a value in a sorted array using binary search.",
+    "solution": "function binarySearch(arr, target) {\n  let low = 0, high = arr.length - 1;\n  while (low <= high) {\n    const mid = Math.floor((low + high) / 2);\n    if (arr[mid] === target) return mid;\n    if (arr[mid] < target) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}\nconst sorted = [2, 5, 8, 12, 16, 23, 38, 56];\nconsole.log(binarySearch(sorted, 23));\nconsole.log(binarySearch(sorted, 7));",
+    "output": {
+      "type": "text",
+      "text": "5\n-1"
+    }
+  },
+  {
+    "num": 50,
+    "title": "Bubble Sort",
+    "question": "Write a program to sort an array using bubble sort.",
+    "solution": "const arr = [64, 34, 25, 12, 22, 11, 90];\nfor (let i = 0; i < arr.length - 1; i++) {\n  for (let j = 0; j < arr.length - 1 - i; j++) {\n    if (arr[j] > arr[j + 1]) {\n      [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]; // swap\n    }\n  }\n}\nconsole.log(arr);",
+    "output": {
+      "type": "text",
+      "text": "[\n  11, 12, 22, 25,\n  34, 64, 90\n]"
+    }
+  },
+  {
+    "num": 51,
+    "title": "Sort with sort()",
+    "question": "Write a program that sorts numbers and strings with the sort method.",
+    "solution": "const nums = [10, 9, 1, 100, 25];\nconsole.log([...nums].sort());                 // sorts as text!\nconsole.log([...nums].sort((a, b) => a - b));  // numeric ascending\nconsole.log([...nums].sort((a, b) => b - a));  // numeric descending\nconsole.log([\"pear\", \"apple\", \"fig\"].sort());",
+    "output": {
+      "type": "text",
+      "text": "[ 1, 10, 100, 25, 9 ]\n[ 1, 9, 10, 25, 100 ]\n[ 100, 25, 10, 9, 1 ]\n[ 'apple', 'fig', 'pear' ]"
+    }
+  },
+  {
+    "num": 52,
+    "title": "Selection Sort",
+    "question": "Write a program to sort an array using selection sort.",
+    "solution": "const list = [29, 10, 14, 37, 13];\nfor (let i = 0; i < list.length - 1; i++) {\n  let minIndex = i;\n  for (let j = i + 1; j < list.length; j++) {\n    if (list[j] < list[minIndex]) minIndex = j;\n  }\n  [list[i], list[minIndex]] = [list[minIndex], list[i]];\n}\nconsole.log(list);",
+    "output": {
+      "type": "text",
+      "text": "[ 10, 13, 14, 29, 37 ]"
+    }
+  },
+  {
+    "num": 53,
+    "title": "Objects Basics",
+    "question": "Write a program that creates an object and reads, adds, changes and deletes properties.",
+    "solution": "const person = { name: \"Ravi\", age: 25 };\nperson.city = \"Surat\";       // add\nperson.age = 26;             // change\ndelete person.name;          // delete\nconsole.log(person);\nconsole.log(person[\"city\"]);\nconsole.log(\"age\" in person, \"name\" in person);",
+    "output": {
+      "type": "text",
+      "text": "{ age: 26, city: 'Surat' }\nSurat\ntrue false"
+    }
+  },
+  {
+    "num": 54,
+    "title": "Loop Through an Object",
+    "question": "Write a program to print all keys and values of an object.",
+    "solution": "const car = { brand: \"Toyota\", model: \"Corolla\", year: 2020 };\nfor (const key in car) {\n  console.log(key + \": \" + car[key]);\n}\nconsole.log(Object.keys(car));\nconsole.log(Object.values(car));\nconsole.log(Object.entries(car));",
+    "output": {
+      "type": "text",
+      "text": "brand: Toyota\nmodel: Corolla\nyear: 2020\n[ 'brand', 'model', 'year' ]\n[ 'Toyota', 'Corolla', 2020 ]\n[ [ 'brand', 'Toyota' ], [ 'model', 'Corolla' ], [ 'year', 2020 ] ]"
+    }
+  },
+  {
+    "num": 55,
+    "title": "Object Methods and this",
+    "question": "Write an object with a method that uses this.",
+    "solution": "const student = {\n  name: \"Anita\",\n  marks: [80, 90, 70],\n  average() {\n    const total = this.marks.reduce((a, b) => a + b, 0);\n    return total / this.marks.length;\n  },\n  describe() {\n    return `${this.name} scored ${this.average()} on average`;\n  }\n};\nconsole.log(student.describe());",
+    "output": {
+      "type": "text",
+      "text": "Anita scored 80 on average"
+    }
+  },
+  {
+    "num": 56,
+    "title": "Array of Objects",
+    "question": "Write a program that filters and sorts an array of objects.",
+    "solution": "const products = [\n  { name: \"Pen\", price: 10 },\n  { name: \"Book\", price: 120 },\n  { name: \"Bag\", price: 450 },\n  { name: \"Ruler\", price: 15 }\n];\nconst cheap = products.filter(p => p.price < 100);\nconsole.log(cheap.map(p => p.name));\nproducts.sort((a, b) => b.price - a.price);\nconsole.log(products[0]);",
+    "output": {
+      "type": "text",
+      "text": "[ 'Pen', 'Ruler' ]\n{ name: 'Bag', price: 450 }"
+    }
+  },
+  {
+    "num": 57,
+    "title": "map, filter and reduce",
+    "question": "Write a program that uses map, filter and reduce on an array.",
+    "solution": "const nums = [1, 2, 3, 4, 5, 6];\nconst doubled = nums.map(n => n * 2);\nconst evens = nums.filter(n => n % 2 === 0);\nconst total = nums.reduce((sum, n) => sum + n, 0);\nconsole.log(doubled);\nconsole.log(evens);\nconsole.log(total);",
+    "output": {
+      "type": "text",
+      "text": "[ 2, 4, 6, 8, 10, 12 ]\n[ 2, 4, 6 ]\n21"
+    }
+  },
+  {
+    "num": 58,
+    "title": "find, some and every",
+    "question": "Write a program that uses find, findIndex, some and every.",
+    "solution": "const ages = [12, 18, 25, 9, 40];\nconsole.log(ages.find(a => a >= 18));\nconsole.log(ages.findIndex(a => a >= 18));\nconsole.log(ages.some(a => a < 10));\nconsole.log(ages.every(a => a > 5));\nconsole.log(ages.includes(25));",
+    "output": {
+      "type": "text",
+      "text": "18\n1\ntrue\ntrue\ntrue"
+    }
+  },
+  {
+    "num": 59,
+    "title": "Flatten and flatMap",
+    "question": "Write a program to flatten a nested array.",
+    "solution": "const nested = [1, [2, 3], [4, [5, 6]]];\nconsole.log(nested.flat());\nconsole.log(nested.flat(Infinity));\nconst sentences = [\"hi there\", \"good day\"];\nconsole.log(sentences.flatMap(s => s.split(\" \")));",
+    "output": {
+      "type": "text",
+      "text": "[ 1, 2, 3, 4, [ 5, 6 ] ]\n[ 1, 2, 3, 4, 5, 6 ]\n[ 'hi', 'there', 'good', 'day' ]"
+    }
+  },
+  {
+    "num": 60,
+    "title": "Destructuring",
+    "question": "Write a program that uses array and object destructuring.",
+    "solution": "const [first, second, ...others] = [10, 20, 30, 40];\nconsole.log(first, second, others);\nconst user = { name: \"Neha\", age: 22, city: \"Pune\" };\nconst { name, age, country = \"India\" } = user;\nconsole.log(name, age, country);",
+    "output": {
+      "type": "text",
+      "text": "10 20 [ 30, 40 ]\nNeha 22 India"
+    }
+  },
+  {
+    "num": 61,
+    "title": "Spread Operator",
+    "question": "Write a program that copies and merges arrays and objects with the spread operator.",
+    "solution": "const a = [1, 2];\nconst b = [3, 4];\nconsole.log([...a, ...b, 5]);\nconst base = { x: 1, y: 2 };\nconst extended = { ...base, y: 20, z: 3 };\nconsole.log(extended);\nconsole.log(base);",
+    "output": {
+      "type": "text",
+      "text": "[ 1, 2, 3, 4, 5 ]\n{ x: 1, y: 20, z: 3 }\n{ x: 1, y: 2 }"
+    }
+  },
+  {
+    "num": 62,
+    "title": "Group By with reduce",
+    "question": "Write a program to group words by their length.",
+    "solution": "const words = [\"cat\", \"tree\", \"dog\", \"bird\", \"sun\", \"fish\"];\nconst groups = words.reduce((acc, w) => {\n  (acc[w.length] ||= []).push(w);\n  return acc;\n}, {});\nconsole.log(groups);",
+    "output": {
+      "type": "text",
+      "text": "{ '3': [ 'cat', 'dog', 'sun' ], '4': [ 'tree', 'bird', 'fish' ] }"
+    }
+  },
+  {
+    "num": 63,
+    "title": "Closure Counter",
+    "question": "Write a function that returns a counter using a closure.",
+    "solution": "function makeCounter() {\n  let count = 0;            // private variable\n  return function () {\n    count++;\n    return count;\n  };\n}\nconst counter = makeCounter();\nconsole.log(counter(), counter(), counter());\nconst other = makeCounter();\nconsole.log(other());",
+    "output": {
+      "type": "text",
+      "text": "1 2 3\n1"
+    }
+  },
+  {
+    "num": 64,
+    "title": "Closure Bank Account",
+    "question": "Write a bank account with a private balance using a closure.",
+    "solution": "function createAccount(balance) {\n  return {\n    deposit(amount) { balance += amount; return balance; },\n    withdraw(amount) {\n      if (amount > balance) return \"Insufficient funds\";\n      balance -= amount;\n      return balance;\n    },\n    getBalance: () => balance\n  };\n}\nconst acc = createAccount(100);\nconsole.log(acc.deposit(50));\nconsole.log(acc.withdraw(500));\nconsole.log(acc.withdraw(30));\nconsole.log(acc.getBalance());",
+    "output": {
+      "type": "text",
+      "text": "150\nInsufficient funds\n120\n120"
+    }
+  },
+  {
+    "num": 65,
+    "title": "Higher-Order Function",
+    "question": "Write a function that takes another function as an argument and returns a new function.",
+    "solution": "function multiplier(factor) {\n  return n => n * factor;\n}\nconst double = multiplier(2);\nconst triple = multiplier(3);\nconsole.log(double(5), triple(5));\nfunction repeat(times, fn) {\n  for (let i = 0; i < times; i++) fn(i);\n}\nrepeat(3, i => console.log(\"Run\", i));",
+    "output": {
+      "type": "text",
+      "text": "10 15\nRun 0\nRun 1\nRun 2"
+    }
+  },
+  {
+    "num": 66,
+    "title": "Function Composition and Currying",
+    "question": "Write compose and curry examples.",
+    "solution": "const compose = (f, g) => x => f(g(x));\nconst addOne = x => x + 1;\nconst timesTwo = x => x * 2;\nconsole.log(compose(addOne, timesTwo)(5)); // 11\nconst add = a => b => c => a + b + c;      // curried\nconsole.log(add(1)(2)(3));",
+    "output": {
+      "type": "text",
+      "text": "11\n6"
+    }
+  },
+  {
+    "num": 67,
+    "title": "Recursive Factorial",
+    "question": "Write a recursive function to find a factorial.",
+    "solution": "function factorial(n) {\n  if (n <= 1) return 1;          // base case\n  return n * factorial(n - 1);   // recursive case\n}\nconsole.log(factorial(5));\nconsole.log(factorial(12));",
+    "output": {
+      "type": "text",
+      "text": "120\n479001600"
+    }
+  },
+  {
+    "num": 68,
+    "title": "Recursive Fibonacci",
+    "question": "Write a recursive function to find the nth Fibonacci number, with memoization.",
+    "solution": "function fib(n, memo = {}) {\n  if (n <= 1) return n;\n  if (memo[n]) return memo[n];\n  memo[n] = fib(n - 1, memo) + fib(n - 2, memo);\n  return memo[n];\n}\nconsole.log(fib(10));\nconsole.log(fib(50));",
+    "output": {
+      "type": "text",
+      "text": "55\n12586269025"
+    }
+  },
+  {
+    "num": 69,
+    "title": "Recursion: Sum and Power",
+    "question": "Write recursive functions for the sum of an array and for x to the power n.",
+    "solution": "function sumArray(arr) {\n  if (arr.length === 0) return 0;\n  return arr[0] + sumArray(arr.slice(1));\n}\nfunction power(x, n) {\n  if (n === 0) return 1;\n  return x * power(x, n - 1);\n}\nconsole.log(sumArray([1, 2, 3, 4]));\nconsole.log(power(2, 10));",
+    "output": {
+      "type": "text",
+      "text": "10\n1024"
+    }
+  },
+  {
+    "num": 70,
+    "title": "Tower of Hanoi",
+    "question": "Write a recursive program to solve the Tower of Hanoi for 3 disks.",
+    "solution": "function hanoi(n, from, to, via) {\n  if (n === 0) return;\n  hanoi(n - 1, from, via, to);\n  console.log(`Move disk ${n} from ${from} to ${to}`);\n  hanoi(n - 1, via, to, from);\n}\nhanoi(3, \"A\", \"C\", \"B\");",
+    "output": {
+      "type": "text",
+      "text": "Move disk 1 from A to C\nMove disk 2 from A to B\nMove disk 1 from C to B\nMove disk 3 from A to C\nMove disk 1 from B to A\nMove disk 2 from B to C\nMove disk 1 from A to C"
+    }
+  },
+  {
+    "num": 71,
+    "title": "Permutations of a String",
+    "question": "Write a recursive function that lists all permutations of a short string.",
+    "solution": "function permutations(str) {\n  if (str.length <= 1) return [str];\n  const result = [];\n  for (let i = 0; i < str.length; i++) {\n    const rest = str.slice(0, i) + str.slice(i + 1);\n    for (const p of permutations(rest)) result.push(str[i] + p);\n  }\n  return result;\n}\nconsole.log(permutations(\"abc\"));",
+    "output": {
+      "type": "text",
+      "text": "[ 'abc', 'acb', 'bac', 'bca', 'cab', 'cba' ]"
+    }
+  },
+  {
+    "num": 72,
+    "title": "Decimal to Binary",
+    "question": "Write a function to convert a decimal number to binary.",
+    "solution": "function toBinary(n) {\n  if (n === 0) return \"0\";\n  let bin = \"\";\n  while (n > 0) {\n    bin = (n % 2) + bin;\n    n = Math.floor(n / 2);\n  }\n  return bin;\n}\nconsole.log(toBinary(10));\nconsole.log(toBinary(255));\nconsole.log((10).toString(2), parseInt(\"1010\", 2));",
+    "output": {
+      "type": "text",
+      "text": "1010\n11111111\n1010 10"
+    }
+  },
+  {
+    "num": 73,
+    "title": "Class and Object",
+    "question": "Write a class Person with a constructor and a method.",
+    "solution": "class Person {\n  constructor(name, age) {\n    this.name = name;\n    this.age = age;\n  }\n  introduce() {\n    return `Hi, I am ${this.name} and I am ${this.age} years old.`;\n  }\n}\nconst p1 = new Person(\"Kiran\", 21);\nconsole.log(p1.introduce());\nconsole.log(p1 instanceof Person);",
+    "output": {
+      "type": "text",
+      "text": "Hi, I am Kiran and I am 21 years old.\ntrue"
+    }
+  },
+  {
+    "num": 74,
+    "title": "Inheritance",
+    "question": "Write classes Animal and Dog where Dog extends Animal.",
+    "solution": "class Animal {\n  constructor(name) { this.name = name; }\n  speak() { return `${this.name} makes a sound.`; }\n}\nclass Dog extends Animal {\n  speak() {\n    return super.speak() + ` ${this.name} barks!`;\n  }\n}\nconst d = new Dog(\"Bruno\");\nconsole.log(d.speak());\nconsole.log(d instanceof Animal);",
+    "output": {
+      "type": "text",
+      "text": "Bruno makes a sound. Bruno barks!\ntrue"
+    }
+  },
+  {
+    "num": 75,
+    "title": "Getters, Setters and Static Methods",
+    "question": "Write a class with a getter, a setter and a static method.",
+    "solution": "class Circle {\n  constructor(radius) { this.radius = radius; }\n  get area() { return Math.PI * this.radius ** 2; }\n  set diameter(d) { this.radius = d / 2; }\n  static unit() { return new Circle(1); }\n}\nconst c = new Circle(2);\nconsole.log(c.area.toFixed(2));\nc.diameter = 10;\nconsole.log(c.radius);\nconsole.log(Circle.unit().radius);",
+    "output": {
+      "type": "text",
+      "text": "12.57\n5\n1"
+    }
+  },
+  {
+    "num": 76,
+    "title": "Private Fields",
+    "question": "Write a class that keeps its data private using # fields.",
+    "solution": "class Wallet {\n  #money = 0;                 // private field\n  add(amount) { this.#money += amount; }\n  get balance() { return this.#money; }\n}\nconst w = new Wallet();\nw.add(40);\nw.add(60);\nconsole.log(w.balance);\nconsole.log(w.money);         // undefined: cannot reach the private field",
+    "output": {
+      "type": "text",
+      "text": "100\nundefined"
+    }
+  },
+  {
+    "num": 77,
+    "title": "Stack Class",
+    "question": "Write a Stack class with push, pop, peek and isEmpty.",
+    "solution": "class Stack {\n  constructor() { this.items = []; }\n  push(x) { this.items.push(x); }\n  pop() { return this.items.pop(); }\n  peek() { return this.items[this.items.length - 1]; }\n  isEmpty() { return this.items.length === 0; }\n}\nconst s = new Stack();\ns.push(1); s.push(2); s.push(3);\nconsole.log(s.pop(), s.peek(), s.isEmpty());",
+    "output": {
+      "type": "text",
+      "text": "3 2 false"
+    }
+  },
+  {
+    "num": 78,
+    "title": "Queue Class",
+    "question": "Write a Queue class with enqueue and dequeue.",
+    "solution": "class Queue {\n  #items = [];\n  enqueue(x) { this.#items.push(x); }\n  dequeue() { return this.#items.shift(); }\n  get size() { return this.#items.length; }\n}\nconst q = new Queue();\nq.enqueue(\"A\"); q.enqueue(\"B\"); q.enqueue(\"C\");\nconsole.log(q.dequeue());\nconsole.log(q.size);",
+    "output": {
+      "type": "text",
+      "text": "A\n2"
+    }
+  },
+  {
+    "num": 79,
+    "title": "Balanced Brackets",
+    "question": "Write a function that checks whether brackets in a string are balanced using a stack.",
+    "solution": "function isBalanced(str) {\n  const pairs = { \")\": \"(\", \"]\": \"[\", \"}\": \"{\" };\n  const stack = [];\n  for (const ch of str) {\n    if (\"([{\".includes(ch)) stack.push(ch);\n    else if (ch in pairs) {\n      if (stack.pop() !== pairs[ch]) return false;\n    }\n  }\n  return stack.length === 0;\n}\nconsole.log(isBalanced(\"{[()]}\"));\nconsole.log(isBalanced(\"{[(])}\"));\nconsole.log(isBalanced(\"(((\"));",
+    "output": {
+      "type": "text",
+      "text": "true\nfalse\nfalse"
+    }
+  },
+  {
+    "num": 80,
+    "title": "JSON stringify and parse",
+    "question": "Write a program that converts an object to JSON text and back.",
+    "solution": "const user = { name: \"Sara\", age: 24, skills: [\"JS\", \"CSS\"] };\nconst text = JSON.stringify(user);\nconsole.log(text);\nconst back = JSON.parse(text);\nconsole.log(back.skills[1]);\nconsole.log(JSON.stringify(user, null, 2));",
+    "output": {
+      "type": "text",
+      "text": "{\"name\":\"Sara\",\"age\":24,\"skills\":[\"JS\",\"CSS\"]}\nCSS\n{\n  \"name\": \"Sara\",\n  \"age\": 24,\n  \"skills\": [\n    \"JS\",\n    \"CSS\"\n  ]\n}"
+    }
+  },
+  {
+    "num": 81,
+    "title": "JSON Parse Error Handling",
+    "question": "Write a program that safely parses invalid JSON.",
+    "solution": "function safeParse(text) {\n  try {\n    return JSON.parse(text);\n  } catch (error) {\n    return \"Invalid JSON: \" + error.name;\n  }\n}\nconsole.log(safeParse('{\"ok\": true}'));\nconsole.log(safeParse(\"{ not json }\"));",
+    "output": {
+      "type": "text",
+      "text": "{ ok: true }\nInvalid JSON: SyntaxError"
+    }
+  },
+  {
+    "num": 82,
+    "title": "Set Basics",
+    "question": "Write a program that uses a Set to store unique values.",
+    "solution": "const set = new Set([1, 2, 3, 3, 2]);\nset.add(4);\nset.delete(1);\nconsole.log(set);\nconsole.log(set.has(3), set.size);\nconst a = new Set([1, 2, 3]), b = new Set([2, 3, 4]);\nconsole.log([...a].filter(x => b.has(x)));   // intersection",
+    "output": {
+      "type": "text",
+      "text": "Set(3) { 2, 3, 4 }\ntrue 3\n[ 2, 3 ]"
+    }
+  },
+  {
+    "num": 83,
+    "title": "Map Basics",
+    "question": "Write a program that uses a Map with different key types.",
+    "solution": "const map = new Map();\nmap.set(\"name\", \"Tina\");\nmap.set(1, \"number key\");\nmap.set(true, \"boolean key\");\nconsole.log(map.get(\"name\"), map.get(1), map.size);\nfor (const [key, value] of map) {\n  console.log(key, \"=>\", value);\n}",
+    "output": {
+      "type": "text",
+      "text": "Tina number key 3\nname => Tina\n1 => number key\ntrue => boolean key"
+    }
+  },
+  {
+    "num": 84,
+    "title": "Word Count with Map",
+    "question": "Write a program to count word frequency in a sentence using a Map.",
+    "solution": "const text = \"the cat and the hat and the bat\";\nconst counts = new Map();\nfor (const word of text.split(\" \")) {\n  counts.set(word, (counts.get(word) || 0) + 1);\n}\nconsole.log(counts);\nconsole.log([...counts.entries()].sort((x, y) => y[1] - x[1])[0]);",
+    "output": {
+      "type": "text",
+      "text": "Map(5) { 'the' => 3, 'cat' => 1, 'and' => 2, 'hat' => 1, 'bat' => 1 }\n[ 'the', 3 ]"
+    }
+  },
+  {
+    "num": 85,
+    "title": "Symbol and Iterator",
+    "question": "Write an object that can be used in a for...of loop.",
+    "solution": "const range = {\n  from: 1,\n  to: 4,\n  [Symbol.iterator]() {\n    let current = this.from;\n    const last = this.to;\n    return {\n      next: () => current <= last\n        ? { value: current++, done: false }\n        : { value: undefined, done: true }\n    };\n  }\n};\nfor (const n of range) console.log(n);\nconsole.log([...range]);",
+    "output": {
+      "type": "text",
+      "text": "1\n2\n3\n4\n[ 1, 2, 3, 4 ]"
+    }
+  },
+  {
+    "num": 86,
+    "title": "Generator Function",
+    "question": "Write a generator that produces the Fibonacci numbers.",
+    "solution": "function* fibGen() {\n  let [a, b] = [0, 1];\n  while (true) {\n    yield a;\n    [a, b] = [b, a + b];\n  }\n}\nconst gen = fibGen();\nconst first = [];\nfor (let i = 0; i < 8; i++) first.push(gen.next().value);\nconsole.log(first);",
+    "output": {
+      "type": "text",
+      "text": "[\n  0, 1, 1,  2,\n  3, 5, 8, 13\n]"
+    }
+  },
+  {
+    "num": 87,
+    "title": "try, catch and finally",
+    "question": "Write a program that handles an error with try, catch and finally.",
+    "solution": "function divide(a, b) {\n  if (b === 0) throw new Error(\"Cannot divide by zero\");\n  return a / b;\n}\ntry {\n  console.log(divide(10, 2));\n  console.log(divide(5, 0));\n} catch (error) {\n  console.log(\"Caught:\", error.message);\n} finally {\n  console.log(\"Done\");\n}",
+    "output": {
+      "type": "text",
+      "text": "5\nCaught: Cannot divide by zero\nDone"
+    }
+  },
+  {
+    "num": 88,
+    "title": "Custom Error Class",
+    "question": "Write a custom error class and catch it by type.",
+    "solution": "class ValidationError extends Error {\n  constructor(message) {\n    super(message);\n    this.name = \"ValidationError\";\n  }\n}\nfunction checkAge(age) {\n  if (age < 0) throw new ValidationError(\"Age cannot be negative\");\n  return \"OK\";\n}\ntry {\n  checkAge(-5);\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n  console.log(e instanceof ValidationError, e instanceof Error);\n}",
+    "output": {
+      "type": "text",
+      "text": "ValidationError: Age cannot be negative\ntrue true"
+    }
+  },
+  {
+    "num": 89,
+    "title": "setTimeout Order",
+    "question": "Write a program showing the order of synchronous code and setTimeout callbacks.",
+    "solution": "console.log(\"1. Start\");\nsetTimeout(() => console.log(\"3. Timer 50ms\"), 50);\nsetTimeout(() => console.log(\"2. Timer 0ms\"), 0);\nconsole.log(\"1b. End of script\");",
+    "output": {
+      "type": "text",
+      "text": "1. Start\n1b. End of script\n2. Timer 0ms\n3. Timer 50ms"
+    }
+  },
+  {
+    "num": 90,
+    "title": "Promise Basics",
+    "question": "Write a promise that resolves after a delay and use then, catch and finally.",
+    "solution": "function wait(ms, ok) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => ok ? resolve(\"Success\") : reject(new Error(\"Failed\")), ms);\n  });\n}\nwait(20, true)\n  .then(msg => console.log(msg))\n  .then(() => wait(20, false))\n  .catch(err => console.log(\"Error:\", err.message))\n  .finally(() => console.log(\"Finished\"));",
+    "output": {
+      "type": "text",
+      "text": "Success\nError: Failed\nFinished"
+    }
+  },
+  {
+    "num": 91,
+    "title": "Promise.all and Promise.race",
+    "question": "Write a program that runs several promises together.",
+    "solution": "const delay = (ms, value) => new Promise(res => setTimeout(() => res(value), ms));\nPromise.all([delay(30, \"A\"), delay(10, \"B\"), delay(20, \"C\")])\n  .then(values => console.log(\"all:\", values));\nPromise.race([delay(40, \"slow\"), delay(5, \"fast\")])\n  .then(winner => console.log(\"race:\", winner));",
+    "output": {
+      "type": "text",
+      "text": "race: fast\nall: [ 'A', 'B', 'C' ]"
+    }
+  },
+  {
+    "num": 92,
+    "title": "async and await",
+    "question": "Write an async function that waits for two promises one after another.",
+    "solution": "const delay = (ms, value) => new Promise(res => setTimeout(() => res(value), ms));\nasync function main() {\n  console.log(\"Start\");\n  const a = await delay(20, 10);\n  const b = await delay(20, 32);\n  console.log(\"Sum =\", a + b);\n  return \"Done\";\n}\nmain().then(console.log);",
+    "output": {
+      "type": "text",
+      "text": "Start\nSum = 42\nDone"
+    }
+  },
+  {
+    "num": 93,
+    "title": "async Error Handling",
+    "question": "Write an async function that handles a rejected promise with try and catch.",
+    "solution": "const failAfter = ms => new Promise((_, reject) =>\n  setTimeout(() => reject(new Error(\"Server not found\")), ms));\nasync function load() {\n  try {\n    await failAfter(10);\n    console.log(\"This line is skipped\");\n  } catch (e) {\n    console.log(\"Caught:\", e.message);\n  } finally {\n    console.log(\"Cleanup\");\n  }\n}\nload();",
+    "output": {
+      "type": "text",
+      "text": "Caught: Server not found\nCleanup"
+    }
+  },
+  {
+    "num": 94,
+    "title": "Promise.allSettled",
+    "question": "Write a program that shows the result of every promise even when some fail.",
+    "solution": "const ok = new Promise(res => setTimeout(() => res(\"good\"), 10));\nconst bad = new Promise((_, rej) => setTimeout(() => rej(\"bad\"), 20));\nPromise.allSettled([ok, bad]).then(results => {\n  for (const r of results) {\n    console.log(r.status, r.value ?? r.reason);\n  }\n});",
+    "output": {
+      "type": "text",
+      "text": "fulfilled good\nrejected bad"
+    }
+  },
+  {
+    "num": 95,
+    "title": "Sequential Tasks with Loop",
+    "question": "Write an async program that runs tasks one by one inside a for...of loop.",
+    "solution": "const sleep = ms => new Promise(res => setTimeout(res, ms));\nasync function run() {\n  for (const task of [\"wash\", \"cook\", \"eat\"]) {\n    await sleep(10);\n    console.log(\"Finished:\", task);\n  }\n  console.log(\"All tasks done\");\n}\nrun();",
+    "output": {
+      "type": "text",
+      "text": "Finished: wash\nFinished: cook\nFinished: eat\nAll tasks done"
+    }
+  },
+  {
+    "num": 96,
+    "title": "Debounce-style Delay with Callbacks",
+    "question": "Write a callback-based function and show the nesting problem that promises solve.",
+    "solution": "function getUser(id, callback) {\n  setTimeout(() => callback({ id, name: \"User\" + id }), 10);\n}\ngetUser(1, user => {\n  console.log(\"Got\", user.name);\n  getUser(2, next => {\n    console.log(\"Then got\", next.name);\n  });\n});",
+    "output": {
+      "type": "text",
+      "text": "Got User1\nThen got User2"
+    }
+  },
+  {
+    "num": 97,
+    "title": "Object.freeze and Immutability",
+    "question": "Write a program that freezes an object and tries to change it.",
+    "solution": "\"use strict\";\nconst config = Object.freeze({ mode: \"dark\", size: 12 });\ntry {\n  config.mode = \"light\";\n} catch (e) {\n  console.log(\"Cannot change:\", e.constructor.name);\n}\nconsole.log(config.mode, Object.isFrozen(config));",
+    "output": {
+      "type": "text",
+      "text": "Cannot change: TypeError\ndark true"
+    }
+  },
+  {
+    "num": 98,
+    "title": "Optional Chaining",
+    "question": "Write a program that safely reads deep properties with ?. and ??.",
+    "solution": "const user = { name: \"Om\", address: { city: \"Delhi\" } };\nconsole.log(user.address?.city);\nconsole.log(user.contact?.phone);\nconsole.log(user.contact?.phone ?? \"No phone\");\nconsole.log(user.getName?.() ?? \"No method\");",
+    "output": {
+      "type": "text",
+      "text": "Delhi\nundefined\nNo phone\nNo method"
+    }
+  },
+  {
+    "num": 99,
+    "title": "Matrix Transpose",
+    "question": "Write a program to find the transpose of a matrix.",
+    "solution": "const matrix = [\n  [1, 2, 3],\n  [4, 5, 6]\n];\nconst transpose = matrix[0].map((_, col) => matrix.map(row => row[col]));\nconsole.log(transpose);\nfor (const row of transpose) console.log(row.join(\" \"));",
+    "output": {
+      "type": "text",
+      "text": "[ [ 1, 4 ], [ 2, 5 ], [ 3, 6 ] ]\n1 4\n2 5\n3 6"
+    }
+  },
+  {
+    "num": 100,
+    "title": "Merge Sort",
+    "question": "Write a program to sort an array using merge sort.",
+    "solution": "function mergeSort(arr) {\n  if (arr.length <= 1) return arr;\n  const mid = Math.floor(arr.length / 2);\n  const left = mergeSort(arr.slice(0, mid));\n  const right = mergeSort(arr.slice(mid));\n  const result = [];\n  while (left.length && right.length) {\n    result.push(left[0] <= right[0] ? left.shift() : right.shift());\n  }\n  return [...result, ...left, ...right];\n}\nconsole.log(mergeSort([38, 27, 43, 3, 9, 82, 10]));",
+    "output": {
+      "type": "text",
+      "text": "[\n   3,  9, 10, 27,\n  38, 43, 82\n]"
+    }
+  }
+]

@@ -1,24 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { MoonIcon, SunIcon } from './icons.jsx'
 
 const KEY = 'cca-theme'
 const isDark = () => document.documentElement.classList.contains('dark')
 
-/** Sun / moon button. Follows the system theme until the student picks one; the choice is remembered. */
+/** Sun / moon button. Light by default; the student's choice is remembered. */
 export default function ThemeToggle({ className = '' }) {
   const [dark, setDark] = useState(isDark)
-
-  // follow system changes only while the student has not made a choice
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    const h = (e) => {
-      if (localStorage.getItem(KEY)) return
-      document.documentElement.classList.toggle('dark', e.matches)
-      setDark(e.matches)
-    }
-    mq.addEventListener('change', h)
-    return () => mq.removeEventListener('change', h)
-  }, [])
 
   const toggle = () => {
     const next = !dark

@@ -11,7 +11,7 @@ import { CloseIcon, ListIcon } from '../components/icons.jsx'
 import MatchBar from '../components/MatchBar.jsx'
 import { Highlight, wordsFrom } from '../components/Highlight.jsx'
 
-const LANG = { python: 'Python', mysql: 'SQL', java: 'Java', php: 'PHP', advjava: 'Java' }
+const LANG = { python: 'Python', mysql: 'SQL', java: 'Java', php: 'PHP', advjava: 'Java', html: 'HTML', css: 'HTML', javascript: 'JavaScript' }
 
 export default function Programs() {
   const { slug, num } = useParams()
@@ -61,7 +61,7 @@ export default function Programs() {
             )}
             <h2 className="mt-7 text-lg font-bold text-ink">Solution</h2>
             <CodeBlock key={`${slug}-${p.num}`} code={p.solution} lang={LANG[slug]} words={words} />
-            <OutputPanel output={p.output} />
+            <OutputPanel output={p.output} code={p.solution} />
             <PrevNext kind="program" prev={idx > 0 ? link(list[idx - 1]) : null} next={idx < list.length - 1 ? link(list[idx + 1]) : null} />
           </article>
         </div>

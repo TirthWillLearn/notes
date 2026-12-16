@@ -1,0 +1,1516 @@
+{
+  "sidebarTitle": "HTML Topics",
+  "topics": [
+    {
+      "id": "intro",
+      "label": "Introduction",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Introduction</h1>\n<div class=\"subtitle\">Learn what HTML is, what it is used for and how a web page is built from it.</div>\n<div class=\"divider\"></div>\n<h2>What is HTML?</h2>\n<p><b>HTML</b> stands for <b>HyperText Markup Language</b>. It is the standard language used to create the structure of web pages. Every website you visit, from a small blog to a large shop, is built on HTML.</p>\n<p>HTML is not a programming language. It does not calculate or make decisions. It is a <b>markup language</b>: you wrap pieces of content in <b>tags</b> to tell the browser what each piece is, for example a heading, a paragraph, a picture or a link.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h1>My First Page</h1>\n<p>HTML describes the structure of a page.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>What does each word mean?</h2>\n<ul>\n<li><b>HyperText</b> - text that contains links to other pages. Clicking a link takes you somewhere else.</li>\n<li><b>Markup</b> - special labels (tags) added around content to give it meaning.</li>\n<li><b>Language</b> - a set of rules that every browser understands.</li>\n</ul>\n<h2>HTML, CSS and JavaScript</h2>\n<p>A web page is usually made of three technologies working together:</p>\n<ul>\n<li><b>HTML</b> - the structure and content (the skeleton).</li>\n<li><b>CSS</b> - the style: colours, fonts, spacing and layout (the clothes).</li>\n<li><b>JavaScript</b> - the behaviour: reacting to clicks, changing content (the muscles).</li>\n</ul>\n<p>In this course we learn HTML first. Even a page with no CSS or JavaScript is a valid web page.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>h1 { color: tomato; }</style>\n<h1>HTML + CSS</h1>\n<p>The heading is HTML. Its colour comes from CSS.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>How does a browser use HTML?</h2>\n<p>When you open a web page, the browser downloads an HTML file, reads it from top to bottom and draws the page on the screen. The tags themselves are never shown. Only the content is displayed, formatted according to the tags.</p>\n<h2>A short history</h2>\n<p>HTML was created by Tim Berners-Lee around 1991. Since then it has had several versions. The current standard is <b>HTML5</b>, which added semantic elements, audio, video, better forms and more. It is now maintained as a living standard, so it keeps improving without a new version number.</p>\n<h3>What can you build with HTML?</h3>\n<ul>\n<li>Articles, blogs and documentation</li>\n<li>Forms to collect information</li>\n<li>Tables, lists, images, audio and video</li>\n<li>The base for web apps and mobile-friendly sites</li>\n</ul>\n<div class=\"info\"><b>Note:</b> HTML files are plain text. You only need a text editor and a browser to start learning.</div>"
+        }
+      ]
+    },
+    {
+      "id": "editors",
+      "label": "Editors",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Editors</h1>\n<div class=\"subtitle\">Choose a simple tool to write HTML and learn how to save and open your first file.</div>\n<div class=\"divider\"></div>\n<h2>What do you need?</h2>\n<p>To write HTML you need only two things: a <b>text editor</b> and a <b>web browser</b> such as Chrome, Firefox, Edge or Safari. You do not need to install any special software or connect to the internet.</p>\n<h2>Which editor should I use?</h2>\n<p>Any program that saves plain text will work. Professional developers usually choose a code editor because it colours the code, closes tags for you and shows mistakes.</p>\n<ul>\n<li><b>Visual Studio Code</b> - free, popular and very powerful.</li>\n<li><b>Notepad++</b> - a light editor for Windows.</li>\n<li><b>Sublime Text</b> - fast and simple.</li>\n<li><b>Notepad</b> (Windows) or <b>TextEdit</b> (Mac) - already installed, fine for the first lessons.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Do not use Microsoft Word. It saves extra formatting information that browsers cannot read as HTML.</div>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<!DOCTYPE html>\n<html>\n<body>\n<h1>Hello from my editor</h1>\n<p>I saved this file as index.html.</p>\n</body>\n</html>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Steps to create your first page</h2>\n<ol>\n<li>Open your text editor and type the code from the example above.</li>\n<li>Choose <b>File &rarr; Save As</b>.</li>\n<li>Name the file <code>index.html</code>. The ending <code>.html</code> is important.</li>\n<li>If you use TextEdit on a Mac, switch to plain text first. Choose <b>Format &rarr; Make Plain Text</b>.</li>\n<li>Double-click the saved file. It opens in your browser.</li>\n</ol>\n<h2>Edit and refresh</h2>\n<p>After you change the file, save it again and press <kbd>F5</kbd> (or the refresh button) in the browser to see the new result. This <b>edit, save, refresh</b> cycle is how all web developers work.</p>\n<h3>File names and folders</h3>\n<ul>\n<li>Use lowercase letters and no spaces, for example <code>about-us.html</code>.</li>\n<li>Both <code>.html</code> and <code>.htm</code> work, but <code>.html</code> is the standard.</li>\n<li>Keep all files of one website in one folder.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<!DOCTYPE html>\n<html>\n<body>\n<h1>Edit me!</h1>\n<p>Change this text and press the Try it button again.</p>\n</body>\n</html>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Online editors</h2>\n<p>You can also practise in the \"Try it\" boxes on this website. They show the result right next to the code, which is perfect for experiments.</p>\n<div class=\"info\"><b>Note:</b> Always <b>save</b> before you refresh. Unsaved changes will not appear in the browser.</div>"
+        }
+      ]
+    },
+    {
+      "id": "basic",
+      "label": "Basic",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Basic</h1>\n<div class=\"subtitle\">See the basic building blocks every HTML page needs: the doctype, html, head and body.</div>\n<div class=\"divider\"></div>\n<h2>A complete HTML document</h2>\n<p>Every HTML page follows the same basic skeleton. Here is a small but complete example.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My Page</title>\n</head>\n<body>\n  <h1>My First Heading</h1>\n  <p>My first paragraph.</p>\n</body>\n</html>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Explaining each part</h2>\n<ul>\n<li><code>&lt;!DOCTYPE html&gt;</code> tells the browser that this is an HTML5 document. It must be the very first line.</li>\n<li><code>&lt;html&gt;</code> is the <b>root element</b>. All other elements live inside it. The <code>lang</code> attribute states the language of the page.</li>\n<li><code>&lt;head&gt;</code> holds information <b>about</b> the page, such as the title and character set. It is not shown on the page itself.</li>\n<li><code>&lt;meta charset=\"UTF-8\"&gt;</code> makes sure all letters and symbols display correctly.</li>\n<li><code>&lt;title&gt;</code> sets the text on the browser tab.</li>\n<li><code>&lt;body&gt;</code> contains everything the visitor sees: text, images, links, tables and more.</li>\n</ul>\n<h2>Headings and paragraphs</h2>\n<p>Most pages are mainly headings and paragraphs. Headings use <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>. Paragraphs use <code>&lt;p&gt;</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h1>Welcome</h1>\n<h2>About this site</h2>\n<p>This is a paragraph of text.</p>\n<p>This is another paragraph.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Links, images and line breaks</h2>\n<p>Three more tags you will use all the time:</p>\n<ul>\n<li><code>&lt;a&gt;</code> creates a link.</li>\n<li><code>&lt;img&gt;</code> shows a picture.</li>\n<li><code>&lt;br&gt;</code> starts a new line.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>Visit <a href=\"https://www.wikipedia.org\">Wikipedia</a>.</p>\n<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100'%3E%3Crect width='160' height='100' fill='%2342a5f5'/%3E%3Ccircle cx='50' cy='45' r='22' fill='%23ffeb3b'/%3E%3Cpath d='M0 100 L70 50 L110 80 L130 65 L160 100Z' fill='%2366bb6a'/%3E%3C/svg%3E\" alt=\"A sunny landscape\" width=\"160\" height=\"100\">\n<p>First line<br>Second line</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Good habits</h2>\n<ul>\n<li>Always start with <code>&lt;!DOCTYPE html&gt;</code>.</li>\n<li>Indent nested elements so the code is easy to read.</li>\n<li>Always close the tags you open.</li>\n<li>Browsers ignore extra spaces and blank lines in the code.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> The browser tolerates many mistakes, but valid HTML makes your pages work the same way everywhere.</div>"
+        }
+      ]
+    },
+    {
+      "id": "elements",
+      "label": "Elements",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Elements</h1>\n<div class=\"subtitle\">Understand start tags, end tags, content, nesting and empty elements.</div>\n<div class=\"divider\"></div>\n<h2>What is an element?</h2>\n<p>An <b>HTML element</b> is everything from the start tag to the end tag, including the content in between.</p>\n<pre>&lt;tagname&gt;Content goes here...&lt;/tagname&gt;</pre>\n<p>For example, a paragraph element looks like this:</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>This whole line is a paragraph element.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<table>\n<thead><tr><th>Start tag</th><th>Content</th><th>End tag</th></tr></thead>\n<tbody>\n<tr><td><code>&lt;h1&gt;</code></td><td>My Heading</td><td><code>&lt;/h1&gt;</code></td></tr>\n<tr><td><code>&lt;p&gt;</code></td><td>My paragraph</td><td><code>&lt;/p&gt;</code></td></tr>\n<tr><td><code>&lt;br&gt;</code></td><td>none</td><td>none (empty element)</td></tr>\n</tbody></table>\n<h2>Nested elements</h2>\n<p>Elements can be placed inside other elements. This is called <b>nesting</b>. A whole HTML page is a family of nested elements: <code>html</code> contains <code>body</code>, and <code>body</code> contains headings, paragraphs and more.</p>\n<p>When you nest, close the inner element before the outer one.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<body>\n  <h1>My Page</h1>\n  <p>I am <b>bold</b> and <i>italic</i> inside a paragraph.</p>\n</body>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Empty elements</h2>\n<p>Some elements have no content and no end tag. They are called <b>empty</b> (or void) elements. Common ones are <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code> and <code>&lt;input&gt;</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>Line one<br>Line two</p>\n<hr>\n<p>Below the horizontal line.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Case and closing tags</h2>\n<ul>\n<li>HTML tag names are not case sensitive, but <b>lowercase</b> is the standard.</li>\n<li>Some end tags (like <code>&lt;/p&gt;</code>) may be omitted in some cases, but never rely on it. Always close your elements.</li>\n<li>A missing end tag can make the rest of the page look wrong.</li>\n</ul>\n<h2>Key points</h2>\n<ul>\n<li>Element = start tag + content + end tag.</li>\n<li>Elements can be nested inside each other.</li>\n<li>Empty elements have no content and no end tag.</li>\n</ul>"
+        }
+      ]
+    },
+    {
+      "id": "attributes",
+      "label": "Attributes",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Attributes</h1>\n<div class=\"subtitle\">Add extra information to elements using attributes such as href, src, alt, style, lang and title.</div>\n<div class=\"divider\"></div>\n<h2>What is an attribute?</h2>\n<p>An <b>attribute</b> gives extra information about an element. Attributes are always written inside the <b>start tag</b>, as a name and a value:</p>\n<pre>&lt;tag name=\"value\"&gt;</pre>\n<p>Always put the value in quotes. Double quotes are the most common.</p>\n<h2>The href attribute</h2>\n<p>A link uses the <code>href</code> attribute to say where it goes.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<a href=\"https://www.wikipedia.org\">Go to Wikipedia</a>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The src, width, height and alt attributes</h2>\n<p>An image uses <code>src</code> for its source, <code>width</code> and <code>height</code> for its size in pixels, and <code>alt</code> for a text description. The alt text is shown if the picture cannot load, and screen readers read it aloud.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100'%3E%3Crect width='160' height='100' fill='%2342a5f5'/%3E%3Ccircle cx='50' cy='45' r='22' fill='%23ffeb3b'/%3E%3Cpath d='M0 100 L70 50 L110 80 L130 65 L160 100Z' fill='%2366bb6a'/%3E%3C/svg%3E\" alt=\"Blue sky with a sun and a green hill\" width=\"240\" height=\"150\">"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The style attribute</h2>\n<p>The <code>style</code> attribute adds CSS directly to one element, for example a colour or a font size.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p style=\"color: green; font-size: 22px;\">This text is green and large.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The lang and title attributes</h2>\n<p>Set the page language on the <code>&lt;html&gt;</code> tag. It helps search engines and screen readers. The <code>title</code> attribute shows a tooltip when the mouse hovers over the element.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<html lang=\"en\">\n<body>\n  <p title=\"I am a tooltip\">Hover over this paragraph.</p>\n</body>\n</html>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Good practice</h2>\n<ul>\n<li>Use lowercase attribute names.</li>\n<li>Always quote values. If the value contains a space, quotes are required.</li>\n<li>If a value contains double quotes, wrap it in single quotes, like <code>title='He said \"hi\"'</code>.</li>\n<li>Some attributes, such as <code>disabled</code> or <code>checked</code>, are <b>boolean</b>: just writing the name turns them on.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Always give images an <code>alt</code> attribute. It is important for accessibility.</div>"
+        }
+      ]
+    },
+    {
+      "id": "headings",
+      "label": "Headings",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Headings</h1>\n<div class=\"subtitle\">Use h1 to h6 to give your page a clear structure.</div>\n<div class=\"divider\"></div>\n<h2>Heading levels</h2>\n<p>HTML has six heading levels, from <code>&lt;h1&gt;</code> (most important, largest) to <code>&lt;h6&gt;</code> (least important, smallest).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h1>Heading 1</h1>\n<h2>Heading 2</h2>\n<h3>Heading 3</h3>\n<h4>Heading 4</h4>\n<h5>Heading 5</h5>\n<h6>Heading 6</h6>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Headings are important</h2>\n<p>Search engines use headings to understand the structure and topic of your page. Visitors scan headings to find what they need. Screen-reader users jump from heading to heading to navigate.</p>\n<ul>\n<li>Use <code>&lt;h1&gt;</code> once for the main title of the page.</li>\n<li>Use <code>&lt;h2&gt;</code> for main sections and <code>&lt;h3&gt;</code> for sub-sections.</li>\n<li>Do not skip levels, for example from h1 straight to h4.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h1>Fruits</h1>\n<h2>Apple</h2>\n<p>A sweet red or green fruit.</p>\n<h2>Banana</h2>\n<h3>Where it grows</h3>\n<p>Mostly in warm countries.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Do not use headings only for size</h2>\n<p>Never pick a heading just because its text is big or bold. Use CSS to change the size of text. Headings are for <b>structure</b>.</p>\n<h2>Changing the heading size</h2>\n<p>You can change a heading's look with the <code>style</code> attribute.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h1 style=\"font-size: 24px;\">A smaller h1</h1>\n<h3 style=\"color: purple;\">A purple h3</h3>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Horizontal rule</h2>\n<p>The <code>&lt;hr&gt;</code> element draws a line and marks a theme change between sections.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h2>Section One</h2>\n<p>Some text.</p>\n<hr>\n<h2>Section Two</h2>\n<p>More text.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Outline of a page</h2>\n<p>Think of headings as the table of contents of a book. The h1 is the book title, each h2 is a chapter, and each h3 is a section inside a chapter. If you read only the headings of a good page, you should understand what the page is about and where to find each part. This habit makes your pages easier to read, easier to maintain and better for search engines.</p>\n<p>Headings are also a tool for people who cannot see the screen. Screen readers can list all headings of a page, so a clear and honest outline saves them a lot of time.</p>\n<h2>Key points</h2>\n<ul>\n<li>There are six levels: h1 to h6.</li>\n<li>Use one h1 per page and keep the order logical.</li>\n<li>Headings are for structure, CSS is for size and colour.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Browsers add space above and below each heading automatically.</div>"
+        }
+      ]
+    },
+    {
+      "id": "paragraphs",
+      "label": "Paragraphs",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Paragraphs</h1>\n<div class=\"subtitle\">Write blocks of text with p, and control line breaks and spacing with br, hr and pre.</div>\n<div class=\"divider\"></div>\n<h2>The p element</h2>\n<p>A paragraph always starts on a new line and the browser adds some space before and after it. Use <code>&lt;p&gt;</code> for each block of text.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>This is a paragraph.</p>\n<p>This is another paragraph.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Extra spaces are ignored</h2>\n<p>HTML collapses extra spaces and blank lines into a single space. You cannot add space by pressing Enter or the space bar many times. The display also depends on the window size, because text wraps to fit.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>This     paragraph\nhas    lots of    spaces\nand line breaks in the code,\nbut they all collapse.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Line breaks with br</h2>\n<p>To start a new line <b>without</b> starting a new paragraph, use <code>&lt;br&gt;</code>. It is an empty element and needs no closing tag. It suits poems and addresses.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>Roses are red,<br>\nViolets are blue,<br>\nHTML is fun,<br>\nAnd so are you.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Preformatted text with pre</h2>\n<p>The <code>&lt;pre&gt;</code> element keeps spaces and line breaks exactly as you typed them, and shows text in a fixed-width font. It is used for code or ASCII art.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<pre>\n  My Shopping\n  -----------\n  Milk      2\n  Bread     1\n</pre>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Horizontal rule</h2>\n<p>Use <code>&lt;hr&gt;</code> to separate two paragraphs or topics with a line.</p>\n<h3>Rules to remember</h3>\n<ul>\n<li>Do not use empty <code>&lt;p&gt;&lt;/p&gt;</code> or many <code>&lt;br&gt;</code> tags to create space. Use CSS margins instead.</li>\n<li>Use <code>&lt;br&gt;</code> only when a line break is part of the content.</li>\n<li>Always close your paragraphs with <code>&lt;/p&gt;</code>.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> A paragraph cannot contain another paragraph or a heading. The browser will close the first one automatically.</div>"
+        }
+      ]
+    },
+    {
+      "id": "styles",
+      "label": "Styles",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Styles</h1>\n<div class=\"subtitle\">Change colours, fonts, sizes and alignment of elements with the style attribute.</div>\n<div class=\"divider\"></div>\n<h2>The style attribute</h2>\n<p>You can change how any element looks by adding a <code>style</code> attribute to it. The value is written in CSS: a property name, a colon, a value and a semicolon.</p>\n<pre>&lt;tag style=\"property: value;\"&gt;</pre>\n<p>Several declarations can be placed in one attribute, separated by semicolons.</p>\n<h2>Background colour</h2>\n<p>The <code>background-color</code> property sets the colour behind an element.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<body style=\"background-color: lightyellow;\">\n  <h1 style=\"background-color: orange;\">Orange heading</h1>\n  <p style=\"background-color: lightblue;\">Blue paragraph</p>\n</body>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Text colour</h2>\n<p>The <code>color</code> property sets the colour of the text.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h1 style=\"color: crimson;\">Crimson heading</h1>\n<p style=\"color: seagreen;\">Green paragraph</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Fonts and sizes</h2>\n<p>Use <code>font-family</code> to choose a font and <code>font-size</code> to set the size. Sizes are often written in pixels (<code>px</code>), but relative units such as <code>em</code> and <code>%</code> are also common.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h1 style=\"font-family: Georgia, serif;\">Serif heading</h1>\n<p style=\"font-family: 'Courier New', monospace; font-size: 20px;\">\n  Typewriter style text, 20 pixels tall.\n</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Text alignment</h2>\n<p>The <code>text-align</code> property aligns text to the <code>left</code>, <code>right</code>, <code>center</code> or <code>justify</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h2 style=\"text-align: center;\">Centered heading</h2>\n<p style=\"text-align: right;\">Right aligned paragraph</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Units for sizes</h2>\n<p>Sizes in CSS need a unit. <code>px</code> means pixels, a fixed size on the screen. <code>em</code> is relative to the font size of the parent element, so <code>2em</code> means twice as big. <code>%</code> is relative to the parent too. Relative units are friendlier to people who enlarge the text in their browser.</p>\n<p>Remember that every property needs a colon between name and value, and a semicolon at the end. A forgotten semicolon is the most common reason why a style does not work.</p>\n<h2>Key points</h2>\n<ul>\n<li>The <code>style</code> attribute affects one element only.</li>\n<li>Declarations look like <code>property: value;</code>.</li>\n<li>For bigger sites, store CSS in a <code>&lt;style&gt;</code> block or a separate file, so you can restyle many elements at once.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Old tags and attributes such as <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code> and <code>bgcolor</code> are deprecated. Always use CSS instead.</div>"
+        }
+      ]
+    },
+    {
+      "id": "formatting",
+      "label": "Formatting",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Text Formatting</h1>\n<div class=\"subtitle\">Make text bold, italic, highlighted, small, deleted or inserted with formatting elements.</div>\n<div class=\"divider\"></div>\n<h2>Formatting elements</h2>\n<p>HTML has special elements that give text a special meaning or appearance. Some only change the look, others also carry meaning that search engines and screen readers understand.</p>\n<table>\n<thead><tr><th>Tag</th><th>Meaning</th></tr></thead>\n<tbody>\n<tr><td><code>&lt;b&gt;</code></td><td>Bold text (no extra importance)</td></tr>\n<tr><td><code>&lt;strong&gt;</code></td><td>Important text, usually bold</td></tr>\n<tr><td><code>&lt;i&gt;</code></td><td>Italic text, such as a term or thought</td></tr>\n<tr><td><code>&lt;em&gt;</code></td><td>Emphasized text, usually italic</td></tr>\n<tr><td><code>&lt;mark&gt;</code></td><td>Highlighted text</td></tr>\n<tr><td><code>&lt;small&gt;</code></td><td>Smaller text, such as side comments</td></tr>\n<tr><td><code>&lt;del&gt;</code></td><td>Deleted (removed) text</td></tr>\n<tr><td><code>&lt;ins&gt;</code></td><td>Inserted (added) text</td></tr>\n<tr><td><code>&lt;sub&gt;</code></td><td>Subscript</td></tr>\n<tr><td><code>&lt;sup&gt;</code></td><td>Superscript</td></tr>\n</tbody></table>\n<h2>Bold and strong, italic and em</h2>\n<p>Prefer <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> when the words are really important or stressed. Use <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> when you only want the look.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>This is <b>bold</b> and this is <strong>strong</strong>.</p>\n<p>This is <i>italic</i> and this is <em>emphasized</em>.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Mark, small, del and ins</h2>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>Remember to <mark>buy milk</mark> today.</p>\n<p><small>Terms and conditions apply.</small></p>\n<p>Price: <del>$50</del> <ins>$35</ins></p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Subscript and superscript</h2>\n<p>Use <code>&lt;sub&gt;</code> for chemical formulas and <code>&lt;sup&gt;</code> for powers and footnotes.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>Water is H<sub>2</sub>O.</p>\n<p>Area of a square: 5<sup>2</sup> = 25</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Computer code elements</h2>\n<p>There are also elements for computer text: <code>&lt;code&gt;</code> for code, <code>&lt;kbd&gt;</code> for keyboard keys and <code>&lt;samp&gt;</code> for sample output. <code>&lt;var&gt;</code> marks a variable.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save.</p>\n<p>Use <code>print(\"Hi\")</code> to show text.</p>\n<p>The program says: <samp>Done!</samp></p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Key points</h2>\n<ul>\n<li>Choose elements for their <b>meaning</b>, not only their look.</li>\n<li>Elements can be combined, for example <code>&lt;strong&gt;&lt;em&gt;text&lt;/em&gt;&lt;/strong&gt;</code>.</li>\n<li>Do not use <code>&lt;u&gt;</code> for decoration, as underlined text looks like a link.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> The tags <code>&lt;big&gt;</code>, <code>&lt;strike&gt;</code> and <code>&lt;tt&gt;</code> are deprecated. Use CSS or <code>&lt;del&gt;</code> instead.</div>"
+        }
+      ]
+    },
+    {
+      "id": "quotations",
+      "label": "Quotations",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Quotations</h1>\n<div class=\"subtitle\">Mark up quotes, abbreviations, citations and addresses correctly.</div>\n<div class=\"divider\"></div>\n<h2>Short quotes with q</h2>\n<p>The <code>&lt;q&gt;</code> element defines a short inline quotation. Browsers normally put quotation marks around it automatically.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>My teacher said: <q>Practice makes perfect.</q></p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Long quotes with blockquote</h2>\n<p>The <code>&lt;blockquote&gt;</code> element is for a longer quotation that comes from another source. Browsers usually indent it. You may add a <code>cite</code> attribute with the source address.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<blockquote cite=\"https://www.example.com\">\n  The only way to learn a new programming language is by writing programs in it.\n</blockquote>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Citing the work</h2>\n<p>The <code>&lt;cite&gt;</code> element holds the <b>title of a creative work</b>, for example a book or film. Browsers show it in italics.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p><cite>The Little Prince</cite> is a famous book.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Abbreviations with abbr</h2>\n<p>The <code>&lt;abbr&gt;</code> element marks an abbreviation or acronym. The <code>title</code> attribute holds the full form, which appears as a tooltip when you hover over the text.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>The <abbr title=\"World Health Organization\">WHO</abbr> was founded in 1948.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Contact information with address</h2>\n<p>The <code>&lt;address&gt;</code> element defines contact information for the author of a page or article. It is usually shown in italics.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<address>\n  Written by Asha Rao.<br>\n  12 Park Street<br>\n  Mumbai, India\n</address>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Bi-directional override</h2>\n<p>The <code>&lt;bdo&gt;</code> element overrides the current text direction. Use <code>dir=\"rtl\"</code> for right-to-left.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<bdo dir=\"rtl\">This text is written backwards.</bdo>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Why use the right element?</h2>\n<p>You could type quotation marks by hand, but the proper elements tell browsers, search engines and screen readers what the text really is. A screen reader can announce that a quote starts and ends. Search engines can see which text comes from another source. It also lets you style all quotes of your site in one place with CSS.</p>\n<p>Many languages use different quotation marks. When you use <code>&lt;q&gt;</code> together with the <code>lang</code> attribute, the browser can pick the correct marks for that language for you.</p>\n<h2>Key points</h2>\n<ul>\n<li><code>&lt;q&gt;</code> is inline, <code>&lt;blockquote&gt;</code> is a block.</li>\n<li><code>&lt;cite&gt;</code> names a work, <code>&lt;abbr&gt;</code> explains a short form.</li>\n<li>Do not use <code>&lt;blockquote&gt;</code> just to indent text. Use CSS for that.</li>\n</ul>"
+        }
+      ]
+    },
+    {
+      "id": "comments",
+      "label": "Comments",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Comments</h1>\n<div class=\"subtitle\">Leave notes in your code that the browser does not display.</div>\n<div class=\"divider\"></div>\n<h2>What is a comment?</h2>\n<p>A comment is a note you write inside the HTML code. The browser ignores it completely, so visitors do not see it on the page. Comments are useful to explain your code to yourself or to other developers.</p>\n<h3>Syntax</h3>\n<p>A comment starts with <code>&lt;!--</code> and ends with <code>--&gt;</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<!-- This is a comment -->\n<p>This paragraph is visible.</p>\n<!-- <p>This paragraph is hidden by a comment.</p> -->"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Hide parts of the code</h2>\n<p>Comments are also handy to <b>temporarily switch off</b> a piece of code without deleting it. This helps while you test and debug a page. When you need the code again, remove the comment marks.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h1>Shop</h1>\n<p>Apples: $2</p>\n<!--\n<p>Mangoes: $5</p>\n<p>Grapes: $4</p>\n-->\n<p>Bananas: $1</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Comments inside a line</h2>\n<p>A comment can sit in the middle of a line, and it can span many lines. It can even hide part of a sentence.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>This is <!-- not --> a paragraph.</p>\n<!--\n  Multi-line comment:\n  author: Ravi\n  date: written for practice\n-->"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Good practice</h2>\n<ul>\n<li>Use comments to mark big sections, such as <code>&lt;!-- Navigation --&gt;</code> and <code>&lt;!-- Footer --&gt;</code>.</li>\n<li>Explain <b>why</b> something is done, not only what it is.</li>\n<li>Remove old commented-out code when you finish, so the file stays clean.</li>\n</ul>\n<h2>Important warning</h2>\n<p>Comments are not secret. Anyone can open \"View page source\" in the browser and read them. Never write passwords or private information in an HTML comment.</p>\n<div class=\"info\"><b>Note:</b> You cannot put a comment inside another comment, and the text <code>--</code> should not appear inside a comment.</div>"
+        }
+      ]
+    },
+    {
+      "id": "colors",
+      "label": "Colors",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Colors</h1>\n<div class=\"subtitle\">Use colour names, HEX, RGB and HSL values to colour text, backgrounds and borders.</div>\n<div class=\"divider\"></div>\n<h2>Colours in CSS</h2>\n<p>In HTML you set colours through CSS. You can colour the background (<code>background-color</code>), the text (<code>color</code>) and the border (<code>border</code>). There are several ways to write a colour value.</p>\n<h2>Colour names</h2>\n<p>HTML supports 140 standard colour names, such as <code>Tomato</code>, <code>Orange</code>, <code>DodgerBlue</code>, <code>MediumSeaGreen</code> and <code>Gray</code>. Names are not case sensitive.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h1 style=\"background-color: Tomato;\">Tomato</h1>\n<h1 style=\"background-color: DodgerBlue; color: white;\">DodgerBlue</h1>\n<h1 style=\"background-color: MediumSeaGreen;\">MediumSeaGreen</h1>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>HEX colours</h2>\n<p>A HEX colour is written <code>#rrggbb</code>. Each pair is a number from <code>00</code> to <code>ff</code> (0 to 255) for red, green and blue. For example <code>#ff0000</code> is pure red, <code>#000000</code> is black and <code>#ffffff</code> is white.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p style=\"background-color: #ff0000; color: white;\">#ff0000 (red)</p>\n<p style=\"background-color: #00a86b;\">#00a86b (jade green)</p>\n<p style=\"background-color: #ffd700;\">#ffd700 (gold)</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>RGB colours</h2>\n<p>The <code>rgb(red, green, blue)</code> function uses three numbers from 0 to 255. Mixing them gives millions of colours.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p style=\"background-color: rgb(255, 99, 71);\">rgb(255, 99, 71)</p>\n<p style=\"background-color: rgb(30, 144, 255);\">rgb(30, 144, 255)</p>\n<p style=\"background-color: rgb(128, 128, 128);\">rgb(128, 128, 128)</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>HSL colours</h2>\n<p><code>hsl(hue, saturation, lightness)</code> is easier to think about. Hue is an angle on the colour wheel (0 to 360), saturation is how strong the colour is (0% grey to 100% full), and lightness goes from 0% black to 100% white.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p style=\"background-color: hsl(0, 100%, 50%);\">hsl(0, 100%, 50%)</p>\n<p style=\"background-color: hsl(120, 60%, 70%);\">hsl(120, 60%, 70%)</p>\n<p style=\"background-color: hsl(240, 100%, 80%);\">hsl(240, 100%, 80%)</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Transparency</h2>\n<p>Use <code>rgba()</code> or <code>hsla()</code> and add a fourth value from 0 (fully transparent) to 1 (solid) to make a colour see-through.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<div style=\"background-color: #4caf50; padding: 10px;\">\n  <p style=\"background-color: rgba(255, 255, 255, 0.5); padding: 10px;\">Half-transparent white box</p>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Make sure text and background have enough contrast so that everyone can read your page.</div>"
+        }
+      ]
+    },
+    {
+      "id": "css",
+      "label": "CSS",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML CSS</h1>\n<div class=\"subtitle\">Learn the three ways to add CSS to HTML: inline, internal and external.</div>\n<div class=\"divider\"></div>\n<h2>What is CSS?</h2>\n<p><b>CSS</b> (Cascading Style Sheets) controls how HTML elements look: colour, spacing, fonts and layout. A CSS rule has a <b>selector</b> (which elements to style) and <b>declarations</b> (what to change).</p>\n<pre>selector { property: value; }</pre>\n<p>There are three ways to add CSS to a page.</p>\n<h2>1. Inline CSS</h2>\n<p>Inline CSS uses the <code>style</code> attribute on one single element. It is quick, but you must repeat it for every element.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h1 style=\"color: blue; text-align: center;\">Inline styled heading</h1>\n<p>This paragraph has no style.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>2. Internal CSS</h2>\n<p>Internal CSS is written in a <code>&lt;style&gt;</code> element inside the <code>&lt;head&gt;</code>. One rule can style many elements on the same page.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { background-color: #f5f5dc; }\n    h1   { color: brown; }\n    p    { font-size: 18px; color: #333; }\n  </style>\n</head>\n<body>\n  <h1>Internal CSS</h1>\n  <p>All paragraphs share this style.</p>\n  <p>Like this second paragraph.</p>\n</body>\n</html>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>3. External CSS</h2>\n<p>External CSS is stored in a separate file with the ending <code>.css</code> and linked from the page using <code>&lt;link&gt;</code> in the head. One file can style a whole website, which makes it the best choice for real projects.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<head>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>"
+        },
+        {
+          "t": "html",
+          "v": "<p>The file <code>styles.css</code> holds only CSS rules, with no HTML tags:</p>"
+        },
+        {
+          "t": "code",
+          "lang": "CSS",
+          "code": "body { background-color: lightgray; }\nh1   { color: navy; }"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Which one wins?</h2>\n<p>If styles conflict, the one that is closer to the element normally wins. Inline styles beat internal and external styles. Between internal and external, the one that is read <b>last</b> wins.</p>\n<h2>Common properties</h2>\n<ul>\n<li><code>color</code> - text colour</li>\n<li><code>background-color</code> - background colour</li>\n<li><code>font-size</code> and <code>font-family</code> - text size and font</li>\n<li><code>border</code> - a line around an element</li>\n<li><code>padding</code> and <code>margin</code> - space inside and outside an element</li>\n</ul>\n<div class=\"info\"><b>Note:</b> The examples here use internal CSS because they must work without extra files.</div>"
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "label": "Links",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Links</h1>\n<div class=\"subtitle\">Connect pages together with the a element, and control where and how the link opens.</div>\n<div class=\"divider\"></div>\n<h2>The a element</h2>\n<p>Links are what make the web a web. A link is created with the <code>&lt;a&gt;</code> (anchor) element. The <code>href</code> attribute holds the destination, and the text between the tags is what the visitor clicks.</p>\n<h3>Syntax</h3>\n<pre>&lt;a href=\"url\"&gt;link text&lt;/a&gt;</pre>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<a href=\"https://www.wikipedia.org\">Visit Wikipedia</a>"
+        },
+        {
+          "t": "html",
+          "v": "<p>By default, an unvisited link is blue and underlined, a visited link is purple, and an active link is red. You can change this with CSS.</p>\n<h2>The target attribute</h2>\n<p>The <code>target</code> attribute decides where the page opens.</p>\n<ul>\n<li><code>_self</code> - same tab (default)</li>\n<li><code>_blank</code> - a new tab or window</li>\n<li><code>_parent</code> and <code>_top</code> - used with frames</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<a href=\"https://www.wikipedia.org\" target=\"_blank\" rel=\"noopener\">Open in a new tab</a>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Absolute and relative addresses</h2>\n<p>An <b>absolute</b> URL is the full web address (<code>https://www.example.com/page.html</code>). A <b>relative</b> URL points to a file on your own site, from the current page (<code>about.html</code> or <code>images/photo.jpg</code>). Use relative links inside your own site, so it keeps working if you move it.</p>\n<h2>Links to a part of the same page</h2>\n<p>Give an element an <code>id</code>, then link to it with <code>#id</code>. This is great for long pages.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p><a href=\"#end\">Jump to the bottom</a></p>\n<div style=\"height: 300px; background: #eee;\">A tall box.</div>\n<h2 id=\"end\">The bottom</h2>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Email, phone and button links</h2>\n<p>Use <code>mailto:</code> to start an email and <code>tel:</code> to start a phone call on a mobile device. A link can also wrap an image or look like a button with CSS.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p><a href=\"mailto:hello@example.com\">Send an email</a></p>\n<p><a href=\"tel:+911234567890\">Call us</a></p>\n<a href=\"https://www.wikipedia.org\"\n   style=\"background: #1976d2; color: white; padding: 8px 14px; text-decoration: none; border-radius: 4px;\">\n  Button-style link\n</a>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Other useful attributes</h2>\n<ul>\n<li><code>title</code> - tooltip text on hover.</li>\n<li><code>download</code> - makes the browser download the file instead of opening it.</li>\n<li><code>rel=\"noopener\"</code> - safer when using <code>target=\"_blank\"</code>.</li>\n</ul>\n<h2>Key points</h2>\n<ul>\n<li>Use meaningful link text. Write \"Read the price list\", not \"Click here\".</li>\n<li>Always put the address in <code>href</code>.</li>\n<li>Use <code>#id</code> for links inside the same page.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Some examples may not open inside the live preview window, because of browser safety rules.</div>"
+        }
+      ]
+    },
+    {
+      "id": "images",
+      "label": "Images",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Images</h1>\n<div class=\"subtitle\">Show pictures on a page with the img element, and learn about alt, size and picture links.</div>\n<div class=\"divider\"></div>\n<h2>The img element</h2>\n<p>Images make pages more interesting. The <code>&lt;img&gt;</code> element is an <b>empty</b> element, so it has no end tag. It needs two main attributes:</p>\n<ul>\n<li><code>src</code> - the path or address of the image file.</li>\n<li><code>alt</code> - a short text that describes the image.</li>\n</ul>\n<h3>Syntax</h3>\n<pre>&lt;img src=\"url\" alt=\"text\"&gt;</pre>\n<p>In real sites <code>src</code> is a file such as <code>photo.jpg</code>. In our examples we use a tiny built-in picture so everything works without extra files.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100'%3E%3Crect width='160' height='100' fill='%2342a5f5'/%3E%3Ccircle cx='50' cy='45' r='22' fill='%23ffeb3b'/%3E%3Cpath d='M0 100 L70 50 L110 80 L130 65 L160 100Z' fill='%2366bb6a'/%3E%3C/svg%3E\" alt=\"Sun over green hills\">"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Why alt matters</h2>\n<p>The <code>alt</code> text is shown when the picture cannot load, for example because of a slow connection or a wrong file name. Screen readers read it aloud to blind visitors, and search engines use it to understand the image. If a picture is purely decorative, use an empty value: <code>alt=\"\"</code>.</p>\n<h2>Image size</h2>\n<p>Use the <code>width</code> and <code>height</code> attributes (in pixels) or CSS to set the size. Giving the size in advance lets the browser reserve space, so the page does not jump while loading.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100'%3E%3Crect width='160' height='100' fill='%2342a5f5'/%3E%3Ccircle cx='50' cy='45' r='22' fill='%23ffeb3b'/%3E%3Cpath d='M0 100 L70 50 L110 80 L130 65 L160 100Z' fill='%2366bb6a'/%3E%3C/svg%3E\" alt=\"Landscape\" width=\"320\" height=\"200\">\n<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100'%3E%3Crect width='160' height='100' fill='%2342a5f5'/%3E%3Ccircle cx='50' cy='45' r='22' fill='%23ffeb3b'/%3E%3Cpath d='M0 100 L70 50 L110 80 L130 65 L160 100Z' fill='%2366bb6a'/%3E%3C/svg%3E\" alt=\"Landscape\" style=\"width: 80px; height: auto;\">"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Images as links</h2>\n<p>Place an <code>&lt;img&gt;</code> inside an <code>&lt;a&gt;</code> to make a clickable picture.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<a href=\"https://www.wikipedia.org\">\n  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' rx='14' fill='%23ef5350'/%3E%3Ctext x='50' y='64' font-size='48' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E\" alt=\"Go to Wikipedia\" width=\"80\" height=\"80\">\n</a>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Image formats</h2>\n<table>\n<thead><tr><th>Format</th><th>Best for</th></tr></thead>\n<tbody>\n<tr><td>JPEG (.jpg)</td><td>Photographs</td></tr>\n<tr><td>PNG (.png)</td><td>Images with transparency, screenshots</td></tr>\n<tr><td>GIF (.gif)</td><td>Simple animations</td></tr>\n<tr><td>SVG (.svg)</td><td>Logos and icons that scale perfectly</td></tr>\n<tr><td>WebP (.webp)</td><td>Small files for photos and graphics</td></tr>\n</tbody></table>\n<h2>Figure and caption</h2>\n<p>To attach a caption, wrap the image in <code>&lt;figure&gt;</code> and add <code>&lt;figcaption&gt;</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<figure>\n  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100'%3E%3Crect width='160' height='100' fill='%2342a5f5'/%3E%3Ccircle cx='50' cy='45' r='22' fill='%23ffeb3b'/%3E%3Cpath d='M0 100 L70 50 L110 80 L130 65 L160 100Z' fill='%2366bb6a'/%3E%3C/svg%3E\" alt=\"Hills\" width=\"160\" height=\"100\">\n  <figcaption>Figure 1: Hills at noon.</figcaption>\n</figure>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Keep image files small. Large pictures make your page slow. Always check that the file name and path in <code>src</code> are spelled exactly right.</div>"
+        }
+      ]
+    },
+    {
+      "id": "favicon",
+      "label": "Favicon",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Favicon</h1>\n<div class=\"subtitle\">Add a small icon that appears on the browser tab next to your page title.</div>\n<div class=\"divider\"></div>\n<h2>What is a favicon?</h2>\n<p>A <b>favicon</b> (favourite icon) is the tiny picture shown on the browser tab, in bookmarks and in history next to your page title. It helps visitors recognise your site quickly among many open tabs.</p>\n<h2>How to add a favicon</h2>\n<ol>\n<li>Create a small square image, for example 32x32 or 48x48 pixels. Common formats are <code>.ico</code>, <code>.png</code> and <code>.svg</code>.</li>\n<li>Save it in your website folder, for example as <code>favicon.png</code>.</li>\n<li>Add a <code>&lt;link&gt;</code> element inside the <code>&lt;head&gt;</code> of <b>every</b> page.</li>\n</ol>\n<h3>Syntax</h3>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<head>\n  <title>My Site</title>\n  <link rel=\"icon\" type=\"image/png\" href=\"favicon.png\">\n</head>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The link element</h2>\n<ul>\n<li><code>rel=\"icon\"</code> says that this link is the page icon.</li>\n<li><code>type</code> tells the browser the file type, such as <code>image/png</code>, <code>image/x-icon</code> or <code>image/svg+xml</code>.</li>\n<li><code>href</code> is the location of the icon file.</li>\n</ul>\n<h2>A favicon without a separate file</h2>\n<p>You can even put the icon inside the link as a data URI. This is handy for tests and small demos.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Favicon Demo</title>\n  <link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff9800'/%3E%3C/svg%3E\">\n</head>\n<body>\n  <h1>Look at the tab</h1>\n  <p>This page declares an orange square icon.</p>\n</body>\n</html>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Tips for good favicons</h2>\n<ul>\n<li>Keep the design very simple. It is shown tiny.</li>\n<li>Use the same icon on all pages of your site.</li>\n<li>Many browsers also look for a file named <code>favicon.ico</code> in the main folder if no link is given.</li>\n<li>Bigger icons, such as 180x180, are used for phone home screens (<code>rel=\"apple-touch-icon\"</code>).</li>\n</ul>\n<div class=\"info\"><b>Note:</b> The preview box on this site does not show tab icons, but in a real browser the icon appears next to the title. If you change the icon and do not see it, clear the cache or refresh strongly, because browsers keep favicons for a long time.</div>"
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "label": "Page Title",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Page Title</h1>\n<div class=\"subtitle\">Set the title shown on the browser tab and why a good title matters for search engines.</div>\n<div class=\"divider\"></div>\n<h2>The title element</h2>\n<p>The <code>&lt;title&gt;</code> element sets the title of the page. It lives inside the <code>&lt;head&gt;</code> and every page must have one.</p>\n<p>The title is <b>not</b> displayed inside the page. It appears:</p>\n<ul>\n<li>on the browser tab,</li>\n<li>in the list of bookmarks and history,</li>\n<li>as the clickable headline in search engine results.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Learn HTML - My First Website</title>\n</head>\n<body>\n  <h1>Welcome</h1>\n  <p>Look at the title of this page in the browser tab.</p>\n</body>\n</html>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Title and heading are different</h2>\n<p>The <code>&lt;title&gt;</code> is for the browser and search engines. The <code>&lt;h1&gt;</code> is the main heading that visitors see on the page. They can have similar words, but they are two separate things.</p>\n<h2>Why is the title important?</h2>\n<ul>\n<li>It tells search engines what the page is about, so it helps people find you.</li>\n<li>It is the text used when a visitor bookmarks the page.</li>\n<li>Screen readers read it first when the page opens.</li>\n</ul>\n<h2>How to write a good title</h2>\n<ul>\n<li>Make it short, clear and unique for each page (about 50 to 60 characters is a good length).</li>\n<li>Put the most important words first.</li>\n<li>Describe the real content. Avoid \"Untitled\" or \"Page 1\".</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<head>\n  <!-- weak -->\n  <title>Page 1</title>\n</head>\n\n<head>\n  <!-- better -->\n  <title>HTML Tables Tutorial for Beginners</title>\n</head>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>A full head example</h2>\n<p>The title usually sits next to other head elements.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Contact Us | Green Garden Shop</title>\n</head>\n<body>\n  <h1>Contact Us</h1>\n</body>\n</html>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> A page can have only one <code>&lt;title&gt;</code>, and it contains only plain text, not other tags.</div>"
+        }
+      ]
+    },
+    {
+      "id": "tables",
+      "label": "Tables",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Tables</h1>\n<div class=\"subtitle\">Show data in rows and columns using table, tr, th and td.</div>\n<div class=\"divider\"></div>\n<h2>What is a table?</h2>\n<p>A table arranges data in rows and columns. It is made from these elements:</p>\n<ul>\n<li><code>&lt;table&gt;</code> - the whole table.</li>\n<li><code>&lt;tr&gt;</code> - a table <b>row</b>.</li>\n<li><code>&lt;th&gt;</code> - a table <b>header</b> cell, bold and centred by default.</li>\n<li><code>&lt;td&gt;</code> - a table <b>data</b> cell.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<table border=\"1\">\n  <tr>\n    <th>Name</th>\n    <th>Marks</th>\n  </tr>\n  <tr>\n    <td>Anil</td>\n    <td>85</td>\n  </tr>\n  <tr>\n    <td>Sara</td>\n    <td>92</td>\n  </tr>\n</table>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Adding borders with CSS</h2>\n<p>Tables have no borders by default. Use CSS to add them. <code>border-collapse: collapse</code> merges the borders into one clean line, and <code>padding</code> adds room inside cells.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  table, th, td { border: 1px solid #555; border-collapse: collapse; }\n  th, td { padding: 8px 14px; }\n  th { background: #e0e0e0; }\n</style>\n<table>\n  <tr><th>Fruit</th><th>Price</th></tr>\n  <tr><td>Apple</td><td>$2</td></tr>\n  <tr><td>Mango</td><td>$5</td></tr>\n</table>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Spanning columns and rows</h2>\n<p>A cell can stretch across several columns with <code>colspan</code> or across several rows with <code>rowspan</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>td, th { border: 1px solid gray; padding: 6px; }\ntable { border-collapse: collapse; }</style>\n<table>\n  <tr><th colspan=\"2\">Contact</th></tr>\n  <tr><td>Phone</td><td>12345</td></tr>\n  <tr><td rowspan=\"2\">Address</td><td>Street 5</td></tr>\n  <tr><td>Pune</td></tr>\n</table>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Table sections and caption</h2>\n<p>For bigger tables, group the rows with <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> and <code>&lt;tfoot&gt;</code>, and give the table a title with <code>&lt;caption&gt;</code>. This helps screen readers and makes styling easier.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>td, th { border: 1px solid gray; padding: 6px; }\ntable { border-collapse: collapse; }</style>\n<table>\n  <caption>Monthly savings</caption>\n  <thead><tr><th>Month</th><th>Saved</th></tr></thead>\n  <tbody>\n    <tr><td>January</td><td>$100</td></tr>\n    <tr><td>February</td><td>$80</td></tr>\n  </tbody>\n  <tfoot><tr><td>Total</td><td>$180</td></tr></tfoot>\n</table>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Key points</h2>\n<ul>\n<li>A table is rows (<code>tr</code>) containing cells (<code>th</code> or <code>td</code>).</li>\n<li>Use tables only for data, <b>not</b> for page layout. Layout is a job for CSS.</li>\n<li>Use <code>th</code> for headers so assistive tools understand the table.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> The <code>border</code> attribute on <code>&lt;table&gt;</code> is old but still works in simple demos. In real projects, use CSS.</div>"
+        }
+      ]
+    },
+    {
+      "id": "lists",
+      "label": "Lists",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Lists</h1>\n<div class=\"subtitle\">Group items with unordered, ordered and description lists.</div>\n<div class=\"divider\"></div>\n<h2>Unordered lists</h2>\n<p>An unordered list starts with <code>&lt;ul&gt;</code>. Each item is an <code>&lt;li&gt;</code> and is shown with a bullet by default. Use it when the order does not matter.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<ul>\n  <li>Coffee</li>\n  <li>Tea</li>\n  <li>Milk</li>\n</ul>"
+        },
+        {
+          "t": "html",
+          "v": "<p>The bullet style can be changed with the CSS property <code>list-style-type</code>, with values such as <code>disc</code>, <code>circle</code>, <code>square</code> and <code>none</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<ul style=\"list-style-type: square;\">\n  <li>Square bullet</li>\n  <li>Another one</li>\n</ul>\n<ul style=\"list-style-type: none;\">\n  <li>No bullet at all</li>\n</ul>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Ordered lists</h2>\n<p>An ordered list starts with <code>&lt;ol&gt;</code>. Items are numbered automatically. Use it when the order matters, such as steps. The <code>type</code> attribute can be <code>1</code>, <code>A</code>, <code>a</code>, <code>I</code> or <code>i</code>, and <code>start</code> sets the first number.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<ol>\n  <li>Open the file</li>\n  <li>Edit the text</li>\n  <li>Save it</li>\n</ol>\n<ol type=\"A\" start=\"3\">\n  <li>Third letter</li>\n  <li>Fourth letter</li>\n</ol>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Description lists</h2>\n<p>A description list shows terms and their meanings. It uses <code>&lt;dl&gt;</code> for the list, <code>&lt;dt&gt;</code> for the term and <code>&lt;dd&gt;</code> for the description.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<dl>\n  <dt>HTML</dt>\n  <dd>The language for web page structure</dd>\n  <dt>CSS</dt>\n  <dd>The language for styling pages</dd>\n</dl>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Nested lists</h2>\n<p>A list can sit inside a list item to make sub-items. Put the inner list <b>inside</b> the <code>&lt;li&gt;</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<ul>\n  <li>Fruits\n    <ul>\n      <li>Apple</li>\n      <li>Banana</li>\n    </ul>\n  </li>\n  <li>Vegetables</li>\n</ul>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Horizontal menu from a list</h2>\n<p>Navigation menus are usually lists. With CSS you can lay the items in a row.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  ul.menu { list-style: none; padding: 0; }\n  ul.menu li { display: inline-block; margin-right: 10px; padding: 6px 12px; background: #1976d2; color: white; }\n</style>\n<ul class=\"menu\">\n  <li>Home</li><li>About</li><li>Contact</li>\n</ul>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Which list should I choose?</h2>\n<p>Ask yourself one question: does the order matter? A recipe has steps that must be followed in sequence, so it needs an ordered list. A shopping basket can be read in any order, so an unordered list fits. A glossary pairs names with explanations, so a description list is the right tool.</p>\n<p>Lists are also the standard way to build menus and navigation bars, because they group related links and screen readers can announce how many items there are.</p>\n<h2>Key points</h2>\n<ul>\n<li><code>ul</code> bullets, <code>ol</code> numbers, <code>dl</code> term and description.</li>\n<li>Each item of ul and ol is an <code>li</code>.</li>\n<li>Use CSS <code>list-style-type</code> to change the markers.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Only <code>&lt;li&gt;</code> elements (or scripts) should be direct children of <code>&lt;ul&gt;</code> and <code>&lt;ol&gt;</code>.</div>"
+        }
+      ]
+    },
+    {
+      "id": "block-inline",
+      "label": "Block & Inline",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Block and Inline Elements</h1>\n<div class=\"subtitle\">Understand how elements are placed on the page: as blocks or inline.</div>\n<div class=\"divider\"></div>\n<h2>Two kinds of display</h2>\n<p>Every HTML element has a default <b>display</b> value. The two most common are <b>block</b> and <b>inline</b>. Knowing the difference explains most layout surprises.</p>\n<h2>Block-level elements</h2>\n<p>A block-level element always starts on a <b>new line</b> and stretches to the full available width. Before and after it there is a line break. Typical block elements: <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>-<code>&lt;h6&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;form&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code> and <code>&lt;section&gt;</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>p, div { background: #ffe082; margin: 4px 0; }</style>\n<p>Paragraph one (a block).</p>\n<p>Paragraph two (a block).</p>\n<div>A div is a block too.</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Inline elements</h2>\n<p>An inline element does <b>not</b> start on a new line and takes only as much width as its content needs. Typical inline elements: <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;button&gt;</code> and <code>&lt;input&gt;</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>span, a { background: #b2dfdb; }</style>\n<p>Text with <span>a span</span>, <a href=\"#\">a link</a> and <b>bold</b> in one line.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The rules of nesting</h2>\n<ul>\n<li>A block element can contain other blocks and inline elements.</li>\n<li>An inline element should contain only data and other inline elements.</li>\n<li>A <code>&lt;p&gt;</code> must not contain another block like <code>&lt;div&gt;</code>.</li>\n</ul>\n<h2>Changing the display with CSS</h2>\n<p>The CSS <code>display</code> property can change any element. For example, <code>display: inline</code> makes a block behave inline, <code>display: block</code> does the opposite, and <code>display: inline-block</code> keeps an element in the line but lets you set its width and height.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  li { display: inline; background: #c5cae9; padding: 4px 8px; }\n  .box { display: inline-block; width: 70px; height: 40px; background: #ef9a9a; }\n</style>\n<ul><li>One</li><li>Two</li><li>Three</li></ul>\n<span class=\"box\"></span><span class=\"box\"></span>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Key points</h2>\n<ul>\n<li>Block: new line, full width. Inline: stays in the line, only as wide as needed.</li>\n<li>Width and height work on block and inline-block elements, but not on plain inline ones.</li>\n<li>Use CSS <code>display</code> to switch behaviour.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Block elements are placed one under the other, which is the \"normal flow\" of a page.</div>"
+        }
+      ]
+    },
+    {
+      "id": "div",
+      "label": "Div",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML div Element</h1>\n<div class=\"subtitle\">Group content into containers with div, and inline text with span.</div>\n<div class=\"divider\"></div>\n<h2>The div element</h2>\n<p>The <code>&lt;div&gt;</code> element is a generic <b>block-level container</b>. By itself it adds nothing visible, but it lets you group elements so that you can style them together with CSS or control them with JavaScript. It is one of the most used elements on the web.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<div style=\"background-color: #e3f2fd; padding: 12px; border: 2px solid #1976d2;\">\n  <h2>Box heading</h2>\n  <p>Everything in this box belongs together.</p>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Grouping with div</h2>\n<p>You can place several divs next to each other or inside each other to build up a page. A div has no meaning of its own, so when a more suitable element exists (like <code>&lt;header&gt;</code> or <code>&lt;nav&gt;</code>), use that instead.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .card { border: 1px solid #999; padding: 10px; margin: 8px 0; border-radius: 6px; }\n  .card h3 { margin: 0 0 6px; }\n</style>\n<div class=\"card\"><h3>Card 1</h3><p>First card text.</p></div>\n<div class=\"card\"><h3>Card 2</h3><p>Second card text.</p></div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The span element</h2>\n<p>The <code>&lt;span&gt;</code> element is the <b>inline</b> partner of div. It is used to style or mark a small part of a text without breaking the line.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>My favourite colour is <span style=\"color: red; font-weight: bold;\">red</span>, but I also like <span style=\"color: blue;\">blue</span>.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Div versus span</h2>\n<table>\n<thead><tr><th>Element</th><th>Type</th><th>Use</th></tr></thead>\n<tbody>\n<tr><td><code>&lt;div&gt;</code></td><td>Block</td><td>Group big parts of a page</td></tr>\n<tr><td><code>&lt;span&gt;</code></td><td>Inline</td><td>Style a few words inside text</td></tr>\n</tbody></table>\n<h2>Using div for layout</h2>\n<p>With CSS, divs are used to make columns and page sections. Here two divs sit side by side using <code>display: flex</code> on their parent.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<div style=\"display: flex; gap: 10px;\">\n  <div style=\"flex: 1; background: #ffcdd2; padding: 10px;\">Left column</div>\n  <div style=\"flex: 1; background: #c8e6c9; padding: 10px;\">Right column</div>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Key points</h2>\n<ul>\n<li><code>&lt;div&gt;</code> is a block container, <code>&lt;span&gt;</code> is an inline container.</li>\n<li>Both are most useful together with <code>class</code> and <code>id</code>.</li>\n<li>Do not overuse divs. Prefer semantic elements where they fit.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Indent the code inside each div so you can see which closing tag belongs to which opening tag.</div>"
+        }
+      ]
+    },
+    {
+      "id": "classes",
+      "label": "Classes",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Classes</h1>\n<div class=\"subtitle\">Group elements with the class attribute so one CSS rule can style many of them.</div>\n<div class=\"divider\"></div>\n<h2>The class attribute</h2>\n<p>The <code>class</code> attribute gives an element one or more names. Many elements can share the same class, so you can style them all with a single CSS rule. In CSS, a class selector is written with a <b>dot</b> before the name: <code>.note</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .city { background-color: tomato; color: white; padding: 10px; margin: 6px 0; }\n</style>\n<div class=\"city\"><h2>London</h2><p>London is the capital of England.</p></div>\n<div class=\"city\"><h2>Paris</h2><p>Paris is the capital of France.</p></div>\n<div class=\"city\"><h2>Tokyo</h2><p>Tokyo is the capital of Japan.</p></div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Classes on different elements</h2>\n<p>Different tags can use the same class. Here, a paragraph and a span both use the class <code>important</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>.important { color: red; font-weight: bold; }</style>\n<p class=\"important\">This paragraph is important.</p>\n<p>Only <span class=\"important\">this word</span> is important.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>More than one class</h2>\n<p>An element can have several classes, separated by spaces. It receives the styles of all of them. This lets you build small reusable pieces, such as a base button plus a colour.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .btn { padding: 8px 16px; border-radius: 4px; display: inline-block; }\n  .green { background: #43a047; color: white; }\n  .red { background: #e53935; color: white; }\n</style>\n<span class=\"btn green\">Save</span>\n<span class=\"btn red\">Delete</span>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Naming rules</h2>\n<ul>\n<li>Class names are case sensitive: <code>Note</code> and <code>note</code> are different.</li>\n<li>Choose names that say what the element is, not how it looks, for example <code>warning</code> instead of <code>red-text</code>.</li>\n<li>A name should not start with a digit and should contain no spaces. Use hyphens, like <code>main-menu</code>.</li>\n</ul>\n<h2>Classes and JavaScript</h2>\n<p>JavaScript can also find all elements of one class, with <code>document.getElementsByClassName(\"name\")</code> or <code>document.querySelectorAll(\".name\")</code>, to change or read them together.</p>\n<h2>Key points</h2>\n<ul>\n<li>Class = a reusable group name; many elements may share it.</li>\n<li>CSS selector: <code>.classname</code>.</li>\n<li>An element may have many classes, separated by spaces.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Use class for things that repeat. Use <code>id</code> for something that appears only once.</div>"
+        }
+      ]
+    },
+    {
+      "id": "id",
+      "label": "Id",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Id</h1>\n<div class=\"subtitle\">Give one element a unique name with the id attribute for styling, bookmarks and scripts.</div>\n<div class=\"divider\"></div>\n<h2>The id attribute</h2>\n<p>The <code>id</code> attribute gives a <b>unique</b> identifier to a single element. No two elements on the same page may have the same id. In CSS an id selector is written with a <b>hash</b>: <code>#myheader</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  #myheader { background-color: lightblue; color: black; padding: 20px; text-align: center; }\n</style>\n<h1 id=\"myheader\">My Header</h1>\n<h1>Another heading without the id</h1>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Difference between class and id</h2>\n<table>\n<thead><tr><th>Class</th><th>Id</th></tr></thead>\n<tbody>\n<tr><td>Can be used on many elements</td><td>Must be used once per page</td></tr>\n<tr><td>An element can have several</td><td>An element has only one</td></tr>\n<tr><td>CSS selector: <code>.name</code></td><td>CSS selector: <code>#name</code></td></tr>\n</tbody></table>\n<h2>Bookmarks inside a page</h2>\n<p>An id can act as a bookmark. A link with <code>href=\"#id\"</code> scrolls the page to the element with that id. You can also link from another page: <code>page.html#id</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p><a href=\"#chapter3\">Go to Chapter 3</a></p>\n<h2>Chapter 1</h2>\n<div style=\"height: 200px; background: #f0f0f0;\">Long text...</div>\n<h2>Chapter 2</h2>\n<div style=\"height: 200px; background: #e8e8e8;\">More text...</div>\n<h2 id=\"chapter3\">Chapter 3</h2>\n<p>You arrived!</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Using id with JavaScript</h2>\n<p>JavaScript uses ids to find a particular element quickly, with <code>document.getElementById(\"id\")</code>. This is how scripts change text or react to buttons.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p id=\"demo\">Original text.</p>\n<script>\n  document.getElementById(\"demo\").innerHTML = \"Changed by JavaScript!\";\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Rules for ids</h2>\n<ul>\n<li>The id must be unique in the whole page.</li>\n<li>It is case sensitive and must contain at least one character.</li>\n<li>It must not contain spaces. Use names like <code>main-title</code>.</li>\n<li>Start with a letter to keep things simple.</li>\n</ul>\n<h2>Key points</h2>\n<ul>\n<li>Id identifies exactly one element.</li>\n<li>Used for page bookmarks, scripts and form labels.</li>\n<li>In CSS prefer classes for styling, and keep ids for links and scripts.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Browsers often let duplicate ids slip through, but the page becomes unreliable. Always keep ids unique.</div>"
+        }
+      ]
+    },
+    {
+      "id": "iframes",
+      "label": "Iframes",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Iframes</h1>\n<div class=\"subtitle\">Display another web page inside your page using the iframe element.</div>\n<div class=\"divider\"></div>\n<h2>What is an iframe?</h2>\n<p>An <b>iframe</b> (inline frame) is a small window inside your page that shows another HTML document. It is created with the <code>&lt;iframe&gt;</code> element. Typical uses are embedded maps, videos and widgets from other websites.</p>\n<h3>Syntax</h3>\n<pre>&lt;iframe src=\"url\" title=\"description\"&gt;&lt;/iframe&gt;</pre>\n<p>Always add a <code>title</code> attribute that describes the content. Screen readers use it.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<iframe src=\"https://www.wikipedia.org\" title=\"Wikipedia home page\" width=\"300\" height=\"200\"></iframe>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Size of the frame</h2>\n<p>Set <code>width</code> and <code>height</code> in pixels, or use CSS. The default size is quite small, so you will often change it.</p>\n<h2>Removing the border</h2>\n<p>An iframe has a thin border by default. Remove it with CSS: <code>style=\"border: none;\"</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<iframe src=\"https://www.wikipedia.org\" title=\"Wikipedia\" style=\"width: 100%; height: 150px; border: none;\"></iframe>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Content written directly with srcdoc</h2>\n<p>With the <code>srcdoc</code> attribute the frame shows HTML that you write in the attribute itself, so no other file is needed.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<iframe title=\"Inline page\" width=\"260\" height=\"90\"\n  srcdoc=\"<h3 style='color:teal'>Hello from inside!</h3><p>This is a nested page.</p>\"></iframe>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Using an iframe as a link target</h2>\n<p>Give the iframe a <code>name</code>, and use the same name as a link's <code>target</code>. Clicking the link then loads the page inside the frame.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<iframe name=\"viewer\" title=\"Viewer\" width=\"260\" height=\"80\"\n  srcdoc=\"<p>Click a link below.</p>\"></iframe>\n<p><a href=\"https://www.wikipedia.org\" target=\"viewer\">Open Wikipedia in the frame</a></p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Safety and limits</h2>\n<ul>\n<li>Many sites refuse to be shown inside an iframe. If so, the frame stays empty or shows an error.</li>\n<li>Use the <code>sandbox</code> attribute to restrict what embedded content may do.</li>\n<li><code>loading=\"lazy\"</code> delays loading until the frame is near the screen, making your page faster.</li>\n<li>Only embed content from sources you trust.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> The old <code>&lt;frame&gt;</code> and <code>&lt;frameset&gt;</code> tags are deprecated. Use <code>&lt;iframe&gt;</code> if you really need a frame.</div>"
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "label": "Forms",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Forms</h1>\n<div class=\"subtitle\">Collect information from visitors with the form element, inputs, labels and a submit button.</div>\n<div class=\"divider\"></div>\n<h2>What is a form?</h2>\n<p>A form collects data from the user, such as a name, email address or a message. The data is then sent to a server for processing. Forms are used for sign-ups, logins, searches, surveys and shopping.</p>\n<p>A form is built with the <code>&lt;form&gt;</code> element, which holds <b>form controls</b> such as text fields, check boxes, radio buttons and buttons.</p>\n<h2>A first form</h2>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<form>\n  <label for=\"fname\">First name:</label><br>\n  <input type=\"text\" id=\"fname\" name=\"fname\"><br><br>\n  <label for=\"lname\">Last name:</label><br>\n  <input type=\"text\" id=\"lname\" name=\"lname\"><br><br>\n  <input type=\"submit\" value=\"Submit\">\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The label element</h2>\n<p>A <code>&lt;label&gt;</code> describes an input. Its <code>for</code> attribute must match the <code>id</code> of the input. Clicking the label then focuses the input, and screen readers announce the label. This makes forms easier for everybody.</p>\n<h2>The input element</h2>\n<p><code>&lt;input&gt;</code> is the most important form element. Its look and behaviour depend on its <code>type</code> attribute. The most common ones are <code>text</code>, <code>password</code>, <code>radio</code>, <code>checkbox</code> and <code>submit</code>.</p>\n<h3>Radio buttons and check boxes</h3>\n<p>Radio buttons let the user choose <b>one</b> option from a group, and they must share the same <code>name</code>. Check boxes let the user choose <b>zero or more</b> options.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<form>\n  <p>Favourite colour:</p>\n  <input type=\"radio\" id=\"r1\" name=\"colour\" value=\"red\">\n  <label for=\"r1\">Red</label><br>\n  <input type=\"radio\" id=\"r2\" name=\"colour\" value=\"blue\" checked>\n  <label for=\"r2\">Blue</label>\n\n  <p>Hobbies:</p>\n  <input type=\"checkbox\" id=\"h1\" name=\"hobby\" value=\"music\">\n  <label for=\"h1\">Music</label><br>\n  <input type=\"checkbox\" id=\"h2\" name=\"hobby\" value=\"sport\">\n  <label for=\"h2\">Sport</label>\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The submit button</h2>\n<p>A button with <code>type=\"submit\"</code> sends the form data. The data is sent as <b>name=value</b> pairs, so every control you want to send needs a <code>name</code> attribute. Without a name, its value is not submitted.</p>\n<h2>Grouping controls</h2>\n<p>Use <code>&lt;fieldset&gt;</code> to draw a box around related controls and <code>&lt;legend&gt;</code> to give the box a title.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<form>\n  <fieldset>\n    <legend>Login</legend>\n    <label for=\"u\">User:</label>\n    <input type=\"text\" id=\"u\" name=\"user\"><br><br>\n    <label for=\"p\">Password:</label>\n    <input type=\"password\" id=\"p\" name=\"pass\"><br><br>\n    <input type=\"submit\" value=\"Log in\">\n  </fieldset>\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Key points</h2>\n<ul>\n<li>Wrap controls in <code>&lt;form&gt;</code>.</li>\n<li>Connect each <code>&lt;label&gt;</code> to its input using <code>for</code> and <code>id</code>.</li>\n<li>Give every control a <code>name</code> so its value is sent.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> This live preview does not send data to a server. In a real site the form's <code>action</code> points to a server program that receives it.</div>"
+        }
+      ]
+    },
+    {
+      "id": "form-attributes",
+      "label": "Form Attributes",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Form Attributes</h1>\n<div class=\"subtitle\">Control where and how a form is sent, and add helpful attributes such as placeholder, required and autocomplete.</div>\n<div class=\"divider\"></div>\n<h2>Attributes of the form element</h2>\n<p>The <code>&lt;form&gt;</code> element has attributes that decide what happens when the form is submitted.</p>\n<table>\n<thead><tr><th>Attribute</th><th>Meaning</th></tr></thead>\n<tbody>\n<tr><td><code>action</code></td><td>The address that receives the data</td></tr>\n<tr><td><code>method</code></td><td>How data is sent: <code>get</code> or <code>post</code></td></tr>\n<tr><td><code>target</code></td><td>Where to show the response (<code>_self</code>, <code>_blank</code>)</td></tr>\n<tr><td><code>autocomplete</code></td><td><code>on</code> or <code>off</code>, lets the browser fill values</td></tr>\n<tr><td><code>novalidate</code></td><td>Turns off the browser's automatic validation</td></tr>\n<tr><td><code>enctype</code></td><td>Encoding of the data, needed for file uploads</td></tr>\n</tbody></table>\n<h2>GET and POST</h2>\n<p><b>GET</b> adds the data to the address, for example <code>page?name=Ann</code>. It is good for searches, but the data is visible and limited in size. <b>POST</b> sends the data inside the request body. It is used for logins, large data and anything that changes information on the server.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<form action=\"/save\" method=\"post\">\n  <label for=\"n\">Name:</label>\n  <input type=\"text\" id=\"n\" name=\"name\">\n  <input type=\"submit\" value=\"Send\">\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Helpful input attributes</h2>\n<ul>\n<li><code>placeholder</code> - a hint shown inside an empty field.</li>\n<li><code>required</code> - the form cannot be sent while the field is empty.</li>\n<li><code>value</code> - the starting value.</li>\n<li><code>readonly</code> - the user can see but not change the value; it is still submitted.</li>\n<li><code>disabled</code> - the control is greyed out and its value is not submitted.</li>\n<li><code>maxlength</code> and <code>minlength</code> - limit the text length.</li>\n<li><code>size</code> - visible width in characters.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<form>\n  <input type=\"text\" name=\"a\" placeholder=\"Your name\" required><br><br>\n  <input type=\"text\" name=\"b\" value=\"Cannot change\" readonly><br><br>\n  <input type=\"text\" name=\"c\" value=\"Disabled box\" disabled><br><br>\n  <input type=\"text\" name=\"d\" maxlength=\"5\" placeholder=\"Max 5 letters\"><br><br>\n  <input type=\"submit\" value=\"Submit\">\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Pattern and number limits</h2>\n<p>The <code>pattern</code> attribute checks text against a regular expression. For numbers use <code>min</code>, <code>max</code> and <code>step</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<form>\n  <label for=\"code\">Country code (3 capital letters):</label><br>\n  <input type=\"text\" id=\"code\" name=\"code\" pattern=\"[A-Z]{3}\" title=\"Three capital letters\" required><br><br>\n  <label for=\"q\">Quantity (1-10):</label><br>\n  <input type=\"number\" id=\"q\" name=\"q\" min=\"1\" max=\"10\" value=\"1\"><br><br>\n  <input type=\"submit\" value=\"Check\">\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Key points</h2>\n<ul>\n<li><code>action</code> says where, <code>method</code> says how.</li>\n<li>Use POST for private or changing data.</li>\n<li>Attributes like <code>required</code> and <code>pattern</code> give instant feedback, but you must also check data on the server.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> A disabled field is not sent with the form, but a readonly field is.</div>"
+        }
+      ]
+    },
+    {
+      "id": "form-elements",
+      "label": "Form Elements",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Form Elements</h1>\n<div class=\"subtitle\">Meet select, option, textarea, button, datalist, fieldset and other form controls.</div>\n<div class=\"divider\"></div>\n<h2>Overview</h2>\n<p>Besides <code>&lt;input&gt;</code>, HTML has other elements for forms: <code>&lt;label&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;option&gt;</code>, <code>&lt;optgroup&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>, <code>&lt;datalist&gt;</code> and <code>&lt;output&gt;</code>.</p>\n<h2>The select element</h2>\n<p>A <code>&lt;select&gt;</code> creates a drop-down list. Each choice is an <code>&lt;option&gt;</code>. The <code>value</code> is what gets sent. Add <code>selected</code> to pre-select an option.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<form>\n  <label for=\"cars\">Choose a car:</label>\n  <select id=\"cars\" name=\"cars\">\n    <option value=\"volvo\">Volvo</option>\n    <option value=\"fiat\" selected>Fiat</option>\n    <option value=\"audi\">Audi</option>\n  </select>\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<p>The <code>size</code> attribute turns the list into a scroll box, and <code>multiple</code> lets the user choose several options. <code>&lt;optgroup&gt;</code> groups related options under a label.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<select size=\"4\" multiple>\n  <optgroup label=\"Fruits\">\n    <option>Apple</option>\n    <option>Mango</option>\n  </optgroup>\n  <optgroup label=\"Vegetables\">\n    <option>Carrot</option>\n    <option>Potato</option>\n  </optgroup>\n</select>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The textarea element</h2>\n<p>A <code>&lt;textarea&gt;</code> is a multi-line text field, good for comments and messages. Set its size with <code>rows</code> and <code>cols</code> or with CSS.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<label for=\"msg\">Message:</label><br>\n<textarea id=\"msg\" name=\"msg\" rows=\"4\" cols=\"30\">Write something here...</textarea>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The button element</h2>\n<p>The <code>&lt;button&gt;</code> element is a clickable button. Unlike <code>&lt;input&gt;</code>, it can contain text, images and other markup. Its <code>type</code> can be <code>submit</code>, <code>reset</code> or <code>button</code> (does nothing by itself, used with JavaScript).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<form>\n  <input type=\"text\" name=\"q\" placeholder=\"Search...\">\n  <button type=\"submit\">Search</button>\n  <button type=\"reset\">Clear</button>\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The datalist element</h2>\n<p>A <code>&lt;datalist&gt;</code> offers suggestions to a text input while still allowing the user to type any value. Connect it with the input's <code>list</code> attribute.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<label for=\"browser\">Favourite browser:</label>\n<input list=\"browsers\" id=\"browser\" name=\"browser\">\n<datalist id=\"browsers\">\n  <option value=\"Chrome\">\n  <option value=\"Firefox\">\n  <option value=\"Safari\">\n  <option value=\"Edge\">\n</datalist>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The output element</h2>\n<p>The <code>&lt;output&gt;</code> element shows the result of a calculation or a user action. It is usually updated by JavaScript.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<form oninput=\"total.value = Number(a.value) + Number(b.value)\">\n  <input type=\"number\" id=\"a\" name=\"a\" value=\"2\"> +\n  <input type=\"number\" id=\"b\" name=\"b\" value=\"3\"> =\n  <output name=\"total\" for=\"a b\">5</output>\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Key points</h2>\n<ul>\n<li><code>select</code> + <code>option</code> make drop-down lists.</li>\n<li><code>textarea</code> is for long text; <code>button</code> is a flexible button.</li>\n<li><code>datalist</code> suggests values without limiting the user.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> A button inside a form is a submit button by default. Write <code>type=\"button\"</code> if it should not submit the form.</div>"
+        }
+      ]
+    },
+    {
+      "id": "input-types",
+      "label": "Input Types",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Input Types</h1>\n<div class=\"subtitle\">Explore the many values of the type attribute of input: text, email, number, date, colour, range and more.</div>\n<div class=\"divider\"></div>\n<h2>The type attribute</h2>\n<p>The <code>type</code> attribute tells <code>&lt;input&gt;</code> what kind of data to collect. HTML5 added many useful types. Modern browsers show proper controls, check the format, and mobile phones show a suitable keyboard.</p>\n<table>\n<thead><tr><th>Type</th><th>Purpose</th></tr></thead>\n<tbody>\n<tr><td><code>text</code></td><td>Single-line text (default)</td></tr>\n<tr><td><code>password</code></td><td>Hidden characters</td></tr>\n<tr><td><code>email</code></td><td>Email address</td></tr>\n<tr><td><code>number</code></td><td>Numbers only</td></tr>\n<tr><td><code>tel</code></td><td>Telephone number</td></tr>\n<tr><td><code>url</code></td><td>Web address</td></tr>\n<tr><td><code>search</code></td><td>Search box</td></tr>\n<tr><td><code>date</code>, <code>time</code>, <code>datetime-local</code>, <code>month</code>, <code>week</code></td><td>Date and time pickers</td></tr>\n<tr><td><code>color</code></td><td>Colour picker</td></tr>\n<tr><td><code>range</code></td><td>Slider</td></tr>\n<tr><td><code>file</code></td><td>Upload a file</td></tr>\n<tr><td><code>checkbox</code>, <code>radio</code></td><td>Choices</td></tr>\n<tr><td><code>hidden</code></td><td>Invisible data</td></tr>\n<tr><td><code>submit</code>, <code>reset</code>, <code>button</code></td><td>Buttons</td></tr>\n</tbody></table>\n<h2>Text-like types</h2>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<form>\n  Text: <input type=\"text\" name=\"t\" placeholder=\"plain text\"><br><br>\n  Password: <input type=\"password\" name=\"p\"><br><br>\n  Email: <input type=\"email\" name=\"e\" placeholder=\"you@example.com\"><br><br>\n  Phone: <input type=\"tel\" name=\"ph\"><br><br>\n  Website: <input type=\"url\" name=\"u\" placeholder=\"https://\"><br><br>\n  <input type=\"submit\" value=\"Send\">\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Numbers and sliders</h2>\n<p>The <code>number</code> type accepts only numbers and supports <code>min</code>, <code>max</code> and <code>step</code>. The <code>range</code> type shows a slider and is good when the exact value is not important.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<form>\n  Age: <input type=\"number\" name=\"age\" min=\"1\" max=\"120\" value=\"18\"><br><br>\n  Volume: <input type=\"range\" name=\"vol\" min=\"0\" max=\"100\" value=\"40\"><br><br>\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Date and time</h2>\n<p>These types show a calendar or clock selector. The value is sent in a standard format, for example <code>2025-03-15</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<form>\n  Birthday: <input type=\"date\" name=\"bd\"><br><br>\n  Time: <input type=\"time\" name=\"tm\"><br><br>\n  Month: <input type=\"month\" name=\"mo\"><br><br>\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Colour and file</h2>\n<p>The <code>color</code> type opens a colour picker and returns a HEX value such as <code>#ff8800</code>. The <code>file</code> type lets the user choose a file from their device; add <code>multiple</code> for several files and <code>accept</code> to limit file types.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<form>\n  Pick a colour: <input type=\"color\" name=\"c\" value=\"#ff8800\"><br><br>\n  Photo: <input type=\"file\" name=\"f\" accept=\"image/*\"><br><br>\n  <input type=\"hidden\" name=\"secret\" value=\"123\">\n  <input type=\"reset\" value=\"Reset\">\n  <input type=\"button\" value=\"I do nothing\">\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Key points</h2>\n<ul>\n<li>Choose the most specific type: it gives validation and better keyboards for free.</li>\n<li>If a browser does not know a type, it treats it as <code>text</code>, so the form still works.</li>\n<li>Use <code>name</code> on every input whose value must be sent.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Validation in the browser is a convenience. A server must always check the data again.</div>"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "label": "Media (Audio & Video)",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Media (Audio and Video)</h1>\n<div class=\"subtitle\">Play sound and video in a page with the audio and video elements, without plug-ins.</div>\n<div class=\"divider\"></div>\n<h2>The video element</h2>\n<p>The <code>&lt;video&gt;</code> element plays a video file directly in the browser. Add the <code>controls</code> attribute to show play, pause, volume and full-screen buttons. Set <code>width</code> and <code>height</code> to control the size. Inside the element you list one or more <code>&lt;source&gt;</code> files, and the browser takes the first one it can play.</p>\n<p>Because our live preview cannot load outside files, the first example below is shown as text. The file names are only examples.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "Text",
+          "code": "<video width=\"320\" height=\"240\" controls>\n  <source src=\"movie.mp4\" type=\"video/mp4\">\n  <source src=\"movie.webm\" type=\"video/webm\">\n  Your browser does not support the video tag.\n</video>"
+        },
+        {
+          "t": "html",
+          "v": "<p>The text inside the element is a <b>fallback</b>, shown only by browsers that do not understand <code>&lt;video&gt;</code>.</p>\n<h2>The audio element</h2>\n<p>The <code>&lt;audio&gt;</code> element works the same way for sound. Supported formats are usually MP3, WAV and OGG.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "Text",
+          "code": "<audio controls>\n  <source src=\"song.mp3\" type=\"audio/mpeg\">\n  <source src=\"song.ogg\" type=\"audio/ogg\">\n  Your browser does not support the audio element.\n</audio>"
+        },
+        {
+          "t": "html",
+          "v": "<p>This runnable example shows the empty player that the browser draws. With a real file the buttons would play it.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>An audio player with controls:</p>\n<audio controls></audio>\n<p>A video player with controls:</p>\n<video controls width=\"260\" height=\"120\"></video>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Useful attributes</h2>\n<table>\n<thead><tr><th>Attribute</th><th>What it does</th></tr></thead>\n<tbody>\n<tr><td><code>controls</code></td><td>Shows the player buttons</td></tr>\n<tr><td><code>autoplay</code></td><td>Starts playing automatically (browsers often block it unless the video is muted)</td></tr>\n<tr><td><code>muted</code></td><td>Starts without sound</td></tr>\n<tr><td><code>loop</code></td><td>Plays again when it ends</td></tr>\n<tr><td><code>poster</code></td><td>A picture shown before the video starts (video only)</td></tr>\n<tr><td><code>preload</code></td><td>How much to load in advance: <code>none</code>, <code>metadata</code> or <code>auto</code></td></tr>\n</tbody></table>\n<h2>Formats</h2>\n<ul>\n<li>Video: MP4 (H.264) works almost everywhere; WebM and Ogg are also supported.</li>\n<li>Audio: MP3 works almost everywhere; WAV and Ogg are also supported.</li>\n</ul>\n<h2>Subtitles with track</h2>\n<p>Add a <code>&lt;track&gt;</code> element inside a video to provide subtitles or captions in a WebVTT (<code>.vtt</code>) file. This helps deaf visitors and people who cannot play sound.</p>\n<h2>Embedding online videos</h2>\n<p>Videos hosted on other services are usually added with an <code>&lt;iframe&gt;</code> and the embed address that the service gives you.</p>\n<div class=\"info\"><b>Note:</b> Do not autoplay sound, because visitors find it annoying. If you add <code>autoplay</code>, add <code>muted</code> too.</div>"
+        }
+      ]
+    },
+    {
+      "id": "semantic",
+      "label": "Semantic Elements",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Semantic Elements</h1>\n<div class=\"subtitle\">Use header, nav, main, section, article, aside and footer to describe the meaning of page parts.</div>\n<div class=\"divider\"></div>\n<h2>What does semantic mean?</h2>\n<p>A <b>semantic</b> element clearly tells both the browser and the developer what its content is. <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> are non-semantic: they say nothing about their content. <code>&lt;form&gt;</code>, <code>&lt;table&gt;</code> and <code>&lt;img&gt;</code> are semantic.</p>\n<p>HTML5 added elements for the common parts of a page. They help search engines, screen readers and other developers understand your page.</p>\n<h2>The main page elements</h2>\n<table>\n<thead><tr><th>Element</th><th>Meaning</th></tr></thead>\n<tbody>\n<tr><td><code>&lt;header&gt;</code></td><td>Introduction or top part (logo, title)</td></tr>\n<tr><td><code>&lt;nav&gt;</code></td><td>A block of navigation links</td></tr>\n<tr><td><code>&lt;main&gt;</code></td><td>The main content of the page (one per page)</td></tr>\n<tr><td><code>&lt;section&gt;</code></td><td>A themed group of content, usually with a heading</td></tr>\n<tr><td><code>&lt;article&gt;</code></td><td>Independent content that makes sense on its own, like a blog post</td></tr>\n<tr><td><code>&lt;aside&gt;</code></td><td>Side content, related but not essential</td></tr>\n<tr><td><code>&lt;footer&gt;</code></td><td>Bottom part (author, copyright, contacts)</td></tr>\n<tr><td><code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code></td><td>An illustration with a caption</td></tr>\n<tr><td><code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code></td><td>A collapsible section</td></tr>\n<tr><td><code>&lt;time&gt;</code></td><td>A date or time</td></tr>\n</tbody></table>\n<h2>A semantic page layout</h2>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { font-family: sans-serif; }\n  header, footer { background: #37474f; color: white; padding: 8px 12px; }\n  nav { background: #cfd8dc; padding: 6px 12px; }\n  main { padding: 8px 12px; }\n  aside { background: #fff9c4; padding: 8px; }\n</style>\n<header><h1>My Blog</h1></header>\n<nav><a href=\"#\">Home</a> | <a href=\"#\">Posts</a> | <a href=\"#\">About</a></nav>\n<main>\n  <article>\n    <h2>Learning HTML</h2>\n    <p>Semantic elements make pages clearer.</p>\n  </article>\n  <aside>Tip: practise every day.</aside>\n</main>\n<footer>&copy; My Blog</footer>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Section and article</h2>\n<p>Use <code>&lt;article&gt;</code> when the content could be copied to another site and still make sense, such as a news story, comment or product card. Use <code>&lt;section&gt;</code> to split a page or an article into chapters. Both normally start with a heading.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<article style=\"border: 1px solid #aaa; padding: 8px;\">\n  <h2>Breaking News</h2>\n  <section>\n    <h3>What happened</h3>\n    <p>Something interesting happened today.</p>\n  </section>\n  <section>\n    <h3>What next</h3>\n    <p>More news is coming soon.</p>\n  </section>\n</article>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Details and summary</h2>\n<p>This pair creates a box that opens and closes when clicked, with no JavaScript needed.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<details>\n  <summary>What is HTML?</summary>\n  <p>HTML is the language used to build the structure of web pages.</p>\n</details>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Why use them?</h2>\n<ul>\n<li>Screen readers can jump straight to the navigation or the main content.</li>\n<li>Search engines understand the importance of each part.</li>\n<li>The code is easier to read than a pile of <code>&lt;div&gt;</code> elements.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> By default these elements only behave like block containers. The look comes from CSS.</div>"
+        }
+      ]
+    },
+    {
+      "id": "entities",
+      "label": "Entities",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Entities</h1>\n<div class=\"subtitle\">Show reserved characters and special symbols using entity codes such as &amp;lt; and &amp;copy;.</div>\n<div class=\"divider\"></div>\n<h2>Why do we need entities?</h2>\n<p>Some characters have a special meaning in HTML. The less-than sign <code>&lt;</code> starts a tag. If you want the browser to <b>show</b> such a character as text, you must write it as an <b>entity</b>.</p>\n<p>An entity starts with an ampersand (<code>&amp;</code>) and ends with a semicolon (<code>;</code>). It can use a name or a number:</p>\n<pre>&amp;entity_name;   or   &amp;#entity_number;</pre>\n<h2>Common reserved characters</h2>\n<table>\n<thead><tr><th>Result</th><th>Description</th><th>Entity name</th><th>Number</th></tr></thead>\n<tbody>\n<tr><td>&lt;</td><td>Less than</td><td><code>&amp;lt;</code></td><td><code>&amp;#60;</code></td></tr>\n<tr><td>&gt;</td><td>Greater than</td><td><code>&amp;gt;</code></td><td><code>&amp;#62;</code></td></tr>\n<tr><td>&amp;</td><td>Ampersand</td><td><code>&amp;amp;</code></td><td><code>&amp;#38;</code></td></tr>\n<tr><td>\"</td><td>Double quote</td><td><code>&amp;quot;</code></td><td><code>&amp;#34;</code></td></tr>\n<tr><td>'</td><td>Apostrophe</td><td><code>&amp;apos;</code></td><td><code>&amp;#39;</code></td></tr>\n</tbody></table>\n<h2>Showing tags as text</h2>\n<p>To display HTML code on a page, replace <code>&lt;</code> and <code>&gt;</code> with entities.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>To make a paragraph, write &lt;p&gt;Hello&lt;/p&gt; in your page.</p>\n<p>Fish &amp; chips</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The non-breaking space</h2>\n<p>The entity <code>&amp;nbsp;</code> is a space that never breaks across lines, and it is not collapsed with other spaces. It is useful to keep two words together, such as a number and its unit: <code>10&amp;nbsp;km</code>.</p>\n<p>It is not a good way to make big gaps. Use CSS spacing for that.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>This     has normal spaces and collapses.</p>\n<p>This&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;keeps&nbsp;its&nbsp;spaces.</p>\n<p>Distance: 10&nbsp;km</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Entities for letters and signs</h2>\n<p>Entities also help to type characters that are not on your keyboard, such as accented letters.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>caf&eacute; &ndash; r&eacute;sum&eacute; &ndash; se&ntilde;or</p>\n<p>&copy; 2025 My Company &reg; &trade;</p>\n<p>5 &times; 4 = 20, 20 &divide; 4 = 5</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Entity names are case sensitive</h2>\n<p><code>&amp;Eacute;</code> gives a capital letter and <code>&amp;eacute;</code> gives a small one. Always add the semicolon, because some browsers fail without it.</p>\n<h2>Key points</h2>\n<ul>\n<li>Use <code>&amp;lt;</code>, <code>&amp;gt;</code> and <code>&amp;amp;</code> whenever you want to show those characters.</li>\n<li><code>&amp;nbsp;</code> is a space that does not break or collapse.</li>\n<li>With <code>&lt;meta charset=\"UTF-8\"&gt;</code> you can type most characters directly, but entities are still handy.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Entities are shown correctly by the browser, but the entity code itself is what you write in the source.</div>"
+        }
+      ]
+    },
+    {
+      "id": "symbols",
+      "label": "Symbols",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Symbols</h1>\n<div class=\"subtitle\">Add mathematical signs, currency symbols, arrows and emoji to your pages.</div>\n<div class=\"divider\"></div>\n<h2>Symbols and character sets</h2>\n<p>HTML uses the <b>UTF-8</b> character set, which contains almost every letter and symbol in the world: letters of many languages, math signs, currencies, arrows, and emoji. To be sure that they display correctly, put <code>&lt;meta charset=\"UTF-8\"&gt;</code> in the head.</p>\n<p>Many symbols are not on the keyboard. You can add them with an entity name, an entity number (decimal) or a hexadecimal number.</p>\n<ul>\n<li>Name: <code>&amp;euro;</code></li>\n<li>Decimal number: <code>&amp;#8364;</code></li>\n<li>Hexadecimal number: <code>&amp;#x20AC;</code></li>\n</ul>\n<h2>Math symbols</h2>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>&forall; &part; &exist; &empty; &nabla; &isin; &notin;</p>\n<p>&plusmn; &le; &ge; &ne; &asymp; &infin; &radic;</p>\n<p>&frac12; &frac14; &sup2; &sup3; &deg;</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Currency symbols</h2>\n<p>Show the signs of money with entities. Remember that the dollar sign can be typed directly.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>Euro: &euro; &nbsp; Pound: &pound; &nbsp; Yen: &yen; &nbsp; Cent: &cent;</p>\n<p>Rupee: &#8377; &nbsp; Dollar: &#36;</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Arrows and shapes</h2>\n<p>Arrows and basic shapes are useful for buttons and menus.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>&larr; &uarr; &rarr; &darr; &harr;</p>\n<p>&#9733; &#9734; &#9829; &#9824; &#9830; &#9827;</p>\n<p>&#10003; &#10007;</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Emoji</h2>\n<p>Emoji are normal characters, too. You can type them straight into the page (with UTF-8) or use their numbers.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>Smile: &#128512; &nbsp; Heart: &#10084; &nbsp; Sun: &#9728; &nbsp; Rocket: &#128640;</p>\n<p>Phone: &#128241; &nbsp; Book: &#128214;</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Choosing a method</h2>\n<ul>\n<li>Typing the symbol directly is easiest, if your file is saved as UTF-8.</li>\n<li>Entity names are readable, but not every symbol has a name.</li>\n<li>Numbers work for every symbol.</li>\n</ul>\n<h2>Key points</h2>\n<ul>\n<li>Always declare <code>charset=\"UTF-8\"</code>.</li>\n<li>A symbol can be added by name, decimal number or hex number.</li>\n<li>The shape of a symbol depends on the font and the device.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Some emoji look different on each system, because every device draws its own version.</div>"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "label": "Layout",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Layout</h1>\n<div class=\"subtitle\">Arrange a page into header, navigation, content and footer, using semantic elements with CSS.</div>\n<div class=\"divider\"></div>\n<h2>Page layout</h2>\n<p>Most websites place content in a familiar arrangement: a header at the top, a navigation bar, a main content area, perhaps a side column, and a footer at the bottom. HTML provides elements to mark these areas (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>), and CSS decides where they are placed.</p>\n<h2>Layout techniques</h2>\n<ul>\n<li><b>Normal flow</b> - blocks stack one under another (the default).</li>\n<li><b>Flexbox</b> - lays out items in a row or column, in one dimension. Great for menus and columns.</li>\n<li><b>Grid</b> - lays out items in rows and columns together, in two dimensions. Great for whole pages.</li>\n<li><b>Float</b> - an older technique, now rarely used for layout.</li>\n<li><b>Tables</b> - should not be used for layout.</li>\n</ul>\n<h2>Layout with Flexbox</h2>\n<p>Put <code>display: flex</code> on a parent. Its children then sit side by side. Use <code>flex</code> values to share the width.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  * { box-sizing: border-box; }\n  .wrap { display: flex; gap: 8px; }\n  .menu { flex: 1; background: #ffe0b2; padding: 10px; }\n  .content { flex: 3; background: #dcedc8; padding: 10px; }\n</style>\n<div class=\"wrap\">\n  <div class=\"menu\">Menu</div>\n  <div class=\"content\">Main content takes three times more room.</div>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Layout with Grid</h2>\n<p>With <code>display: grid</code> you describe the columns and rows, and place items in them. Here a full page is arranged with named areas.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  * { box-sizing: border-box; }\n  .page { display: grid; gap: 6px;\n    grid-template-columns: 120px 1fr;\n    grid-template-areas: \"head head\" \"nav main\" \"foot foot\"; }\n  .page > * { padding: 10px; }\n  header { grid-area: head; background: #90caf9; }\n  nav    { grid-area: nav;  background: #ffcc80; }\n  main   { grid-area: main; background: #a5d6a7; min-height: 70px; }\n  footer { grid-area: foot; background: #ce93d8; }\n</style>\n<div class=\"page\">\n  <header>Header</header>\n  <nav>Nav</nav>\n  <main>Main</main>\n  <footer>Footer</footer>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Centering content</h2>\n<p>A common need is a centred column with a maximum width. Use <code>max-width</code> and automatic side margins.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .container { max-width: 300px; margin: 0 auto; background: #eceff1; padding: 10px; }\n</style>\n<div class=\"container\">This block is no wider than 300px and is centred.</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Key points</h2>\n<ul>\n<li>HTML gives structure, CSS gives position.</li>\n<li>Use Flexbox for one-direction layouts and Grid for page grids.</li>\n<li>Keep the source order logical, because screen readers follow it.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> <code>box-sizing: border-box</code> makes widths include padding and borders, which makes layouts easier to calculate.</div>"
+        }
+      ]
+    },
+    {
+      "id": "responsive",
+      "label": "Responsive Web Design",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Responsive Web Design</h1>\n<div class=\"subtitle\">Make pages that look good on phones, tablets and desktops using the viewport meta tag, flexible images and media queries.</div>\n<div class=\"divider\"></div>\n<h2>What is responsive design?</h2>\n<p>People visit websites on phones, tablets, laptops and big monitors. <b>Responsive web design</b> means one page that adapts itself to the screen size, so that nobody needs to zoom or scroll sideways. It uses only HTML and CSS.</p>\n<h2>The viewport meta tag</h2>\n<p>Add this line to the head of every page. It tells mobile browsers to use the real width of the device instead of pretending to be a wide desktop screen.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Flexible images</h2>\n<p>Set <code>max-width: 100%</code> and <code>height: auto</code> so that a picture never grows wider than its container, and shrinks on small screens while keeping its shape.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>img { max-width: 100%; height: auto; }</style>\n<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100'%3E%3Crect width='160' height='100' fill='%2342a5f5'/%3E%3Ccircle cx='50' cy='45' r='22' fill='%23ffeb3b'/%3E%3Cpath d='M0 100 L70 50 L110 80 L130 65 L160 100Z' fill='%2366bb6a'/%3E%3C/svg%3E\" alt=\"Landscape\" width=\"400\" height=\"250\">\n<p>Resize the preview window to watch the image shrink.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Media queries</h2>\n<p>A <b>media query</b> applies CSS only when a condition is true, usually the width of the screen. Common breakpoints are about 600px for phones and 900px for tablets.</p>\n<pre>@media (max-width: 600px) { ... }</pre>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .col { float: left; width: 50%; padding: 10px; box-sizing: border-box; background: #bbdefb; }\n  .col + .col { background: #c8e6c9; }\n  .clear { clear: both; }\n  @media (max-width: 500px) {\n    .col { float: none; width: 100%; }\n  }\n</style>\n<div class=\"col\">Column one</div>\n<div class=\"col\">Column two</div>\n<div class=\"clear\"></div>\n<p>On a narrow screen the columns stack.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Responsive grids with flex-wrap</h2>\n<p>You often do not need media queries at all. With flexible layouts, boxes wrap onto the next line when there is no room.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .cards { display: flex; flex-wrap: wrap; gap: 8px; }\n  .cards div { flex: 1 1 120px; background: #ffe082; padding: 16px; text-align: center; }\n</style>\n<div class=\"cards\">\n  <div>One</div><div>Two</div><div>Three</div><div>Four</div>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Responsive text and units</h2>\n<ul>\n<li>Use relative units such as <code>%</code>, <code>em</code>, <code>rem</code>, <code>vw</code> instead of fixed pixels for widths and fonts.</li>\n<li>Design for <b>mobile first</b>: write the simple small-screen CSS first, then add <code>min-width</code> queries for bigger screens.</li>\n<li>Use readable font sizes and large tap targets for fingers.</li>\n</ul>\n<h2>Key points</h2>\n<ul>\n<li>Always add the viewport meta tag.</li>\n<li>Make images flexible with <code>max-width: 100%</code>.</li>\n<li>Use media queries and flexible layouts to adapt the design.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Test your pages by resizing the browser window or using the device mode in the browser's developer tools.</div>"
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "label": "Meta Tags",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>HTML Meta Tags</h1>\n<div class=\"subtitle\">Describe your page to browsers and search engines with the meta element in the head.</div>\n<div class=\"divider\"></div>\n<h2>What is the meta element?</h2>\n<p>The <code>&lt;meta&gt;</code> element gives <b>metadata</b>, which is data about the page itself. It always sits inside the <code>&lt;head&gt;</code>. It is not shown on the page, but browsers, search engines and social sites read it. Meta is an empty element, so it has no closing tag.</p>\n<h2>Character set</h2>\n<p>This tells the browser which characters the file uses. Always use UTF-8 and put it first in the head.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<meta charset=\"UTF-8\">"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Description, keywords and author</h2>\n<p>Use <code>name</code> and <code>content</code> pairs. The <b>description</b> is the most useful: search engines often show it under the title in the results. <code>keywords</code> is no longer used by major search engines, but you may still see it.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<meta name=\"description\" content=\"Free HTML tutorial for beginners with live examples.\">\n<meta name=\"keywords\" content=\"HTML, tutorial, beginners\">\n<meta name=\"author\" content=\"Asha Rao\">"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Viewport</h2>\n<p>This makes the page work on mobile screens (see Responsive Web Design).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Refresh and http-equiv</h2>\n<p>With <code>http-equiv</code> a meta tag can act like an HTTP header. For example, it can reload the page every 30 seconds. Use this sparingly, because automatic refreshing can confuse users.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<meta http-equiv=\"refresh\" content=\"30\">"
+        },
+        {
+          "t": "html",
+          "v": "<h2>A complete head</h2>\n<p>Here all the meta tags work together in one page.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A small demo page about meta tags.\">\n  <meta name=\"author\" content=\"Student\">\n  <title>Meta Tags Demo</title>\n</head>\n<body>\n  <h1>Meta Tags Demo</h1>\n  <p>The meta tags above are invisible, but they help browsers and search engines.</p>\n</body>\n</html>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Other useful tags in the head</h2>\n<ul>\n<li><code>&lt;title&gt;</code> - the page title.</li>\n<li><code>&lt;link&gt;</code> - connects CSS files and icons.</li>\n<li><code>&lt;style&gt;</code> - internal CSS.</li>\n<li><code>&lt;script&gt;</code> - JavaScript.</li>\n<li><code>&lt;base&gt;</code> - sets a base address for all relative links.</li>\n</ul>\n<h2>Key points</h2>\n<ul>\n<li>Metadata is not displayed, but it is very important.</li>\n<li>Always include charset, viewport and a title; add a good description.</li>\n<li>Write a unique description (about 150 characters) for each page.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Search engines may ignore your description and make their own text, but a good one gives you the best chance of an attractive result.</div>"
+        }
+      ]
+    }
+  ]
+}

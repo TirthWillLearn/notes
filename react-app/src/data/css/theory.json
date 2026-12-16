@@ -1,0 +1,1563 @@
+{
+  "sidebarTitle": "CSS Topics",
+  "topics": [
+    {
+      "id": "intro",
+      "label": "Introduction",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Introduction</h1>\n<div class=\"subtitle\">Learn what CSS is, why we use it and how it changes the look of a web page.</div>\n<div class=\"divider\"></div>\n<h2>What is CSS?</h2>\n<p><b>CSS</b> stands for <b>Cascading Style Sheets</b>. HTML gives a page its structure (headings, paragraphs, images, links). CSS gives it its <b>look</b>: colors, fonts, spacing, sizes and layout. Without CSS every web page would be plain black text on a white background.</p>\n<p>CSS is not a programming language. It is a <b>style sheet language</b>: you write rules that say \"make this element look like this\", and the browser applies them.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h2 style=\"color:teal\">Hello CSS</h2>\n<p style=\"color:gray\">This paragraph is gray and the heading is teal.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Why use CSS?</h2>\n<p>CSS saves a lot of work. You write the style <b>once</b> and apply it to many pages. If you want to change the main color of a whole website, you change one line instead of editing hundreds of tags.</p>\n<ul>\n<li><b>Separation of concerns:</b> HTML holds the content, CSS holds the design.</li>\n<li><b>Less repetition:</b> one style sheet can control every page of a site.</li>\n<li><b>Better layouts:</b> CSS can build columns, menus, cards and animations.</li>\n<li><b>Responsive pages:</b> the same page can look good on a phone, a tablet and a computer.</li>\n</ul>\n<p>The word <b>cascading</b> means that several style rules can apply to the same element, and the browser has clear rules to decide which one wins. You will meet this idea again in the Selectors and Syntax topics.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { font-family: Arial, sans-serif; background-color: #f0f4f8; }\n  h1 { color: #1a5276; text-align: center; }\n  p { color: #333; font-size: 18px; }\n</style>\n<h1>My First Styled Page</h1>\n<p>The style rules are written in one place, inside the style block.</p>\n<p>They affect every matching element on the page.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>CSS versions and how it works</h2>\n<p>The current standard is split into small <b>modules</b> (selectors, colors, flexbox, grid and so on) that are developed separately. People often say \"CSS3\" for the modern set of features, such as rounded corners, shadows, transitions and animations. All modern browsers support them.</p>\n<p>When a browser loads a page, it reads the HTML, builds the elements, then reads the CSS and works out the final look of each element. You can see this by changing a rule and pressing the Try it button.</p>\n<h3>Try changing things</h3>\n<p>Open the next example and change the color names or the pixel sizes. The page updates instantly. Experimenting is the best way to learn CSS.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .card { width: 220px; padding: 20px; border-radius: 12px;\n          background: linear-gradient(135deg, #ff9a9e, #fad0c4);\n          font-family: Arial, sans-serif; }\n</style>\n<div class=\"card\"><h3>Styled card</h3><p>Rounded corners and a gradient come from CSS.</p></div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Key points:</b> CSS controls the presentation of HTML. One style sheet can style a whole website. Rules are applied by the browser, and the \"cascade\" decides which rule wins.</div>"
+        }
+      ]
+    },
+    {
+      "id": "syntax",
+      "label": "Syntax",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Syntax</h1>\n<div class=\"subtitle\">Understand the parts of a CSS rule: selector, property and value.</div>\n<div class=\"divider\"></div>\n<h2>The structure of a rule</h2>\n<p>A CSS style sheet is a list of <b>rules</b>. Each rule has a <b>selector</b> and a <b>declaration block</b>. The selector says <i>which</i> elements to style. The declaration block, written inside curly braces <code>{ }</code>, says <i>how</i> to style them.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "CSS",
+          "code": "selector {\n  property: value;\n  property: value;\n}\n\np {\n  color: red;\n  text-align: center;\n}"
+        },
+        {
+          "t": "html",
+          "v": "<p>Inside the block, each <b>declaration</b> is a <b>property</b> (what to change), a colon, a <b>value</b> (the new setting) and a semicolon. In the rule above, <code>p</code> is the selector, <code>color</code> is a property and <code>red</code> is its value.</p>\n<h2>Try it: a simple rule</h2>\n<p>This rule makes every paragraph red and centered.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  p {\n    color: red;\n    text-align: center;\n  }\n</style>\n<p>Hello World!</p>\n<p>These paragraphs are styled by one rule.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Semicolons, spaces and grouping</h2>\n<p>Always end each declaration with a semicolon. The last one may leave it out, but adding it is a good habit because it prevents mistakes when you add more lines later. CSS ignores extra spaces and line breaks, so you can lay the rule out on one line or many. Most people use one declaration per line.</p>\n<p>If several selectors share the same style, <b>group</b> them with commas to avoid repeating yourself.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  h1, h2, p { text-align: center; color: darkblue; }\n  h2 { color: crimson; }  /* a later, more specific rule changes the color */\n</style>\n<h1>Heading 1</h1>\n<h2>Heading 2</h2>\n<p>A paragraph.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Common mistakes</h2>\n<ul>\n<li>Forgetting the colon or semicolon: <code>color red</code> does not work.</li>\n<li>Using <code>=</code> instead of <code>:</code>.</li>\n<li>Missing the closing brace <code>}</code>, which breaks the rules after it.</li>\n<li>Misspelling a property. The browser silently ignores what it does not understand.</li>\n</ul>\n<p>When two rules conflict, the one that comes <b>later</b> in the file wins (if both selectors are equally specific). That is why <code>h2</code> became crimson above.</p>\n<div class=\"info\"><b>Note:</b> If a style does not seem to work, check the spelling and the punctuation first. Most CSS problems are small typing errors.</div>"
+        }
+      ]
+    },
+    {
+      "id": "selectors",
+      "label": "Selectors",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Selectors</h1>\n<div class=\"subtitle\">Choose exactly which HTML elements a rule should style.</div>\n<div class=\"divider\"></div>\n<h2>What is a selector?</h2>\n<p>A selector <b>finds</b> the HTML elements you want to style. CSS has many kinds of selectors. The most important five for beginners are the <b>element</b>, <b>id</b>, <b>class</b>, <b>universal</b> and <b>grouping</b> selectors.</p>\n<h3>Element selector</h3>\n<p>Selects every element with that tag name, for example <code>p</code> or <code>h1</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  p { color: purple; font-size: 20px; }\n</style>\n<p>Every paragraph is purple.</p>\n<p>Even this one.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Id and class selectors</h2>\n<p>An <b>id selector</b> uses a hash <code>#</code> and picks the single element with that <code>id</code>. An id must be unique on the page. A <b>class selector</b> uses a dot <code>.</code> and picks every element that has that class. Many elements can share a class, and one element can have several classes separated by spaces.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  #title { color: darkgreen; }\n  .note { background: #fff3b0; padding: 8px; }\n  .big { font-size: 24px; }\n</style>\n<h2 id=\"title\">Unique heading</h2>\n<p class=\"note\">A note.</p>\n<p class=\"note big\">A big note with two classes.</p>\n<p>A normal paragraph.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<p>You can also limit a class to one tag: <code>p.note</code> selects only paragraphs with class <code>note</code>.</p>\n<h2>Universal, grouping and attribute selectors</h2>\n<p>The <b>universal selector</b> <code>*</code> selects everything. The <b>grouping</b> form lists selectors with commas. An <b>attribute selector</b> such as <code>a[target=\"_blank\"]</code> picks elements that have a given attribute value.</p>\n<table>\n<thead><tr><th>Selector</th><th>Example</th><th>Selects</th></tr></thead>\n<tbody>\n<tr><td>Element</td><td><code>p</code></td><td>all paragraphs</td></tr>\n<tr><td>Id</td><td><code>#menu</code></td><td>the element with id=\"menu\"</td></tr>\n<tr><td>Class</td><td><code>.box</code></td><td>all elements with class=\"box\"</td></tr>\n<tr><td>Universal</td><td><code>*</code></td><td>every element</td></tr>\n<tr><td>Grouping</td><td><code>h1, h2</code></td><td>all h1 and all h2</td></tr>\n<tr><td>Attribute</td><td><code>[type=\"text\"]</code></td><td>elements with type=\"text\"</td></tr>\n</tbody></table>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  * { font-family: Arial, sans-serif; }\n  h1, h3 { color: tomato; }\n  a[href^=\"https\"] { color: green; }\n</style>\n<h1>Heading</h1>\n<h3>Subheading</h3>\n<p><a href=\"https://example.com\">Secure link</a> and <a href=\"page.html\">normal link</a></p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Which rule wins?</h2>\n<p>When rules conflict, an <b>id</b> beats a <b>class</b>, and a class beats an <b>element</b> selector. This is called <b>specificity</b>. If specificity is equal, the later rule wins.</p>\n<div class=\"info\"><b>Tip:</b> Prefer classes for styling. They are reusable and not too strong. Keep ids for unique things such as page anchors.</div>"
+        }
+      ]
+    },
+    {
+      "id": "how-to-add",
+      "label": "How To Add CSS",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>How To Add CSS</h1>\n<div class=\"subtitle\">Three ways to attach style to a page: external, internal and inline.</div>\n<div class=\"divider\"></div>\n<h2>Three ways</h2>\n<p>There are three ways to add CSS to an HTML page: an <b>external</b> style sheet, an <b>internal</b> style sheet, and <b>inline</b> styles. They can be mixed, but you should choose the right one for the job.</p>\n<h3>1. External CSS</h3>\n<p>You write the rules in a separate file ending in <code>.css</code> and link it from the <code>&lt;head&gt;</code> of each page. One file can style an entire website, so this is the best choice for real projects. It also lets the browser cache the file.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<!-- index.html (shows the link tag; the file styles.css would hold your rules) -->\n<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <h1>Page using an external file</h1>\n</body>\n</html>"
+        },
+        {
+          "t": "html",
+          "v": "<p>The file <code>styles.css</code> contains only CSS, with no HTML tags and no <code>&lt;style&gt;</code> element.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "CSS",
+          "code": "/* styles.css */\nbody { background-color: lightblue; }\nh1   { color: navy; }"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Internal and inline CSS</h2>\n<p><b>Internal CSS</b> goes inside a <code>&lt;style&gt;</code> element in the head of one page. It is good for a single page or for quick tests like the examples on this site.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n  body { background-color: #e8f5e9; }\n  h1 { color: darkgreen; margin-left: 20px; }\n</style>\n</head>\n<body>\n  <h1>Internal style sheet</h1>\n  <p>The rules live inside the page itself.</p>\n</body>\n</html>"
+        },
+        {
+          "t": "html",
+          "v": "<p><b>Inline CSS</b> uses the <code>style</code> attribute on one element. It affects only that element and has high priority, but it is hard to maintain, so use it rarely.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h1 style=\"color:blue; text-align:center;\">Inline style</h1>\n<p style=\"color:red;\">Only this paragraph is red.</p>\n<p>This one is not.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Order and priority</h2>\n<p>If the same property is set in more than one place, the browser uses the <b>cascade</b>: inline styles beat internal and external ones, and among style sheets the one defined <b>last</b> wins when specificity is equal. For example an external sheet linked first can be overridden by a later internal <code>&lt;style&gt;</code> block.</p>\n<ul>\n<li>External: best for whole sites.</li>\n<li>Internal: fine for one page or a demo.</li>\n<li>Inline: for a one-off tweak only.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Do not use the old <code>bgcolor</code> or <code>&lt;font&gt;</code> HTML attributes. They are obsolete; use CSS instead.</div>"
+        }
+      ]
+    },
+    {
+      "id": "comments",
+      "label": "Comments",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Comments</h1>\n<div class=\"subtitle\">Add notes to your style sheet that the browser ignores.</div>\n<div class=\"divider\"></div>\n<h2>Writing a comment</h2>\n<p>A comment is text for humans. The browser skips it completely. In CSS a comment starts with <code>/*</code> and ends with <code>*/</code>. Comments can be on one line or span many lines.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "CSS",
+          "code": "/* This is a single-line comment */\np { color: red; }\n\n/* This comment\n   spans several lines */"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Why comment?</h2>\n<p>Comments explain why you wrote something, divide a long file into sections and remind you (or a teammate) what a tricky rule does. They are also useful to <b>temporarily turn off</b> a declaration while testing: wrap it in a comment and the browser ignores it.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  /* ----- Page colors ----- */\n  body { background-color: #fffbe6; }\n\n  /* Heading style */\n  h1 { color: darkred; }\n\n  p {\n    color: black;\n    /* font-size: 40px;   (turned off for now) */\n    font-size: 18px;\n  }\n</style>\n<h1>Comments in action</h1>\n<p>The 40px size is commented out, so the paragraph stays at 18px.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Rules for comments</h2>\n<ul>\n<li>CSS has <b>only</b> the <code>/* ... */</code> form. The <code>//</code> style used in other languages does not work in CSS.</li>\n<li>Comments cannot be nested: the first <code>*/</code> ends the comment.</li>\n<li>Comments in an HTML page (outside the style block) use <code>&lt;!-- --&gt;</code>, not the CSS form.</li>\n<li>You may put a comment inside a rule, between declarations, or even at the end of a line.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  p { color: green; // this is NOT a valid CSS comment\n      font-size: 22px; }\n  h2 { color: blue; } /* this one is valid */\n</style>\n<h2>Blue heading</h2>\n<p>The broken // line can spoil the declaration next to it.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h3>Good commenting habits</h3>\n<p>Write comments that explain <i>why</i>, not what is obvious. A comment such as \"make text red\" above <code>color: red</code> adds nothing, but \"red draws attention to the error message\" is helpful. Use short section headers like <code>/* ===== Navigation ===== */</code> in long files so you can find things quickly. Remove old commented-out code once you are sure you no longer need it, so the file stays clean and small.</p>\n<div class=\"info\"><b>Note:</b> In the last example the invalid <code>//</code> text damages the next declaration, so the font size is lost. Always use <code>/* */</code>.</div>"
+        }
+      ]
+    },
+    {
+      "id": "colors",
+      "label": "Colors",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Colors</h1>\n<div class=\"subtitle\">Use color names, HEX, RGB, HSL and transparency to colour text, backgrounds and borders.</div>\n<div class=\"divider\"></div>\n<h2>Color names</h2>\n<p>CSS has 140 standard color names such as <code>red</code>, <code>tomato</code>, <code>dodgerblue</code> and <code>mediumseagreen</code>. Colors are used in properties like <code>color</code> (text), <code>background-color</code> and <code>border-color</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  div { padding: 12px; margin: 4px; color: white; font-family: Arial; }\n</style>\n<div style=\"background-color:tomato\">tomato</div>\n<div style=\"background-color:dodgerblue\">dodgerblue</div>\n<div style=\"background-color:mediumseagreen\">mediumseagreen</div>\n<div style=\"background-color:orange; color:black\">orange</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>HEX, RGB and HSL</h2>\n<p><b>HEX</b> colors are written <code>#RRGGBB</code>: two hexadecimal digits each for red, green and blue (00 to ff). <code>#ff0000</code> is red, <code>#000000</code> is black, <code>#ffffff</code> is white. A short form <code>#f00</code> works when each pair repeats.</p>\n<p><b>RGB</b> uses numbers from 0 to 255: <code>rgb(255, 0, 0)</code>. <b>HSL</b> describes a color by <b>hue</b> (0-360 degrees on the color wheel), <b>saturation</b> (0%-100%) and <b>lightness</b> (0% dark to 100% white). HSL is friendly when you want a lighter or darker version of the same color.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  div { padding: 12px; margin: 4px; font-family: Arial; }\n</style>\n<div style=\"background:#ff6347\">HEX #ff6347</div>\n<div style=\"background:rgb(60,179,113)\">rgb(60,179,113)</div>\n<div style=\"background:hsl(210,80%,50%); color:white\">hsl(210,80%,50%)</div>\n<div style=\"background:hsl(210,80%,85%)\">same hue, lighter</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Transparency</h2>\n<p>Add a fourth value, <b>alpha</b>, for transparency: <code>rgba(255,0,0,0.3)</code> or <code>hsla(0,100%,50%,0.3)</code>. Alpha goes from 0 (fully transparent) to 1 (solid). Modern CSS also allows <code>rgb(255 0 0 / 30%)</code> and 8-digit HEX such as <code>#ff00004d</code>.</p>\n<p>Two special values are useful: <code>transparent</code> and <code>currentColor</code>, which means \"use the current text color\".</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .bg { background: #1e88e5; padding: 20px; }\n  .glass { background: rgba(255,255,255,0.5); padding: 15px; font-family: Arial; }\n</style>\n<div class=\"bg\"><div class=\"glass\">Semi-transparent white over blue</div></div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Key points:</b> Use names for quick tests, HEX for exact brand colors, HSL when adjusting lightness, and alpha when you need to see through a color. Always keep enough contrast between text and background so people can read it.</div>"
+        }
+      ]
+    },
+    {
+      "id": "backgrounds",
+      "label": "Backgrounds",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Backgrounds</h1>\n<div class=\"subtitle\">Style the background of an element with colors, images, gradients and more.</div>\n<div class=\"divider\"></div>\n<h2>Background color</h2>\n<p>The <code>background-color</code> property fills the area behind an element's content and padding. You can set it on any element, including <code>body</code> to colour the whole page.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { background-color: #fdf6e3; }\n  h1 { background-color: #2c3e50; color: white; padding: 10px; }\n  p { background-color: rgba(0,128,0,0.2); padding: 8px; }\n</style>\n<h1>Backgrounds</h1>\n<p>A light green, semi-transparent paragraph.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Background image</h2>\n<p><code>background-image</code> takes <code>url(...)</code>. By default the image <b>repeats</b> in both directions. Control that with <code>background-repeat</code> (<code>repeat-x</code>, <code>repeat-y</code>, <code>no-repeat</code>), place it with <code>background-position</code>, and scale it with <code>background-size</code> (<code>cover</code> fills the box, <code>contain</code> fits inside it). <code>background-attachment: fixed</code> keeps it still while scrolling.</p>\n<p>Here we use a tiny inline SVG as the image so no file is needed.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .tile {\n    height: 120px;\n    background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='15' cy='15' r='8' fill='%23e91e63'/%3E%3C/svg%3E\");\n    background-color: #fce4ec;\n  }\n  .once { background-repeat: no-repeat; background-position: center; }\n</style>\n<div class=\"tile\">repeating</div><br>\n<div class=\"tile once\">no-repeat, centered</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Gradients and shorthand</h2>\n<p>A <b>gradient</b> is an image made by CSS. <code>linear-gradient(direction, color1, color2)</code> blends colors along a line; <code>radial-gradient()</code> blends outward from a center. You can use several backgrounds on one element by separating them with commas.</p>\n<p>The <code>background</code> shorthand sets many things in one line: <code>background: #fff url(a.png) no-repeat center / cover;</code></p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  div { height: 80px; margin: 6px 0; color: white; font-family: Arial; padding: 8px; }\n</style>\n<div style=\"background: linear-gradient(to right, #ff512f, #f09819)\">linear, to right</div>\n<div style=\"background: linear-gradient(45deg, #1d976c, #93f9b9); color:black\">45 degrees</div>\n<div style=\"background: radial-gradient(circle, #fff, #6a11cb)\">radial</div>"
+        },
+        {
+          "t": "html",
+          "v": "<table>\n<thead><tr><th>Property</th><th>Purpose</th></tr></thead>\n<tbody>\n<tr><td><code>background-color</code></td><td>solid color</td></tr>\n<tr><td><code>background-image</code></td><td>image or gradient</td></tr>\n<tr><td><code>background-repeat</code></td><td>how the image repeats</td></tr>\n<tr><td><code>background-position</code></td><td>where the image sits</td></tr>\n<tr><td><code>background-size</code></td><td>image size (cover, contain, px, %)</td></tr>\n<tr><td><code>background-attachment</code></td><td>scroll or fixed</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> Always set a <code>background-color</code> as a fallback in case the image does not load, and make sure text stays readable on top of the image.</div>"
+        }
+      ]
+    },
+    {
+      "id": "borders",
+      "label": "Borders",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Borders</h1>\n<div class=\"subtitle\">Draw lines around elements and give them rounded corners.</div>\n<div class=\"divider\"></div>\n<h2>Border style, width and color</h2>\n<p>A border is a line drawn around the edge of an element, between the padding and the margin. Three properties control it: <code>border-style</code>, <code>border-width</code> and <code>border-color</code>. The style is required; without it no border appears. Common styles are <code>solid</code>, <code>dashed</code>, <code>dotted</code>, <code>double</code>, <code>groove</code>, <code>ridge</code>, <code>inset</code>, <code>outset</code>, <code>none</code> and <code>hidden</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  p { padding: 8px; margin: 8px; font-family: Arial; }\n</style>\n<p style=\"border-style:solid\">solid</p>\n<p style=\"border-style:dashed; border-color:red\">dashed red</p>\n<p style=\"border-style:dotted; border-width:4px\">dotted 4px</p>\n<p style=\"border-style:double; border-width:6px; border-color:green\">double</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Shorthand and single sides</h2>\n<p>The shorthand <code>border: 2px solid blue;</code> sets width, style and color together (in any order, but style is needed). To style one side, use <code>border-top</code>, <code>border-right</code>, <code>border-bottom</code> or <code>border-left</code>. You can also give different values per side: <code>border-width: 1px 4px 1px 4px</code> follows the order top, right, bottom, left.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .a { border: 3px solid #3498db; padding: 10px; margin: 8px; }\n  .b { border-bottom: 4px solid orange; padding: 10px; margin: 8px; }\n  .c { border-left: 8px solid crimson; background: #fdecea; padding: 10px; margin: 8px; }\n</style>\n<div class=\"a\">Full border</div>\n<div class=\"b\">Only a bottom line</div>\n<div class=\"c\">Left accent bar</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Rounded borders</h2>\n<p><code>border-radius</code> rounds the corners. Use pixels or percentages. A radius of <code>50%</code> on a square makes a circle. You can give four values for the four corners (top-left, top-right, bottom-right, bottom-left) or even use it on elements with no visible border to round their background.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  div { width: 120px; height: 80px; margin: 8px; display: inline-block; background: #8e44ad; color: white; text-align: center; line-height: 80px; font-family: Arial; }\n</style>\n<div style=\"border-radius:10px\">10px</div>\n<div style=\"border-radius:40px 0 40px 0\">mixed</div>\n<div style=\"width:80px; border-radius:50%\">50%</div>"
+        },
+        {
+          "t": "html",
+          "v": "<table>\n<thead><tr><th>Property</th><th>Meaning</th></tr></thead>\n<tbody>\n<tr><td><code>border-style</code></td><td>line type (required)</td></tr>\n<tr><td><code>border-width</code></td><td>thickness: px, em, thin, medium, thick</td></tr>\n<tr><td><code>border-color</code></td><td>any CSS color</td></tr>\n<tr><td><code>border-radius</code></td><td>rounded corners</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> The border adds to the size of the box (unless you use <code>box-sizing: border-box</code>). The Box Model topic explains this.</div>"
+        }
+      ]
+    },
+    {
+      "id": "margins",
+      "label": "Margins",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Margins</h1>\n<div class=\"subtitle\">Create empty space outside an element's border.</div>\n<div class=\"divider\"></div>\n<h2>What is a margin?</h2>\n<p>The <b>margin</b> is the transparent space <b>outside</b> an element's border. It pushes other elements away. You can set <code>margin-top</code>, <code>margin-right</code>, <code>margin-bottom</code> and <code>margin-left</code> separately, using lengths (<code>px</code>, <code>em</code>, <code>rem</code>), percentages or <code>auto</code>. Negative values are allowed and pull elements closer or make them overlap.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .box { background: #ffe0b2; border: 2px solid #fb8c00; padding: 10px; font-family: Arial; }\n</style>\n<div class=\"box\" style=\"margin-bottom:30px\">margin-bottom 30px</div>\n<div class=\"box\" style=\"margin-left:60px\">margin-left 60px</div>\n<div class=\"box\">no margin</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The shorthand</h2>\n<p>The <code>margin</code> shorthand accepts 1 to 4 values:</p>\n<ul>\n<li><code>margin: 20px;</code> all four sides.</li>\n<li><code>margin: 10px 30px;</code> top and bottom 10px, left and right 30px.</li>\n<li><code>margin: 10px 20px 30px;</code> top 10, left and right 20, bottom 30.</li>\n<li><code>margin: 10px 20px 30px 40px;</code> top, right, bottom, left (clockwise).</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .m { background: #c8e6c9; border: 2px solid green; padding: 8px; font-family: Arial; }\n</style>\n<div class=\"m\" style=\"margin: 10px 80px\">margin: 10px 80px</div>\n<div class=\"m\" style=\"margin: 5px 20px 30px 120px\">margin: 5px 20px 30px 120px</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>auto and margin collapse</h2>\n<p>Setting <code>margin: 0 auto;</code> on a block element that has a <b>width</b> centers it horizontally, because the browser splits the free space equally between the left and right margins.</p>\n<p><b>Margin collapse</b>: when the top and bottom margins of two blocks touch vertically, they merge into one margin equal to the <b>larger</b> of the two, not their sum. Here the gap between the boxes is 40px, not 70px. Left and right margins never collapse.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .c { width: 200px; margin: 0 auto; background: #bbdefb; padding: 8px; font-family: Arial; text-align: center; }\n  .one { margin-bottom: 40px; }\n  .two { margin-top: 30px; }\n</style>\n<div class=\"c one\">margin-bottom 40px</div>\n<div class=\"c two\">margin-top 30px (gap = 40px)</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Key points:</b> Margin is outside the border, padding is inside. Use <code>margin: 0 auto</code> to center a block with a set width. Remember that vertical margins collapse. Browsers add default margins to <code>body</code> (about 8px) and to headings and paragraphs; reset them with <code>margin: 0</code> if you need exact control.</div>"
+        }
+      ]
+    },
+    {
+      "id": "padding",
+      "label": "Padding",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Padding</h1>\n<div class=\"subtitle\">Create space inside an element, between its content and its border.</div>\n<div class=\"divider\"></div>\n<h2>What is padding?</h2>\n<p><b>Padding</b> is the space between an element's content and its border. The element's background color shows through the padding. Without padding, text touches the edge of its box and looks cramped. The properties are <code>padding-top</code>, <code>padding-right</code>, <code>padding-bottom</code>, <code>padding-left</code>. Unlike margins, padding cannot be negative and <code>auto</code> is not allowed.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  div { background: #d1c4e9; border: 2px solid #5e35b1; margin: 10px; font-family: Arial; }\n</style>\n<div>No padding</div>\n<div style=\"padding:20px\">padding: 20px</div>\n<div style=\"padding-left:60px\">padding-left: 60px</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Padding shorthand</h2>\n<p>The <code>padding</code> shorthand works exactly like <code>margin</code>: one value for all sides, two for vertical and horizontal, three for top, horizontal, bottom, and four going clockwise from the top.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .btn { display: inline-block; background: #27ae60; color: white; font-family: Arial; border-radius: 6px; margin: 6px; }\n</style>\n<span class=\"btn\" style=\"padding:4px 8px\">small</span>\n<span class=\"btn\" style=\"padding:10px 20px\">medium</span>\n<span class=\"btn\" style=\"padding:16px 40px 16px 40px\">large</span>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Padding and the element's size</h2>\n<p>By default, padding is <b>added</b> to the width and height. A box with <code>width: 200px; padding: 20px</code> becomes <b>240px</b> wide in total (200 + 20 + 20). That surprises beginners when a layout overflows. The fix is <code>box-sizing: border-box</code>, which makes the width include padding and border.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  div { width: 200px; padding: 20px; background: #ffcdd2; margin-bottom: 10px; font-family: Arial; }\n  .fit { box-sizing: border-box; background: #c5e1a5; }\n</style>\n<div>content-box: total width 240px</div>\n<div class=\"fit\">border-box: total width 200px</div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Use padding to make buttons, cards and menu items comfortable to read and click.</li>\n<li>Percent padding is calculated from the width of the containing block, even for top and bottom.</li>\n<li>Prefer <code>rem</code> or <code>em</code> units so spacing scales with the text size.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Need space between boxes? Use margin. Need space inside a box so its background colors it? Use padding.</div>"
+        }
+      ]
+    },
+    {
+      "id": "height-width",
+      "label": "Height & Width",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Height and Width</h1>\n<div class=\"subtitle\">Set the size of elements with fixed, relative and limiting values.</div>\n<div class=\"divider\"></div>\n<h2>height and width</h2>\n<p>The <code>height</code> and <code>width</code> properties set the size of an element's <b>content area</b> (not including padding, border or margin, unless you use border-box). Values can be <code>auto</code> (the default; the browser decides), lengths such as <code>300px</code> or <code>20em</code>, or percentages of the parent's size, or viewport units like <code>50vw</code> and <code>100vh</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .box { background: #81d4fa; margin-bottom: 8px; font-family: Arial; }\n</style>\n<div class=\"box\" style=\"width:300px; height:50px\">300px by 50px</div>\n<div class=\"box\" style=\"width:50%\">width: 50%</div>\n<div class=\"box\" style=\"width:200px; height:50px; background:#ffab91\">fixed box</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>min and max sizes</h2>\n<p><code>min-width</code>, <code>max-width</code>, <code>min-height</code> and <code>max-height</code> set limits. A box with <code>max-width: 500px</code> shrinks on small screens but never grows past 500px, so it is more flexible than a fixed <code>width</code>. A <code>min-height</code> keeps a box at least that tall but lets it grow when content needs more room.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .limit { max-width: 400px; min-height: 60px; background: #b2dfdb; padding: 10px; font-family: Arial; }\n</style>\n<div class=\"limit\">This box is never wider than 400px, and it is at least 60px tall. Resize the preview and it narrows when the space is smaller.</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Content and sizes</h2>\n<p>A block element such as <code>div</code> or <code>p</code> is as wide as its parent by default (<code>width: auto</code>). Inline elements such as <code>span</code> ignore <code>width</code> and <code>height</code>. If the content is bigger than a fixed height, it <b>overflows</b>; see the Overflow topic.</p>\n<p>Percent heights only work when the parent has a defined height. Use <code>vh</code> (1% of viewport height) when you need a section to fill the screen.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { margin: 0; }\n  .hero { height: 40vh; background: linear-gradient(#7e57c2,#b39ddb); color: white; font-family: Arial; text-align: center; padding-top: 20px; box-sizing: border-box; }\n</style>\n<div class=\"hero\">height: 40vh (40% of the viewport)</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Key points:</b> Prefer <code>max-width</code> over <code>width</code> for flexible layouts. Do not set heights on text containers unless needed, because text may overflow. Use <code>box-sizing: border-box</code> to keep your size calculations simple.</div>"
+        }
+      ]
+    },
+    {
+      "id": "box-model",
+      "label": "Box Model",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Box Model</h1>\n<div class=\"subtitle\">Every element is a box made of content, padding, border and margin.</div>\n<div class=\"divider\"></div>\n<h2>The four layers</h2>\n<p>The browser treats every HTML element as a rectangular box. From the inside out, the layers are:</p>\n<ul>\n<li><b>Content:</b> the text, image or children.</li>\n<li><b>Padding:</b> clear space around the content, inside the border.</li>\n<li><b>Border:</b> a line around the padding.</li>\n<li><b>Margin:</b> clear space outside the border, separating the box from its neighbours.</li>\n</ul>\n<p>Understanding this model is the key to measuring and spacing everything in CSS.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .demo {\n    width: 200px;\n    padding: 25px;\n    border: 10px solid #e67e22;\n    margin: 30px;\n    background: #fdebd0;\n    font-family: Arial;\n  }\n  body { background: #eee; }\n</style>\n<div class=\"demo\">Content area 200px, padding 25px, border 10px, margin 30px</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Calculating the total size</h2>\n<p>With the default <code>box-sizing: content-box</code>, the width and height only describe the content. The real space taken is:</p>\n<p><b>Total width = width + left padding + right padding + left border + right border + left margin + right margin.</b></p>\n<p>For the box above: 200 + 25 + 25 + 10 + 10 + 30 + 30 = <b>330px</b>. The visible box (without margin) is 270px wide.</p>\n<h3>box-sizing: border-box</h3>\n<p>With <code>border-box</code>, the width <b>includes</b> padding and border. A box with <code>width: 200px</code> is exactly 200px wide however much padding you add; the content area shrinks instead. Most developers apply it to everything.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "CSS",
+          "code": "* {\n  box-sizing: border-box;\n}"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  div { width: 220px; padding: 20px; border: 5px solid #34495e; margin-bottom: 12px; background: #d6eaf8; font-family: Arial; }\n  .bb { box-sizing: border-box; background: #d5f5e3; }\n</style>\n<div>content-box: visible width 270px</div>\n<div class=\"bb\">border-box: visible width 220px</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Seeing the model</h2>\n<p>Browser developer tools (press <kbd>F12</kbd>) show a colored diagram of the box model for the selected element, which is very handy for debugging spacing. Another quick trick is to give elements a temporary border or background color to see their real boundaries.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .outer { background: #f9e79f; padding: 20px; width: 260px; font-family: Arial; }\n  .inner { background: #85c1e9; padding: 15px; margin: 10px; border: 2px dashed navy; }\n</style>\n<div class=\"outer\">outer (padding 20)\n  <div class=\"inner\">inner (padding 15, margin 10, border 2)</div>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Remember:</b> margin is outside, padding is inside, and the border sits between them. Add <code>* { box-sizing: border-box; }</code> at the top of your style sheet to make sizes predictable.</div>"
+        }
+      ]
+    },
+    {
+      "id": "outline",
+      "label": "Outline",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Outline</h1>\n<div class=\"subtitle\">Draw a line outside the border to highlight elements without changing the layout.</div>\n<div class=\"divider\"></div>\n<h2>What is an outline?</h2>\n<p>An <b>outline</b> is a line drawn around an element, <b>outside</b> its border edge. It looks like a border but has two big differences: it takes <b>no space</b> (it never moves or resizes other elements) and it does not have to follow rounded corners in older browsers. It is often used to show which element has keyboard focus.</p>\n<p>The properties are <code>outline-style</code>, <code>outline-width</code>, <code>outline-color</code> and the shorthand <code>outline</code>. Styles are the same as for borders (<code>solid</code>, <code>dashed</code>, <code>dotted</code>, <code>double</code>, and so on).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  p { padding: 10px; margin: 20px; border: 1px solid #999; font-family: Arial; }\n</style>\n<p style=\"outline: 3px solid dodgerblue\">outline: 3px solid</p>\n<p style=\"outline: 3px dashed tomato\">outline: 3px dashed</p>\n<p style=\"outline: 5px double green\">outline: 5px double</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Outline offset</h2>\n<p><code>outline-offset</code> adds a gap between the border edge and the outline. It can even be negative to draw the outline inside. This is a pleasant way to create a double-frame effect.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .frame { width: 180px; padding: 20px; margin: 30px; background: #fff9c4; border: 3px solid #f57f17; outline: 2px solid #f57f17; outline-offset: 8px; font-family: Arial; }\n</style>\n<div class=\"frame\">A border plus an outline with an 8px gap.</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Outline and focus</h2>\n<p>Browsers draw a default outline on links, buttons and form fields when they are focused with the keyboard or mouse. This helps people who navigate without a mouse. <b>Do not remove it</b> with <code>outline: none</code> unless you provide another clear focus style.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  input { padding: 8px; margin: 6px; border: 2px solid #bbb; border-radius: 4px; }\n  input:focus { outline: 3px solid #ffb300; outline-offset: 2px; }\n</style>\n<input type=\"text\" placeholder=\"Click me\">\n<input type=\"text\" placeholder=\"Then me\">"
+        },
+        {
+          "t": "html",
+          "v": "<table>\n<thead><tr><th>Border</th><th>Outline</th></tr></thead>\n<tbody>\n<tr><td>Takes up space in the layout</td><td>Takes no space</td></tr>\n<tr><td>Can be set per side</td><td>Same on all sides</td></tr>\n<tr><td>Follows <code>border-radius</code></td><td>Follows the radius in modern browsers</td></tr>\n<tr><td>Part of the box model</td><td>Not part of the box model</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> Outlines may overlap neighbouring elements because they do not take space. Use <code>outline-offset</code> and margins if that matters.</div>"
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "label": "Text",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Text</h1>\n<div class=\"subtitle\">Control the color, alignment, decoration, spacing and case of text.</div>\n<div class=\"divider\"></div>\n<h2>Color, alignment and decoration</h2>\n<p>The <code>color</code> property sets the text color. <code>text-align</code> aligns text horizontally: <code>left</code>, <code>right</code>, <code>center</code> or <code>justify</code>. <code>text-decoration</code> adds or removes lines: <code>underline</code>, <code>overline</code>, <code>line-through</code>, or <code>none</code> (commonly used to remove link underlines). You can also set a decoration color and style, as in <code>text-decoration: underline wavy red</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  h3 { color: #2c3e50; font-family: Arial; }\n  .c { text-align: center; }\n  .r { text-align: right; }\n  .j { text-align: justify; width: 280px; }\n</style>\n<h3 class=\"c\">Centered heading</h3>\n<h3 class=\"r\" style=\"text-decoration: underline wavy tomato\">Right with wavy line</h3>\n<p class=\"j\">Justified text spreads each line so both edges are straight, which looks tidy in longer paragraphs of text like this one.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Transform, indent and spacing</h2>\n<p><code>text-transform</code> changes case: <code>uppercase</code>, <code>lowercase</code>, <code>capitalize</code>. <code>text-indent</code> indents the first line. <code>letter-spacing</code> adjusts the space between letters, <code>word-spacing</code> between words, and <code>line-height</code> sets the height of each line (a unitless number such as <code>1.5</code> is best for readable paragraphs).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  p { font-family: Arial; margin: 6px 0; }\n</style>\n<p style=\"text-transform:uppercase\">uppercase text</p>\n<p style=\"text-transform:capitalize\">capitalize every word</p>\n<p style=\"letter-spacing:5px\">spaced out letters</p>\n<p style=\"text-indent:40px; line-height:1.8; width:300px\">The first line of this paragraph is indented, and every line has generous height so it is easy on the eyes.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Shadows and wrapping</h2>\n<p><code>text-shadow: x y blur color</code> adds a shadow behind text. <code>white-space: nowrap</code> keeps text on one line, and <code>text-overflow: ellipsis</code> (with <code>overflow: hidden</code>) cuts long text and adds \"...\". <code>direction</code> and <code>vertical-align</code> are also available for special cases.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .glow { font: bold 32px Arial; color: white; background: #222; padding: 10px; text-shadow: 0 0 8px #0ff, 2px 2px 4px #000; }\n  .cut { width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid #aaa; font-family: Arial; margin-top: 10px; }\n</style>\n<div class=\"glow\">Glowing</div>\n<div class=\"cut\">This sentence is too long to fit in the box</div>"
+        },
+        {
+          "t": "html",
+          "v": "<table>\n<thead><tr><th>Property</th><th>Common values</th></tr></thead>\n<tbody>\n<tr><td><code>color</code></td><td>any color</td></tr>\n<tr><td><code>text-align</code></td><td>left, center, right, justify</td></tr>\n<tr><td><code>text-decoration</code></td><td>none, underline, line-through</td></tr>\n<tr><td><code>text-transform</code></td><td>uppercase, lowercase, capitalize</td></tr>\n<tr><td><code>line-height</code></td><td>1.5, 24px</td></tr>\n<tr><td><code>letter-spacing</code></td><td>2px, 0.1em</td></tr>\n</tbody></table>\n<h3>Readable text</h3>\n<p>Good typography is mostly about restraint. Keep lines to a comfortable length (around 50 to 80 characters), leave enough space between lines, and choose a text color that contrasts strongly with the background. Use <code>text-align: justify</code> sparingly, because it can create uneven gaps between words on narrow screens. Prefer <code>text-align: left</code> for long paragraphs in left-to-right languages, and center only short pieces such as headings and captions.</p>\n<div class=\"info\"><b>Tip:</b> A <code>line-height</code> between 1.4 and 1.6 makes body text comfortable to read.</div>"
+        }
+      ]
+    },
+    {
+      "id": "fonts",
+      "label": "Fonts",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Fonts</h1>\n<div class=\"subtitle\">Choose font families, sizes, weights and styles for readable text.</div>\n<div class=\"divider\"></div>\n<h2>Font families and generic fallbacks</h2>\n<p>The <code>font-family</code> property takes a <b>list</b> of fonts. The browser uses the first one that is installed and falls back to the next. Always end the list with a <b>generic family</b>: <code>serif</code> (with small strokes at letter ends), <code>sans-serif</code> (clean, no strokes), <code>monospace</code> (every letter same width, for code), <code>cursive</code> or <code>fantasy</code>. Names with spaces must be in quotes, such as <code>\"Times New Roman\"</code>.</p>\n<p>Fonts that are safe on almost every computer are called <b>web safe fonts</b>: Arial, Verdana, Tahoma, Georgia, Times New Roman, Courier New and a few others.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  p { font-size: 20px; margin: 6px 0; }\n</style>\n<p style=\"font-family: Georgia, 'Times New Roman', serif\">Serif: Georgia</p>\n<p style=\"font-family: Arial, Helvetica, sans-serif\">Sans-serif: Arial</p>\n<p style=\"font-family: 'Courier New', monospace\">Monospace: Courier New</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Style, weight and variant</h2>\n<p><code>font-style</code> can be <code>normal</code>, <code>italic</code> or <code>oblique</code>. <code>font-weight</code> sets boldness with <code>normal</code>, <code>bold</code> or numbers from 100 to 900 (400 is normal, 700 is bold). <code>font-variant: small-caps</code> shows lowercase letters as small capitals.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  p { font-family: Arial; font-size: 20px; margin: 4px 0; }\n</style>\n<p style=\"font-style:italic\">italic text</p>\n<p style=\"font-weight:300\">weight 300</p>\n<p style=\"font-weight:700\">weight 700</p>\n<p style=\"font-variant:small-caps\">Small Caps Text</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Font size</h2>\n<p>Sizes can be absolute (<code>px</code>) or relative. <code>em</code> is relative to the parent's font size (2em = twice the parent), <code>rem</code> is relative to the root <code>html</code> font size (usually 16px), and <code>%</code> works like em. Relative units respect the user's browser settings, which helps people who need larger text. Viewport units such as <code>vw</code> scale with the window width.</p>\n<h3>The font shorthand</h3>\n<p>You can set several font properties at once: <code>font: italic bold 18px/1.5 Arial, sans-serif;</code>. The order is style, weight, size/line-height, family, and at least the size and family are required.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  html { font-size: 16px; }\n  .a { font-size: 1rem; }\n  .b { font-size: 1.5rem; }\n  .c { font: italic bold 22px/1.6 Georgia, serif; color: #8e44ad; }\n</style>\n<p class=\"a\">1rem = 16px</p>\n<p class=\"b\">1.5rem = 24px</p>\n<p class=\"c\">Shorthand: italic, bold, 22px, line-height 1.6</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Web fonts</h2>\n<p>With <code>@font-face</code> you can load your own font file, and services such as Google Fonts provide a link to hundreds of free fonts. These need files from a network, so they are not used in the examples on this page. The syntax looks like this:</p>"
+        },
+        {
+          "t": "code",
+          "lang": "CSS",
+          "code": "@font-face {\n  font-family: \"MyFont\";\n  src: url(\"myfont.woff2\") format(\"woff2\");\n}\nbody { font-family: \"MyFont\", Arial, sans-serif; }"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Tip:</b> Choose at most two or three fonts for a site, keep body text at 16px or larger, and always include a fallback generic family.</div>"
+        }
+      ]
+    },
+    {
+      "id": "icons",
+      "label": "Icons",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Icons</h1>\n<div class=\"subtitle\">Add small pictures to a page with icon libraries, Unicode characters and inline SVG.</div>\n<div class=\"divider\"></div>\n<h2>What are icons?</h2>\n<p>Icons are small symbols such as a house, a magnifying glass or a heart. Websites use them for menus, buttons and status messages. There are three popular ways to add them: <b>icon libraries</b> (icon fonts), <b>Unicode / emoji characters</b>, and <b>inline SVG</b>.</p>\n<h3>Icon libraries (icon fonts)</h3>\n<p>Libraries such as Font Awesome, Bootstrap Icons and Google Material Icons are collections of icons delivered as a special font or as SVG files. You add one line to your page that links the library's style sheet. After that, you place an element with a class name, such as <code>&lt;i class=\"fa fa-home\"&gt;&lt;/i&gt;</code>, and the library draws the icon. Because an icon font is just text, you can change its size with <code>font-size</code> and its color with <code>color</code>. The drawback is that the library needs a network request. The examples on this site run without a network, so below we use other methods.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "CSS",
+          "code": "<!-- Typical usage of an icon library (needs the library's link in <head>) -->\n<link rel=\"stylesheet\" href=\"https://example.com/icon-library.css\">\n<i class=\"icon-home\"></i>\n<i class=\"icon-search\" style=\"font-size:30px; color:red\"></i>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Unicode and emoji icons</h2>\n<p>Many useful symbols are already part of the Unicode character set and need no download: arrows, check marks, stars, hearts and emoji. Because they are text, you style them like text. Always save the file as UTF-8 and add <code>&lt;meta charset=\"UTF-8\"&gt;</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<meta charset=\"UTF-8\">\n<style>\n  .ic { font-size: 32px; margin: 6px; }\n  .star { color: gold; }\n  .heart { color: crimson; }\n  .btn { padding: 8px 14px; border: 0; border-radius: 6px; background: #2980b9; color: #fff; font-size: 16px; }\n</style>\n<span class=\"ic star\">&#9733;</span>\n<span class=\"ic heart\">&#10084;</span>\n<span class=\"ic\">&#9993;</span>\n<span class=\"ic\">&#128269;</span>\n<span class=\"ic\" style=\"color:green\">&#10004;</span>\n<p><span class=\"btn\">&#8592; Back</span> <span class=\"btn\">Next &#8594;</span></p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Inline SVG icons</h2>\n<p><b>SVG</b> (Scalable Vector Graphics) draws shapes with code, so it stays sharp at any size and needs no file. An inline <code>&lt;svg&gt;</code> can use <code>fill</code> from CSS and can respond to <code>:hover</code>. Setting <code>fill: currentColor</code> makes the icon take the text color of its parent.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .icon { width: 40px; height: 40px; fill: currentColor; color: #16a085; transition: color .3s; }\n  .icon:hover { color: #e74c3c; }\n</style>\n<svg class=\"icon\" viewBox=\"0 0 24 24\"><path d=\"M12 3l9 8h-3v9h-12v-9h-3z\"/></svg>\n<svg class=\"icon\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/></svg>\n<svg class=\"icon\" viewBox=\"0 0 24 24\"><path d=\"M12 2l3 7 7 .6-5.3 4.7 1.6 7.2-6.3-3.8-6.3 3.8 1.6-7.2L2 9.6 9 9z\"/></svg>\n<p>Hover over an icon.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Which method should I choose?</h2>\n<ul>\n<li><b>Icon library:</b> thousands of ready icons, easy class names, needs a network link.</li>\n<li><b>Unicode / emoji:</b> zero setup, but looks differ between devices.</li>\n<li><b>Inline SVG:</b> full control and crisp results, but longer markup.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Icons that carry meaning need a text label or an <code>aria-label</code> so screen readers can describe them. Purely decorative icons can be hidden with <code>aria-hidden=\"true\"</code>.</div>"
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "label": "Links",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Links</h1>\n<div class=\"subtitle\">Style links in all their states and turn them into buttons.</div>\n<div class=\"divider\"></div>\n<h2>Styling a link</h2>\n<p>Links are normal elements, so you can change <code>color</code>, <code>text-decoration</code>, <code>font-weight</code>, <code>background</code> and so on. The special part is that a link has <b>four states</b>, each styled with a pseudo-class:</p>\n<ul>\n<li><code>a:link</code> - a normal, unvisited link</li>\n<li><code>a:visited</code> - a link the user has already visited</li>\n<li><code>a:hover</code> - the mouse pointer is over the link</li>\n<li><code>a:active</code> - the link is being clicked</li>\n</ul>\n<p>When you use several, keep this order: <b>link, visited, hover, active</b> (remember \"LoVe HAte\"). Otherwise a later rule can hide an earlier one. Add <code>a:focus</code> for keyboard users.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  a:link    { color: #2980b9; text-decoration: none; }\n  a:visited { color: #8e44ad; }\n  a:hover   { color: #e74c3c; text-decoration: underline; }\n  a:active  { color: #f1c40f; }\n  a { font-family: Arial; font-size: 20px; }\n</style>\n<p><a href=\"#a\">Hover and click this link</a></p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Underline, background and borders</h2>\n<p>Many sites remove the underline with <code>text-decoration: none</code> and show it again on hover. You can instead use a bottom border, which gives more control over thickness and color. Keep links obviously different from normal text so people know they are clickable.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  a { font-family: Arial; color: #333; text-decoration: none; border-bottom: 2px solid #3498db; padding-bottom: 1px; }\n  a:hover { background: #3498db; color: #fff; }\n</style>\n<p>Read the <a href=\"#x\">full article</a> or visit the <a href=\"#y\">home page</a>.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Link buttons</h2>\n<p>Add <code>display: inline-block</code> with padding, a background and rounded corners to make a link look like a button. This is better than using a real <code>button</code> when the link goes to another page, and it works well for navigation.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .btn { display: inline-block; padding: 10px 22px; background: #27ae60; color: #fff; text-decoration: none; border-radius: 25px; font-family: Arial; transition: background .3s; }\n  .btn:hover { background: #1e8449; }\n  .btn:active { transform: scale(0.95); }\n  .out { background: transparent; color: #27ae60; border: 2px solid #27ae60; }\n  .out:hover { background: #27ae60; color: #fff; }\n</style>\n<a class=\"btn\" href=\"#1\">Solid button</a>\n<a class=\"btn out\" href=\"#2\">Outline button</a>"
+        },
+        {
+          "t": "html",
+          "v": "<p>You can also change the mouse pointer with <code>cursor: pointer</code> on clickable things that are not links.</p>\n<div class=\"info\"><b>Key points:</b> Style the four link states in the order L-V-H-A. Keep sufficient color contrast. Never remove the focus indicator without a replacement, because keyboard users depend on it.</div>"
+        }
+      ]
+    },
+    {
+      "id": "lists",
+      "label": "Lists",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Lists</h1>\n<div class=\"subtitle\">Change bullets and numbers, or build styled menus from lists.</div>\n<div class=\"divider\"></div>\n<h2>List markers</h2>\n<p>HTML has unordered lists (<code>&lt;ul&gt;</code>, with bullets) and ordered lists (<code>&lt;ol&gt;</code>, with numbers). CSS changes the marker with <code>list-style-type</code>. For <code>ul</code> you can use <code>disc</code>, <code>circle</code>, <code>square</code> or <code>none</code>. For <code>ol</code> you can use <code>decimal</code>, <code>lower-alpha</code>, <code>upper-alpha</code>, <code>lower-roman</code>, <code>upper-roman</code> and more.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .sq { list-style-type: square; }\n  .ci { list-style-type: circle; }\n  .ro { list-style-type: upper-roman; }\n  .al { list-style-type: lower-alpha; }\n  body { font-family: Arial; }\n</style>\n<ul class=\"sq\"><li>Square</li><li>Bullets</li></ul>\n<ul class=\"ci\"><li>Circle</li><li>Bullets</li></ul>\n<ol class=\"ro\"><li>Roman</li><li>Numbers</li></ol>\n<ol class=\"al\"><li>Letters</li><li>Here</li></ol>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Position and custom markers</h2>\n<p><code>list-style-position</code> is <code>outside</code> (default; markers sit outside the text block) or <code>inside</code> (markers are part of the text, so wrapped lines go under the marker). <code>list-style-image</code> can use a picture as the bullet. Another option is the <code>::marker</code> pseudo-element to color or size bullets, or setting <code>list-style: none</code> and adding your own symbol with <code>::before</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { font-family: Arial; }\n  li::marker { color: crimson; font-size: 1.3em; }\n  .in { list-style-position: inside; background: #eee; width: 220px; }\n  .img { list-style-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect width='12' height='12' fill='%232ecc71'/%3E%3C/svg%3E\"); }\n</style>\n<ul><li>Red big marker</li><li>Second</li></ul>\n<ul class=\"in\"><li>Inside position, text that wraps onto two lines</li></ul>\n<ul class=\"img\"><li>Picture bullet</li><li>Another</li></ul>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Styling lists as menus and cards</h2>\n<p>Lists are a perfect base for menus. Remove the default bullets and spacing with <code>list-style-type: none; margin: 0; padding: 0;</code>, then style each <code>li</code>. You can give list items backgrounds, borders and hover effects. Alternate colors with <code>li:nth-child(even)</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  ul.menu { list-style: none; margin: 0; padding: 0; width: 220px; font-family: Arial; border: 1px solid #ccc; }\n  ul.menu li { padding: 10px 14px; border-bottom: 1px solid #ddd; }\n  ul.menu li:nth-child(even) { background: #f4f6f7; }\n  ul.menu li:hover { background: #3498db; color: #fff; }\n  ul.menu li:last-child { border-bottom: 0; }\n</style>\n<ul class=\"menu\"><li>Home</li><li>Courses</li><li>Contact</li><li>About</li></ul>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li><code>list-style</code> is the shorthand: <code>list-style: square inside;</code></li>\n<li>Browsers add default <code>padding-left</code> (about 40px) and margins to lists.</li>\n<li>Use real lists for navigation; it is good for accessibility.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Changing the bullet style never changes the meaning of the list; use <code>ol</code> only when order matters.</div>"
+        }
+      ]
+    },
+    {
+      "id": "tables",
+      "label": "Tables",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Tables</h1>\n<div class=\"subtitle\">Make HTML tables neat with borders, spacing, stripes and hover effects.</div>\n<div class=\"divider\"></div>\n<h2>Borders and collapsing</h2>\n<p>A plain table has no lines. Add <code>border</code> to <code>table</code>, <code>th</code> and <code>td</code>. By default every cell has its own border, so you see double lines. <code>border-collapse: collapse</code> merges them into a single clean line. <code>border-spacing</code> sets the gap between cells when they are not collapsed.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  table, th, td { border: 1px solid #555; }\n  table { border-collapse: collapse; font-family: Arial; }\n  th, td { padding: 8px 14px; }\n</style>\n<table>\n  <tr><th>Name</th><th>Marks</th></tr>\n  <tr><td>Asha</td><td>88</td></tr>\n  <tr><td>Ravi</td><td>92</td></tr>\n</table>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Size, alignment and padding</h2>\n<p>Set <code>width: 100%</code> on a table to stretch it. Use <code>padding</code> on cells for comfortable spacing, <code>text-align</code> for horizontal alignment (headers are centered by default) and <code>vertical-align</code> for vertical alignment inside tall cells. Use <code>height</code> on <code>th</code> or <code>tr</code> to set row heights.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  table { width: 100%; border-collapse: collapse; font-family: Arial; }\n  th { background: #34495e; color: #fff; text-align: left; padding: 10px; }\n  td { padding: 10px; border-bottom: 1px solid #ddd; }\n  td.num { text-align: right; }\n</style>\n<table>\n  <tr><th>Item</th><th style=\"text-align:right\">Price</th></tr>\n  <tr><td>Pen</td><td class=\"num\">10</td></tr>\n  <tr><td>Notebook</td><td class=\"num\">45</td></tr>\n</table>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Stripes, hover and responsive tables</h2>\n<p>Zebra stripes make rows easier to follow: use <code>tr:nth-child(even)</code> with a background. Highlight the row under the pointer with <code>tr:hover</code>. For tables wider than a small screen, place the table inside a <code>div</code> with <code>overflow-x: auto</code> so only the table scrolls sideways instead of the whole page.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .wrap { overflow-x: auto; }\n  table { border-collapse: collapse; width: 100%; font-family: Arial; }\n  th, td { padding: 10px; text-align: left; }\n  th { background: #16a085; color: #fff; }\n  tr:nth-child(even) { background: #eafaf1; }\n  tr:hover { background: #fcf3cf; }\n</style>\n<div class=\"wrap\">\n<table>\n  <tr><th>Day</th><th>Subject</th><th>Time</th></tr>\n  <tr><td>Mon</td><td>HTML</td><td>10:00</td></tr>\n  <tr><td>Tue</td><td>CSS</td><td>11:00</td></tr>\n  <tr><td>Wed</td><td>JavaScript</td><td>12:00</td></tr>\n  <tr><td>Thu</td><td>Project</td><td>10:00</td></tr>\n</table>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Use <code>th</code> for header cells and <code>td</code> for data cells.</li>\n<li><code>caption-side</code> positions the table caption.</li>\n<li>Do not use tables for page layout; use Flexbox or Grid.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Always set <code>border-collapse: collapse</code> unless you really want gaps between cells.</div>"
+        }
+      ]
+    },
+    {
+      "id": "display",
+      "label": "Display",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Display</h1>\n<div class=\"subtitle\">Decide whether an element is block, inline, hidden or something else.</div>\n<div class=\"divider\"></div>\n<h2>Block and inline</h2>\n<p>The <code>display</code> property is one of the most important in CSS. Every element has a default value. <b>Block</b> elements (<code>div</code>, <code>p</code>, <code>h1</code>, <code>ul</code>, <code>section</code>) start on a new line and stretch across the available width; they accept width, height, margin and padding on all sides. <b>Inline</b> elements (<code>span</code>, <code>a</code>, <code>b</code>, <code>em</code>) flow within the text, take only as much width as needed, and ignore width and height.</p>\n<p>You can change the default: <code>display: inline</code> turns a block into inline, and <code>display: block</code> does the reverse.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .b { display: inline; background: #f9e79f; }\n  .i { display: block; background: #aed6f1; }\n  li { display: inline; margin-right: 10px; background: #d5f5e3; padding: 4px 8px; list-style: none; }\n</style>\n<p>A <span class=\"i\">span acting as block</span> and a div acting <span class=\"b\">inline</span>.</p>\n<ul><li>Home</li><li>About</li><li>Contact</li></ul>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Hiding elements</h2>\n<p><code>display: none</code> removes the element completely: it takes no space and is invisible. <code>visibility: hidden</code> hides it but <b>keeps the space</b> it occupies. Choose the one that matches whether the layout should close the gap.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  div { background: #fadbd8; margin: 4px 0; padding: 6px; font-family: Arial; }\n</style>\n<div>Box 1</div>\n<div style=\"display:none\">Box 2 (display:none, gone)</div>\n<div style=\"visibility:hidden\">Box 3 (visibility:hidden, space stays)</div>\n<div>Box 4</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Other values: inline-block, flex, grid</h2>\n<p><code>inline-block</code> flows like inline but accepts width and height. <code>flex</code> and <code>grid</code> turn an element into a layout container for its children; these get their own topics. Table values such as <code>table</code> and <code>table-cell</code> also exist. <code>display: contents</code> makes the element's own box disappear but keeps its children.</p>\n<table>\n<thead><tr><th>Value</th><th>Behavior</th></tr></thead>\n<tbody>\n<tr><td><code>block</code></td><td>new line, full width</td></tr>\n<tr><td><code>inline</code></td><td>flows in a line, no width/height</td></tr>\n<tr><td><code>inline-block</code></td><td>flows in a line, has width/height</td></tr>\n<tr><td><code>none</code></td><td>removed from the page</td></tr>\n<tr><td><code>flex</code> / <code>grid</code></td><td>layout containers</td></tr>\n</tbody></table>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .row { display: flex; gap: 8px; }\n  .row div { background: #a9cce3; padding: 14px; font-family: Arial; }\n</style>\n<div class=\"row\"><div>One</div><div>Two</div><div>Three</div></div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Changing <code>display</code> does not change the HTML meaning. A <code>li</code> shown inline is still a list item, and screen readers still treat it that way (although <code>display: none</code> also hides it from them).</div>"
+        }
+      ]
+    },
+    {
+      "id": "max-width",
+      "label": "Max-width",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Max-width</h1>\n<div class=\"subtitle\">Limit how wide an element can grow so pages fit every screen.</div>\n<div class=\"divider\"></div>\n<h2>The problem with fixed widths</h2>\n<p>A block element is normally as wide as its parent. If you give it a fixed <code>width: 600px</code> and the window is only 400px wide, the browser adds a horizontal scrollbar, which is annoying on phones. <code>max-width</code> solves this. It says \"be as wide as you like, but never more than this\". When the window is narrower, the element simply shrinks.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .fixed { width: 600px; background: #f5b7b1; padding: 10px; font-family: Arial; margin-bottom: 10px; }\n  .flex  { max-width: 600px; background: #abebc6; padding: 10px; font-family: Arial; }\n</style>\n<div class=\"fixed\">width: 600px. Narrow the preview and a scrollbar appears.</div>\n<div class=\"flex\">max-width: 600px. Narrow the preview and this box adapts.</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Centering a limited block</h2>\n<p>Combine <code>max-width</code> with <code>margin: 0 auto</code> to build a centered content column. This is the most common page container pattern. Add padding at the sides so text never touches the screen edge on small devices.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { margin: 0; background: #ecf0f1; }\n  .container { max-width: 420px; margin: 0 auto; padding: 0 16px 16px; background: #fff; font-family: Arial; }\n</style>\n<div class=\"container\">\n  <h2>Article</h2>\n  <p>This column is never wider than 420px and stays centered, while on a small screen it fills the width.</p>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Images and related properties</h2>\n<p>A very useful rule for responsive images is <code>max-width: 100%; height: auto;</code>. The picture never overflows its container, and it keeps its proportions. Related properties are <code>min-width</code>, which prevents shrinking below a value, and <code>max-height</code>/<code>min-height</code> for vertical limits. You can combine them, for example <code>width: 90%; max-width: 800px; min-width: 280px;</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .frame { width: 70%; border: 2px dashed #7f8c8d; padding: 6px; }\n  .frame img { max-width: 100%; height: auto; display: block; }\n</style>\n<div class=\"frame\">\n  <img alt=\"blue square\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200'%3E%3Crect width='600' height='200' fill='%233498db'/%3E%3Ctext x='300' y='110' font-size='40' text-anchor='middle' fill='white'%3E600 x 200%3C/text%3E%3C/svg%3E\">\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Use <code>max-width</code> instead of <code>width</code> for containers and images.</li>\n<li>Pair it with <code>margin: 0 auto</code> to center.</li>\n<li>Lengths like <code>60ch</code> (about 60 characters) make good readable text widths.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> If both <code>width</code> and <code>max-width</code> are set, the smaller effective value wins.</div>"
+        }
+      ]
+    },
+    {
+      "id": "position",
+      "label": "Position",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Position</h1>\n<div class=\"subtitle\">Place elements exactly where you want with static, relative, absolute, fixed and sticky positioning.</div>\n<div class=\"divider\"></div>\n<h2>The position property</h2>\n<p>The <code>position</code> property decides how an element is placed. After choosing a value you can move it with <code>top</code>, <code>right</code>, <code>bottom</code> and <code>left</code>. There are five values:</p>\n<ul>\n<li><code>static</code> - the default. The element follows the normal flow; <code>top/left</code> do nothing.</li>\n<li><code>relative</code> - stays in the flow, but can be shifted <b>from its normal position</b>. Its original space is kept.</li>\n<li><code>absolute</code> - removed from the flow and placed relative to the nearest <b>positioned ancestor</b> (any ancestor whose position is not static), or the page if none exists.</li>\n<li><code>fixed</code> - placed relative to the browser window; it stays put while scrolling.</li>\n<li><code>sticky</code> - behaves like relative until the page is scrolled to a threshold, then sticks like fixed.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .box { width: 120px; height: 50px; background: #aed6f1; margin: 6px; font-family: Arial; }\n  .rel { position: relative; left: 40px; top: 10px; background: #f5b7b1; }\n</style>\n<div class=\"box\">static</div>\n<div class=\"box rel\">relative: left 40, top 10</div>\n<div class=\"box\">static again</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Absolute positioning</h2>\n<p>An absolute element is taken out of the normal flow, so other elements behave as if it were not there. It is positioned relative to the closest ancestor with <code>position: relative</code> (or absolute, fixed, sticky). A common pattern is a <b>relative parent</b> and an <b>absolute child</b> used for badges, labels and overlays.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .parent { position: relative; width: 260px; height: 140px; background: #d5f5e3; border: 2px solid #27ae60; font-family: Arial; }\n  .badge { position: absolute; top: 8px; right: 8px; background: #e74c3c; color: #fff; padding: 3px 8px; border-radius: 10px; }\n  .corner { position: absolute; bottom: 0; left: 0; background: #2c3e50; color: #fff; padding: 4px 8px; }\n</style>\n<div class=\"parent\">Parent (relative)\n  <span class=\"badge\">NEW</span>\n  <span class=\"corner\">bottom-left</span>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Fixed and sticky</h2>\n<p><code>position: fixed</code> keeps the element at the same spot of the window, which is perfect for a top bar, a chat button or a \"back to top\" link. <code>position: sticky</code> needs a <code>top</code> (or other offset). The element scrolls normally until it reaches that offset, then it sticks while its container is visible. Sticky headers in long lists use this.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .scroll { height: 150px; overflow-y: auto; border: 2px solid #8e44ad; font-family: Arial; }\n  .scroll h4 { position: sticky; top: 0; margin: 0; background: #8e44ad; color: #fff; padding: 6px; }\n  .scroll p { margin: 0; padding: 12px; }\n</style>\n<div class=\"scroll\">\n  <h4>Sticky heading</h4>\n  <p>Scroll this box.</p><p>More text line.</p><p>More text line.</p><p>More text line.</p><p>More text line.</p><p>The end.</p>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<table>\n<thead><tr><th>Value</th><th>In the flow?</th><th>Positioned relative to</th></tr></thead>\n<tbody>\n<tr><td>static</td><td>yes</td><td>-</td></tr>\n<tr><td>relative</td><td>yes</td><td>its own normal position</td></tr>\n<tr><td>absolute</td><td>no</td><td>nearest positioned ancestor</td></tr>\n<tr><td>fixed</td><td>no</td><td>the viewport</td></tr>\n<tr><td>sticky</td><td>yes</td><td>scroll container, then sticks</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> If several positioned elements overlap, use <code>z-index</code> to choose which is on top. That is the next topic.</div>"
+        }
+      ]
+    },
+    {
+      "id": "z-index",
+      "label": "Z-index",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Z-index</h1>\n<div class=\"subtitle\">Control which overlapping element appears in front.</div>\n<div class=\"divider\"></div>\n<h2>The stacking order</h2>\n<p>Web pages have three dimensions: x (left-right), y (top-bottom) and <b>z</b> (front-back). When positioned elements overlap, <code>z-index</code> decides which one is drawn on top. A higher number is closer to the viewer. The value can be a positive, negative or zero integer, or <code>auto</code>.</p>\n<p>By default, elements later in the HTML source appear on top of earlier ones. <code>z-index</code> lets you break that rule.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .stack { position: relative; height: 150px; font-family: Arial; color: #fff; }\n  .stack div { position: absolute; width: 120px; height: 90px; padding: 8px; box-sizing: border-box; }\n  .a { background: #e74c3c; top: 10px; left: 10px; z-index: 3; }\n  .b { background: #3498db; top: 40px; left: 60px; z-index: 2; }\n  .c { background: #2ecc71; top: 70px; left: 110px; z-index: 1; }\n</style>\n<div class=\"stack\">\n  <div class=\"a\">z-index 3</div>\n  <div class=\"b\">z-index 2</div>\n  <div class=\"c\">z-index 1</div>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>When z-index works</h2>\n<p><code>z-index</code> only works on elements that are <b>positioned</b> (<code>relative</code>, <code>absolute</code>, <code>fixed</code> or <code>sticky</code>), and on flex or grid items. Setting it on a normal static element has no effect. That is the most common reason a beginner's z-index \"does nothing\".</p>\n<h3>Negative values</h3>\n<p>A negative z-index places an element <b>behind</b> its parent's content, which is handy for decorative backgrounds and shadows.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .wrap { position: relative; width: 250px; margin: 20px; font-family: Arial; }\n  .back { position: absolute; top: -10px; left: -10px; width: 100%; height: 100%; background: #f9e79f; z-index: -1; }\n  .text { background: #fff; padding: 20px; border: 1px solid #333; }\n</style>\n<div class=\"wrap\">\n  <div class=\"back\"></div>\n  <div class=\"text\">The yellow shape is behind this box thanks to z-index: -1.</div>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Stacking contexts</h2>\n<p>Elements are compared inside groups called <b>stacking contexts</b>. A new context is created by a positioned element with a z-index value other than auto, and also by <code>opacity</code> less than 1, <code>transform</code>, <code>filter</code> and a few more. A child can never go above an element outside its context if its parent is lower, no matter how large its own z-index is. If a modal still hides behind something, look at the parents' stacking contexts.</p>\n<ul>\n<li>Use small, organized numbers (1, 10, 100) and document them.</li>\n<li>Avoid giant values like 99999.</li>\n<li>Typical layers: content 1, sticky header 100, dropdown 200, modal 1000.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> If two elements have the same z-index, the one that comes later in the HTML is shown in front.</div>"
+        }
+      ]
+    },
+    {
+      "id": "overflow",
+      "label": "Overflow",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Overflow</h1>\n<div class=\"subtitle\">Decide what happens when content is bigger than its box.</div>\n<div class=\"divider\"></div>\n<h2>What is overflow?</h2>\n<p>When an element has a fixed height or width and its content does not fit, the extra content <b>overflows</b>. The <code>overflow</code> property controls what the browser does with it:</p>\n<ul>\n<li><code>visible</code> - default; the extra content spills out of the box.</li>\n<li><code>hidden</code> - the extra content is clipped and cannot be seen.</li>\n<li><code>scroll</code> - scrollbars are always shown.</li>\n<li><code>auto</code> - scrollbars appear only when needed.</li>\n<li><code>clip</code> - like hidden but with no scrolling at all.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .o { width: 200px; height: 60px; border: 2px solid #34495e; margin: 10px; padding: 4px; font-family: Arial; display: inline-block; vertical-align: top; }\n</style>\n<div class=\"o\" style=\"overflow:visible\">visible: this long text will spill out of the little box and go over everything below.</div>\n<div class=\"o\" style=\"overflow:hidden\">hidden: this long text is clipped at the border of the little box.</div>\n<div class=\"o\" style=\"overflow:auto\">auto: this long text gets a scrollbar when it needs one.</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>overflow-x and overflow-y</h2>\n<p>You can control the two directions separately with <code>overflow-x</code> and <code>overflow-y</code>. A common use is a wide table or code block that scrolls horizontally while the page stays still: <code>overflow-x: auto</code>. Combining <code>hidden</code> on one axis with <code>visible</code> on the other is not possible; the browser turns <code>visible</code> into <code>auto</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .x { width: 220px; overflow-x: auto; border: 1px solid #999; font-family: Arial; }\n  .x p { white-space: nowrap; margin: 0; padding: 8px; }\n</style>\n<div class=\"x\"><p>A very long single line that does not wrap and needs a horizontal scrollbar.</p></div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Text ellipsis and containing floats</h2>\n<p>Overflow has helpful side uses. With <code>white-space: nowrap; overflow: hidden; text-overflow: ellipsis;</code> long single-line text is cut with \"...\". Setting <code>overflow: hidden</code> (or <code>auto</code>) on a parent also makes it contain its floated children, a classic fix we see in the Float topic.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .title { width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #fdebd0; padding: 6px; font-family: Arial; }\n  .photo { overflow: hidden; width: 120px; height: 80px; border-radius: 10px; }\n  .photo div { width: 240px; height: 160px; background: linear-gradient(135deg, #e74c3c, #f1c40f, #2ecc71); }\n</style>\n<div class=\"title\">A very long title that will be shortened</div><br>\n<div class=\"photo\"><div></div></div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Key points:</b> Do not hide content that users need; prefer <code>auto</code> so people can scroll to it. Use <code>hidden</code> for clipping decorative parts, such as the corners of an image with <code>border-radius</code>. Always test with long text and small screens.</div>"
+        }
+      ]
+    },
+    {
+      "id": "float",
+      "label": "Float",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Float</h1>\n<div class=\"subtitle\">Float an element to the left or right so text wraps around it.</div>\n<div class=\"divider\"></div>\n<h2>How float works</h2>\n<p>The <code>float</code> property pushes an element to the left or right of its container. The following inline content, such as text, wraps around it. Values are <code>left</code>, <code>right</code> and <code>none</code> (default). Float was designed for wrapping text around pictures, like in a magazine, although for many years it was also used for page layouts. Today Flexbox and Grid are better for layouts, but you will still see float in older code and for text wrapping.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { font-family: Arial; }\n  .pic { float: left; width: 90px; height: 90px; background: #e67e22; margin: 0 12px 6px 0; border-radius: 8px; }\n</style>\n<div class=\"pic\"></div>\n<p>Text flows around the floated orange box. Because the box is floated to the left, the paragraph wraps on its right side and continues below the box when the lines run past it. Try changing float to right.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The clear property</h2>\n<p>If you do not want an element to wrap beside a float, use <code>clear</code>. Its values are <code>left</code>, <code>right</code>, <code>both</code> and <code>none</code>. The element moves down below the floated elements it clears.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { font-family: Arial; }\n  .f { float: left; width: 100px; height: 60px; background: #3498db; margin: 4px; }\n  .below { clear: both; background: #f9e79f; padding: 6px; }\n</style>\n<div class=\"f\"></div><div class=\"f\"></div>\n<div class=\"below\">clear: both - I start below the floated boxes.</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Collapsed parents and the clearfix</h2>\n<p>A floated child is taken out of the normal flow, so its parent may not grow to contain it. The parent can collapse to zero height and its border or background looks wrong. Two fixes: add <code>overflow: auto</code> to the parent, or use the <b>clearfix</b> pattern with a pseudo-element.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .parent { border: 3px solid #8e44ad; margin-bottom: 14px; font-family: Arial; }\n  .kid { float: left; width: 80px; height: 50px; background: #c39bd3; margin: 5px; }\n  .clearfix::after { content: \"\"; display: table; clear: both; }\n</style>\n<div class=\"parent\"><div class=\"kid\"></div><div class=\"kid\"></div></div>\n<p>The first parent collapsed. This one is fixed:</p>\n<div class=\"parent clearfix\"><div class=\"kid\"></div><div class=\"kid\"></div></div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Float for simple columns</h2>\n<p>You can float several boxes with percentage widths to make columns. It works, but needs clearfix and careful widths, so modern pages use Flexbox or Grid instead.</p>\n<ul>\n<li>Float elements become block-like, whatever their original display.</li>\n<li>Floats are placed in order, left to right, wrapping to the next row when there is no room.</li>\n<li>Use <code>shape-outside</code> for text to wrap around a circle or custom shape.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Use float for wrapping text around images. For layout, choose Flexbox or Grid.</div>"
+        }
+      ]
+    },
+    {
+      "id": "inline-block",
+      "label": "Inline-block",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Inline-block</h1>\n<div class=\"subtitle\">Combine the best of inline and block: elements that sit in a line but have width and height.</div>\n<div class=\"divider\"></div>\n<h2>Three display types compared</h2>\n<p><code>display: inline-block</code> is a mix. Like <b>inline</b>, the element sits next to others in a line and only takes the width it needs. Like <b>block</b>, it accepts <code>width</code>, <code>height</code>, <code>margin</code> and <code>padding</code> on all four sides. Plain inline elements ignore width and height and have only horizontal margins that work properly. Block elements always start a new line.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  span, div { width: 90px; height: 40px; background: #85c1e9; margin: 8px; padding: 6px; font-family: Arial; }\n</style>\n<span>inline: ignores the size</span>\n<div>block: new line</div>\n<span style=\"display:inline-block\">inline-block: sized</span>\n<span style=\"display:inline-block\">next to it</span>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Making rows without floats</h2>\n<p>Before Flexbox, <code>inline-block</code> was a simple way to put boxes side by side. Give each box a width and set <code>display: inline-block</code>. Note that the whitespace between the HTML tags becomes a small gap (about 4px) between the boxes. You can remove it by setting <code>font-size: 0</code> on the parent, removing the spaces in HTML, or using Flexbox.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .col { display: inline-block; width: 30%; height: 70px; background: #58d68d; vertical-align: top; font-family: Arial; text-align: center; line-height: 70px; }\n</style>\n<div class=\"col\">One</div>\n<div class=\"col\" style=\"background:#f7dc6f\">Two</div>\n<div class=\"col\" style=\"background:#ec7063\">Three</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Navigation links and buttons</h2>\n<p>A very common use is to turn links into buttons or menu items, so that padding makes them bigger and clickable. Because inline-block elements sit on the text baseline, use <code>vertical-align</code> (<code>top</code>, <code>middle</code>) to align boxes of different heights.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  nav a { display: inline-block; padding: 10px 18px; margin: 2px; background: #2c3e50; color: #fff; text-decoration: none; font-family: Arial; border-radius: 4px; }\n  nav a:hover { background: #e67e22; }\n  .tall { height: 70px; vertical-align: middle; }\n</style>\n<nav>\n  <a href=\"#\">Home</a><a href=\"#\" class=\"tall\">Courses</a><a href=\"#\">Contact</a>\n</nav>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Use <code>inline-block</code> for small groups: buttons, badges, tags, simple galleries.</li>\n<li>For full-page layouts and equal-height columns use Flexbox or Grid.</li>\n<li>Remember the whitespace gap between inline-block items.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> <code>inline-block</code> vertical alignment follows the text baseline by default. If your boxes look misaligned, add <code>vertical-align: top</code>.</div>"
+        }
+      ]
+    },
+    {
+      "id": "align",
+      "label": "Align",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Align</h1>\n<div class=\"subtitle\">Center and align elements horizontally and vertically.</div>\n<div class=\"divider\"></div>\n<h2>Centering block elements</h2>\n<p>To center a <b>block</b> element horizontally, give it a width and set <code>margin-left</code> and <code>margin-right</code> to <code>auto</code>, which is written <code>margin: 0 auto</code>. Without a width the block already fills the parent, so there is nothing to center. For text and inline content inside a box, use <code>text-align: center</code> on the parent.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .center { width: 200px; margin: 0 auto; background: #f5cba7; padding: 10px; text-align: center; font-family: Arial; }\n</style>\n<div class=\"center\">centered block with centered text</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Left and right alignment</h2>\n<p>You can place an element on one side with <code>float</code>, or, more reliably today, with <code>position: absolute</code> or Flexbox. <code>text-align: right</code> aligns text and inline elements. Alignment in a flex container uses <code>justify-content</code> (main axis) and <code>align-items</code> (cross axis), which are the best tools for vertical centering as well.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .bar { background: #d6dbdf; padding: 8px; font-family: Arial; display: flex; justify-content: space-between; }\n  .r { text-align: right; background: #fdebd0; padding: 6px; font-family: Arial; margin-top: 8px; }\n</style>\n<div class=\"bar\"><span>Left</span><span>Right</span></div>\n<div class=\"r\">text-align: right</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Centering vertically</h2>\n<p>There are several techniques. The simplest are these:</p>\n<ul>\n<li><b>Padding:</b> equal top and bottom padding centers a single line of text.</li>\n<li><b>line-height:</b> set it equal to the height of the box for one line.</li>\n<li><b>Flexbox:</b> <code>display: flex; align-items: center; justify-content: center;</code> centers anything, in both directions.</li>\n<li><b>Grid:</b> <code>display: grid; place-items: center;</code> does the same in two words.</li>\n<li><b>Absolute + transform:</b> <code>top: 50%; left: 50%; transform: translate(-50%, -50%)</code>.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .box { height: 120px; border: 2px solid #1abc9c; margin-bottom: 10px; font-family: Arial; }\n  .flex { display: flex; align-items: center; justify-content: center; }\n  .grid { display: grid; place-items: center; }\n  .abs { position: relative; }\n  .abs span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }\n  .lh { line-height: 120px; text-align: center; }\n</style>\n<div class=\"box flex\">Flexbox center</div>\n<div class=\"box grid\">Grid center</div>\n<div class=\"box abs\"><span>Absolute center</span></div>\n<div class=\"box lh\">line-height center</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Key points:</b> Block: <code>margin: 0 auto</code>. Text: <code>text-align</code>. Perfect centering: Flexbox or Grid. Vertical alignment of inline-blocks: <code>vertical-align</code>.</div>"
+        }
+      ]
+    },
+    {
+      "id": "combinators",
+      "label": "Combinators",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Combinators</h1>\n<div class=\"subtitle\">Select elements based on their relationship to other elements.</div>\n<div class=\"divider\"></div>\n<h2>What is a combinator?</h2>\n<p>A <b>combinator</b> explains the relationship between two selectors. CSS has four of them: the <b>descendant</b> (space), the <b>child</b> (<code>&gt;</code>), the <b>adjacent sibling</b> (<code>+</code>) and the <b>general sibling</b> (<code>~</code>). They let you style elements by where they sit in the HTML tree instead of adding classes everywhere.</p>\n<h3>Descendant selector (space)</h3>\n<p><code>div p</code> selects <b>all</b> paragraphs inside a <code>div</code>, at any depth: children, grandchildren and so on.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  div p { background: #fcf3cf; padding: 4px; }\n</style>\n<div>\n  <p>Paragraph in div (matches)</p>\n  <section><p>Paragraph nested deeper (matches)</p></section>\n</div>\n<p>Paragraph outside the div (no match)</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Child selector (&gt;)</h2>\n<p><code>div &gt; p</code> selects only paragraphs that are <b>direct children</b> of a div. Grandchildren are not included.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  div > p { background: #d5f5e3; padding: 4px; }\n</style>\n<div>\n  <p>Direct child (matches)</p>\n  <section><p>Grandchild (no match)</p></section>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Sibling selectors</h2>\n<p>Siblings share the same parent. <code>h2 + p</code> selects the paragraph that comes <b>immediately after</b> an <code>h2</code> (adjacent sibling). <code>h2 ~ p</code> selects <b>all</b> paragraphs that follow an <code>h2</code> as siblings (general sibling), not just the first. Siblings must come <i>after</i> the first element in the source; CSS cannot select backwards with these.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  h2 + p { color: red; font-weight: bold; }\n  h2 ~ p { font-style: italic; }\n  body { font-family: Arial; }\n</style>\n<h2>Title</h2>\n<p>First paragraph: red, bold and italic.</p>\n<p>Second paragraph: italic only.</p>\n<p>Third paragraph: italic only.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<table>\n<thead><tr><th>Combinator</th><th>Example</th><th>Selects</th></tr></thead>\n<tbody>\n<tr><td>(space)</td><td><code>div p</code></td><td>all p inside div</td></tr>\n<tr><td><code>&gt;</code></td><td><code>div &gt; p</code></td><td>p that are direct children of div</td></tr>\n<tr><td><code>+</code></td><td><code>div + p</code></td><td>the p right after a div</td></tr>\n<tr><td><code>~</code></td><td><code>div ~ p</code></td><td>every p after a div, same parent</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Tip:</b> Combine combinators with classes, for example <code>.menu &gt; li</code>, to keep rules tight. Long chains such as <code>div div div p</code> are fragile, because changing the HTML breaks them.</div>"
+        }
+      ]
+    },
+    {
+      "id": "pseudo-classes",
+      "label": "Pseudo-classes",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Pseudo-classes</h1>\n<div class=\"subtitle\">Style elements based on their state or position, such as hover, focus or first child.</div>\n<div class=\"divider\"></div>\n<h2>What is a pseudo-class?</h2>\n<p>A <b>pseudo-class</b> is a keyword added to a selector with a single colon. It selects an element only in a special <b>state</b> (the mouse is over it, it has focus, it is checked) or at a special <b>position</b> (the first child, every second item). The syntax is <code>selector:pseudo-class { property: value; }</code>.</p>\n<h3>Mouse and keyboard states</h3>\n<p><code>:hover</code> applies while the pointer is over the element. <code>:active</code> applies while it is being pressed. <code>:focus</code> applies when an element, such as an input or button, has keyboard focus. <code>:focus-visible</code> applies focus styling only when the browser decides it is useful (usually for keyboard users).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .btn { padding: 10px 20px; border: 0; background: #3498db; color: #fff; font-size: 16px; border-radius: 6px; cursor: pointer; }\n  .btn:hover { background: #2471a3; }\n  .btn:active { background: #1b4f72; }\n  input:focus { background: #fcf3cf; outline: 2px solid #f39c12; }\n</style>\n<button class=\"btn\">Hover and press me</button>\n<input type=\"text\" placeholder=\"Click to focus\">"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Structural pseudo-classes</h2>\n<p>These choose elements by their place among siblings: <code>:first-child</code>, <code>:last-child</code>, <code>:nth-child(n)</code>, <code>:nth-of-type(n)</code>, <code>:only-child</code>, <code>:empty</code> and <code>:not(selector)</code>. In <code>:nth-child(an+b)</code>, you may use the keywords <code>odd</code> and <code>even</code>, a number, or a formula such as <code>3n</code> (every third item) or <code>2n+1</code> (odd).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  ul { font-family: Arial; }\n  li:first-child { color: crimson; font-weight: bold; }\n  li:last-child { color: green; }\n  li:nth-child(even) { background: #eaf2f8; }\n  li:not(:last-child) { border-bottom: 1px solid #ccc; }\n  li:nth-child(3n) { text-decoration: underline; }\n</style>\n<ul><li>One</li><li>Two</li><li>Three</li><li>Four</li><li>Five</li><li>Six</li></ul>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Form and other useful pseudo-classes</h2>\n<p>Form-related ones include <code>:checked</code>, <code>:disabled</code>, <code>:enabled</code>, <code>:required</code>, <code>:optional</code>, <code>:valid</code>, <code>:invalid</code> and <code>:placeholder-shown</code>. <code>:is()</code> and <code>:where()</code> shorten long lists of selectors; <code>:has()</code> selects a parent that contains a certain child (supported in modern browsers).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { font-family: Arial; }\n  input:required { border: 2px solid #e67e22; }\n  input:valid { border-color: #27ae60; }\n  input:invalid { border-color: #e74c3c; }\n  input:disabled { background: #ddd; }\n  input:checked + span { font-weight: bold; color: #8e44ad; }\n</style>\n<p><input type=\"email\" required placeholder=\"email (type something)\"></p>\n<p><input type=\"text\" disabled value=\"disabled\"></p>\n<label><input type=\"checkbox\"> <span>tick me</span></label>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Pseudo-classes use <b>one</b> colon; pseudo-elements use two.</li>\n<li>Pseudo-classes add specificity like a class does.</li>\n<li>Hover effects do not exist on touch screens in the same way, so never hide important content behind hover only.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> You can chain them: <code>a:hover:not(.active)</code> selects hovered links that do not have the class active.</div>"
+        }
+      ]
+    },
+    {
+      "id": "pseudo-elements",
+      "label": "Pseudo-elements",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Pseudo-elements</h1>\n<div class=\"subtitle\">Style a part of an element, or add decoration before and after it, using ::before, ::after and more.</div>\n<div class=\"divider\"></div>\n<h2>What is a pseudo-element?</h2>\n<p>A <b>pseudo-element</b> lets you style a specific <b>part</b> of an element, such as its first line or its first letter, or insert generated content. It is written with <b>two colons</b>: <code>selector::pseudo-element</code> (the older single-colon form still works for a few).</p>\n<h3>::first-letter and ::first-line</h3>\n<p><code>::first-letter</code> styles the first letter of a block, which is how a \"drop cap\" is made. <code>::first-line</code> styles the first line of the text, whatever width the line has.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  p { font-family: Georgia, serif; width: 300px; font-size: 18px; }\n  p::first-letter { font-size: 48px; float: left; color: #c0392b; line-height: 1; padding-right: 6px; }\n  p::first-line { font-variant: small-caps; color: #2c3e50; }\n</style>\n<p>Once upon a time there was a small page that learned to wear a decorated first letter and a stylish first line.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>::before and ::after</h2>\n<p>These create a new child element at the start or end of the element's content. The <code>content</code> property is <b>required</b>; use <code>content: \"\"</code> for empty decorations. The generated box is inline by default, and you can give it a color, size, position and more. It does not exist in the HTML, so it is good only for decoration, not for important text.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .quote::before { content: \"\\201C\"; font-size: 40px; color: #e67e22; vertical-align: -12px; }\n  .quote::after  { content: \"\\201D\"; font-size: 40px; color: #e67e22; vertical-align: -12px; }\n  .ext::after { content: \" \\2197\"; color: #2980b9; }\n  .new::before { content: \"NEW\"; background: #e74c3c; color: #fff; font-size: 12px; padding: 2px 6px; margin-right: 8px; border-radius: 3px; }\n  body { font-family: Arial; }\n</style>\n<p class=\"quote\">Practice makes perfect</p>\n<p><a class=\"ext\" href=\"#\">External link</a></p>\n<p class=\"new\">Fresh lesson added</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>::selection, ::marker and ::placeholder</h2>\n<p><code>::selection</code> styles text highlighted by the user (only color, background and a few properties are allowed). <code>::marker</code> styles list bullets and numbers. <code>::placeholder</code> styles the hint text inside an input. <code>::backdrop</code> and <code>::file-selector-button</code> exist for special elements.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { font-family: Arial; }\n  ::selection { background: #f1c40f; color: #000; }\n  li::marker { color: #8e44ad; }\n  input::placeholder { color: #e91e63; font-style: italic; }\n</style>\n<p>Select this sentence with the mouse to see the highlight color.</p>\n<ul><li>Purple marker</li></ul>\n<input type=\"text\" placeholder=\"Pink italic hint\">"
+        },
+        {
+          "t": "html",
+          "v": "<table>\n<thead><tr><th>Pseudo-element</th><th>Part it styles</th></tr></thead>\n<tbody>\n<tr><td><code>::first-letter</code></td><td>first letter of the text</td></tr>\n<tr><td><code>::first-line</code></td><td>first line of the text</td></tr>\n<tr><td><code>::before / ::after</code></td><td>generated content inside the element</td></tr>\n<tr><td><code>::marker</code></td><td>list bullet or number</td></tr>\n<tr><td><code>::selection</code></td><td>highlighted text</td></tr>\n<tr><td><code>::placeholder</code></td><td>input hint text</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> Pseudo-elements do not work on void elements like <code>img</code> and <code>input</code>, because they have no content box (<code>::placeholder</code> is the exception, since it styles part of the input's own UI).</div>"
+        }
+      ]
+    },
+    {
+      "id": "opacity",
+      "label": "Opacity",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Opacity</h1>\n<div class=\"subtitle\">Make elements see-through with the opacity property.</div>\n<div class=\"divider\"></div>\n<h2>The opacity property</h2>\n<p><code>opacity</code> sets how transparent an element is. The value is a number from <code>0.0</code> (fully transparent, invisible) to <code>1.0</code> (fully opaque, the default). You can also write a percentage such as <code>50%</code>. Lower values let the background show through. It is often used for fade effects, disabled-looking items and image overlays.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { background: #fdebd0; }\n  .sq { display: inline-block; width: 90px; height: 90px; background: #2980b9; margin: 6px; color: #fff; font-family: Arial; text-align: center; line-height: 90px; }\n</style>\n<div class=\"sq\" style=\"opacity:1\">1</div>\n<div class=\"sq\" style=\"opacity:0.7\">0.7</div>\n<div class=\"sq\" style=\"opacity:0.4\">0.4</div>\n<div class=\"sq\" style=\"opacity:0.1\">0.1</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Hover effects</h2>\n<p>A classic trick is to dim an image or card normally and show it fully on <code>:hover</code>. Combine with <code>transition</code> for a smooth fade, as you will see in the Transitions topic.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .card { width: 160px; height: 100px; background: linear-gradient(135deg,#8e44ad,#e74c3c); border-radius: 10px; opacity: 0.5; transition: opacity .4s; color: #fff; font-family: Arial; text-align: center; line-height: 100px; }\n  .card:hover { opacity: 1; }\n</style>\n<div class=\"card\">Hover me</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Opacity affects children; RGBA does not</h2>\n<p>This is the most important thing to remember. <code>opacity</code> applies to the <b>whole element</b>, including its text and all children. If you only want a see-through <b>background</b> with solid text, use a color with an alpha channel such as <code>rgba(0, 0, 0, 0.5)</code> or <code>hsl(0 0% 0% / 50%)</code> in <code>background</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .stage { background: linear-gradient(90deg,#f1c40f,#e74c3c,#3498db); padding: 14px; font-family: Arial; }\n  .p { padding: 12px; margin: 6px 0; color: #fff; font-weight: bold; }\n  .a { background: #000; opacity: 0.5; }\n  .b { background: rgba(0,0,0,0.5); }\n</style>\n<div class=\"stage\">\n  <div class=\"p a\">opacity 0.5: text is faded too</div>\n  <div class=\"p b\">rgba background: text stays solid</div>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li><code>opacity: 0</code> hides an element visually, but it can still be clicked and read by screen readers. Use <code>visibility</code> or <code>display</code> to truly hide it.</li>\n<li>Values below 1 create a new stacking context (see Z-index).</li>\n<li>Very low opacity text is hard to read; keep good contrast.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Use <code>opacity</code> for the entire element and <code>rgba()</code> / <code>hsla()</code> for transparent backgrounds only.</div>"
+        }
+      ]
+    },
+    {
+      "id": "navbar",
+      "label": "Navigation Bar",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Navigation Bar</h1>\n<div class=\"subtitle\">Build vertical and horizontal menus from a simple list of links.</div>\n<div class=\"divider\"></div>\n<h2>Start with a list</h2>\n<p>A navigation bar is a list of links. In HTML it is best written as an unordered list inside a <code>&lt;nav&gt;</code> element. The list gives the menu a clear structure that screen readers understand, and CSS then turns it into something attractive. The first step is to remove the bullets and the default margin and padding.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "CSS",
+          "code": "ul {\n  list-style-type: none;\n  margin: 0;\n  padding: 0;\n}"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Vertical navigation</h2>\n<p>For a vertical bar, make each link <code>display: block</code> so the whole rectangle is clickable, not just the text. Give the list a width, and style the <code>:hover</code> and an <code>.active</code> item.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  ul.vnav { list-style: none; margin: 0; padding: 0; width: 180px; background: #2c3e50; font-family: Arial; }\n  ul.vnav a { display: block; color: #ecf0f1; padding: 12px 16px; text-decoration: none; }\n  ul.vnav a:hover { background: #34495e; }\n  ul.vnav a.active { background: #16a085; }\n</style>\n<ul class=\"vnav\">\n  <li><a class=\"active\" href=\"#\">Home</a></li>\n  <li><a href=\"#\">Courses</a></li>\n  <li><a href=\"#\">Blog</a></li>\n  <li><a href=\"#\">Contact</a></li>\n</ul>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Horizontal navigation</h2>\n<p>There are two classic ways to place the items in a row: <code>display: inline</code> / <code>inline-block</code> for the <code>li</code>, or <code>float: left</code>. The modern and simplest way is Flexbox: <code>display: flex</code> on the <code>ul</code>. Use <code>margin-left: auto</code> on one item to push it to the right edge.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  ul.hnav { list-style: none; margin: 0; padding: 0; display: flex; background: #2c3e50; font-family: Arial; }\n  ul.hnav a { display: block; color: #fff; padding: 14px 18px; text-decoration: none; }\n  ul.hnav a:hover { background: #e67e22; }\n  ul.hnav li.right { margin-left: auto; }\n  ul.hnav li.right a { background: #27ae60; }\n</style>\n<ul class=\"hnav\">\n  <li><a href=\"#\">Home</a></li>\n  <li><a href=\"#\">News</a></li>\n  <li><a href=\"#\">About</a></li>\n  <li class=\"right\"><a href=\"#\">Login</a></li>\n</ul>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Fixed and responsive bars</h2>\n<p>Add <code>position: fixed; top: 0; width: 100%;</code> to keep the bar at the top while scrolling, or <code>position: sticky; top: 0;</code> to keep it in the flow. Remember to add padding to the page body so the bar does not cover the content. For small screens, a media query can stack the items in a column.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { margin: 0; font-family: Arial; }\n  .top { display: flex; flex-wrap: wrap; background: #8e44ad; position: sticky; top: 0; }\n  .top a { color: #fff; padding: 12px 16px; text-decoration: none; flex: 1 1 auto; text-align: center; }\n  .top a:hover { background: #6c3483; }\n  @media (max-width: 400px) { .top { flex-direction: column; } }\n</style>\n<div class=\"top\"><a href=\"#\">One</a><a href=\"#\">Two</a><a href=\"#\">Three</a></div>\n<p style=\"padding:10px\">Narrow the preview below 400px and the links stack.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Use <code>&lt;nav&gt;</code> and a list for meaning.</li>\n<li>Make links <code>display: block</code> so the full area is clickable.</li>\n<li>Highlight the current page with an active class.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Keep menu text short, and make touch targets at least about 44px high on mobile.</div>"
+        }
+      ]
+    },
+    {
+      "id": "dropdowns",
+      "label": "Dropdowns",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Dropdowns</h1>\n<div class=\"subtitle\">Show a hidden menu when the user hovers over a button or link, using only CSS.</div>\n<div class=\"divider\"></div>\n<h2>The idea</h2>\n<p>A dropdown is a menu that stays hidden until the user points at its trigger. It needs three parts: a <b>container</b> that wraps everything, a <b>trigger</b> (button or link) that is always visible, and the <b>content</b> that is hidden by default. We hide the content with <code>display: none</code> and show it with <code>.dropdown:hover .content { display: block; }</code>. The content is positioned with <code>position: absolute</code> inside a <code>position: relative</code> container, so it floats over the page instead of pushing other things down.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .dropdown { position: relative; display: inline-block; font-family: Arial; }\n  .dropbtn { background: #3498db; color: #fff; padding: 12px 20px; border: 0; font-size: 16px; cursor: pointer; }\n  .content { display: none; position: absolute; min-width: 160px; background: #f9f9f9; box-shadow: 0 8px 16px rgba(0,0,0,.2); z-index: 1; }\n  .content a { display: block; color: #333; padding: 10px 14px; text-decoration: none; }\n  .content a:hover { background: #ddd; }\n  .dropdown:hover .content { display: block; }\n  .dropdown:hover .dropbtn { background: #2471a3; }\n</style>\n<div class=\"dropdown\">\n  <button class=\"dropbtn\">Menu</button>\n  <div class=\"content\"><a href=\"#\">Link 1</a><a href=\"#\">Link 2</a><a href=\"#\">Link 3</a></div>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Alignment and a menu bar</h2>\n<p>To open the menu to the left of the trigger (useful at the right edge of a page), set <code>right: 0</code> on the content. Dropdowns also fit inside a horizontal navigation bar: put the dropdown inside an <code>li</code> and style it the same way. The container's <code>:hover</code> keeps the menu open while the pointer moves from the trigger onto the menu, because the menu is a child of the container.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { font-family: Arial; margin: 0; }\n  ul { list-style: none; margin: 0; padding: 0; background: #2c3e50; display: flex; }\n  li { position: relative; }\n  li > a { display: block; color: #fff; padding: 14px 18px; text-decoration: none; }\n  li:hover > a { background: #e67e22; }\n  .sub { display: none; position: absolute; top: 100%; left: 0; background: #fff; min-width: 140px; box-shadow: 0 4px 10px rgba(0,0,0,.25); }\n  .sub a { display: block; padding: 10px 14px; color: #333; text-decoration: none; }\n  .sub a:hover { background: #fdebd0; }\n  li:hover .sub { display: block; }\n</style>\n<ul>\n  <li><a href=\"#\">Home</a></li>\n  <li><a href=\"#\">Courses</a>\n    <div class=\"sub\"><a href=\"#\">HTML</a><a href=\"#\">CSS</a><a href=\"#\">JavaScript</a></div>\n  </li>\n  <li><a href=\"#\">Contact</a></li>\n</ul>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Accessibility and touch</h2>\n<p>A hover-only dropdown does not work well on touch screens and cannot be reached with a keyboard. You can improve this by also showing the menu on <code>:focus-within</code>, which is true when any element inside the container has keyboard focus. Many real sites also use a little JavaScript to toggle a class on click. The CSS part stays the same.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .dd { position: relative; display: inline-block; font-family: Arial; }\n  .dd > a { background: #16a085; color: #fff; padding: 10px 18px; display: inline-block; text-decoration: none; }\n  .dd .c { display: none; position: absolute; background: #fff; border: 1px solid #ccc; min-width: 140px; }\n  .dd .c a { display: block; padding: 8px 12px; color: #333; text-decoration: none; }\n  .dd:hover .c, .dd:focus-within .c { display: block; }\n</style>\n<div class=\"dd\"><a href=\"#\">Press Tab to focus</a><div class=\"c\"><a href=\"#\">First</a><a href=\"#\">Second</a></div></div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Key points:</b> relative container, absolute hidden content, show on hover (and focus-within). Use <code>z-index</code> so the menu appears above other content, and give it a background so text behind it does not show through.</div>"
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "label": "Forms",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Forms</h1>\n<div class=\"subtitle\">Style text fields, buttons, selects and whole forms to look clean and friendly.</div>\n<div class=\"divider\"></div>\n<h2>Styling inputs</h2>\n<p>Form controls such as <code>input</code>, <code>select</code> and <code>textarea</code> have a plain default look that differs between browsers. CSS can change their width, padding, border, background and font. A good starting set is <code>width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;</code>. Use <code>box-sizing: border-box</code> so padding does not make the field wider than 100%.</p>\n<p>Select input types with attribute selectors: <code>input[type=text]</code>, <code>input[type=password]</code>, <code>input[type=submit]</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  form { max-width: 300px; font-family: Arial; }\n  input[type=text], select, textarea { width: 100%; padding: 10px; margin: 6px 0 12px; box-sizing: border-box; border: 1px solid #bbb; border-radius: 4px; font-size: 15px; }\n  label { font-weight: bold; }\n</style>\n<form>\n  <label>Name</label>\n  <input type=\"text\" placeholder=\"Your name\">\n  <label>Course</label>\n  <select><option>HTML</option><option>CSS</option></select>\n  <label>Message</label>\n  <textarea rows=\"3\"></textarea>\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Focus, validation and buttons</h2>\n<p>Use <code>:focus</code> to highlight the field being typed in, and <code>:valid</code> / <code>:invalid</code> to show validation feedback. A submit button needs <code>cursor: pointer</code>, a hover color and decent padding. Do not remove the focus indicator without replacing it with something equally visible.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  form { max-width: 300px; font-family: Arial; }\n  input[type=email] { width: 100%; padding: 10px; box-sizing: border-box; border: 2px solid #bbb; border-radius: 4px; transition: border-color .3s; }\n  input[type=email]:focus { border-color: #3498db; outline: none; box-shadow: 0 0 5px rgba(52,152,219,.6); }\n  input[type=email]:invalid:not(:placeholder-shown) { border-color: #e74c3c; }\n  input[type=submit] { margin-top: 10px; width: 100%; background: #27ae60; color: #fff; padding: 12px; border: 0; border-radius: 4px; cursor: pointer; font-size: 16px; }\n  input[type=submit]:hover { background: #1e8449; }\n</style>\n<form>\n  <input type=\"email\" placeholder=\"you@example.com\">\n  <input type=\"submit\" value=\"Subscribe\">\n</form>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Layout of a form</h2>\n<p>Put each label and input in a wrapper <code>div</code> and use Flexbox or Grid to align them. On small screens stack the label above the field; on wide screens put it beside. Group related controls with <code>fieldset</code> and <code>legend</code>. Checkboxes and radio buttons can be tinted with <code>accent-color</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  fieldset { max-width: 300px; border: 2px solid #8e44ad; border-radius: 8px; font-family: Arial; }\n  legend { color: #8e44ad; font-weight: bold; padding: 0 6px; }\n  .row { display: grid; grid-template-columns: 90px 1fr; gap: 8px; align-items: center; margin: 8px 0; }\n  input[type=checkbox], input[type=radio] { accent-color: #8e44ad; }\n</style>\n<fieldset>\n  <legend>Sign up</legend>\n  <div class=\"row\"><label>Name</label><input type=\"text\"></div>\n  <div class=\"row\"><label>Level</label>\n    <span><input type=\"radio\" name=\"l\" checked> Beginner <input type=\"radio\" name=\"l\"> Pro</span></div>\n  <div class=\"row\"><label>News</label><input type=\"checkbox\" checked></div>\n</fieldset>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Always connect each <code>label</code> to its input, so clicking the label focuses the field.</li>\n<li>Use <code>resize: vertical</code> on <code>textarea</code> to stop sideways resizing.</li>\n<li>Keep fonts at 16px or more on mobile to avoid automatic zoom.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Controls do not inherit the page font by default. Add <code>font-family: inherit</code> to make them match your design.</div>"
+        }
+      ]
+    },
+    {
+      "id": "flexbox",
+      "label": "Flexbox",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Flexbox</h1>\n<div class=\"subtitle\">Arrange items in rows or columns, align them and share space, using the flexible box layout.</div>\n<div class=\"divider\"></div>\n<h2>Flex container and flex items</h2>\n<p><b>Flexbox</b> is a one-dimensional layout system: it lays items out along a single line (a row or a column) and gives you powerful control over spacing, alignment and size. Set <code>display: flex</code> on a parent, the <b>flex container</b>. Its direct children automatically become <b>flex items</b>. They sit side by side, each as wide as its content, and all have the same height by default.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .container { display: flex; background: #d6eaf8; padding: 8px; font-family: Arial; }\n  .container div { background: #3498db; color: #fff; margin: 6px; padding: 18px; }\n</style>\n<div class=\"container\"><div>1</div><div>2</div><div>3</div></div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Direction, wrapping and alignment</h2>\n<p>The main container properties are:</p>\n<ul>\n<li><code>flex-direction</code>: <code>row</code> (default), <code>row-reverse</code>, <code>column</code>, <code>column-reverse</code>. It sets the <b>main axis</b>.</li>\n<li><code>flex-wrap</code>: <code>nowrap</code> (default) or <code>wrap</code> so items move to a new line when they do not fit.</li>\n<li><code>justify-content</code>: aligns items along the main axis (<code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>space-between</code>, <code>space-around</code>, <code>space-evenly</code>).</li>\n<li><code>align-items</code>: aligns along the cross axis (<code>stretch</code>, <code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>baseline</code>).</li>\n<li><code>gap</code>: space between items.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .f { display: flex; justify-content: space-between; align-items: center; height: 100px; gap: 10px; background: #fdebd0; padding: 0 10px; font-family: Arial; margin-bottom: 8px; }\n  .f div { background: #e67e22; color: #fff; padding: 10px; }\n  .col { flex-direction: column; height: auto; align-items: flex-start; }\n</style>\n<div class=\"f\"><div>A</div><div style=\"padding:30px\">B</div><div>C</div></div>\n<div class=\"f col\"><div>Column 1</div><div>Column 2</div></div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Flex item properties</h2>\n<p>Items can be controlled one by one. <code>flex-grow</code> says how much of the free space an item takes (a number; 0 means none). <code>flex-shrink</code> says how much it may shrink when space is short. <code>flex-basis</code> is its starting size. The shorthand <code>flex: 1</code> means \"grow equally and share space\". <code>order</code> changes the visual order, and <code>align-self</code> overrides the container's <code>align-items</code> for one item.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .row { display: flex; gap: 8px; font-family: Arial; margin-bottom: 8px; }\n  .row div { background: #1abc9c; color: #fff; padding: 14px; }\n  .grow { flex: 1; }\n  .two { flex: 2; background: #16a085; }\n</style>\n<div class=\"row\"><div>fixed</div><div class=\"grow\">flex: 1</div><div class=\"two\">flex: 2</div></div>\n<div class=\"row\" style=\"height:90px; background:#eee\"><div style=\"align-self:flex-end\">end</div><div style=\"align-self:center\">center</div><div style=\"order:-1\">first</div></div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Perfect centering and wrapping cards</h2>\n<p>Flexbox finally made vertical centering easy. It is also the quickest way to build a row of cards that wraps on small screens.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .center { display: flex; justify-content: center; align-items: center; height: 100px; background: #34495e; color: #fff; font-family: Arial; margin-bottom: 8px; }\n  .cards { display: flex; flex-wrap: wrap; gap: 10px; }\n  .cards div { flex: 1 1 120px; background: #9b59b6; color: #fff; padding: 20px; text-align: center; font-family: Arial; }\n</style>\n<div class=\"center\">Centered both ways</div>\n<div class=\"cards\"><div>Card 1</div><div>Card 2</div><div>Card 3</div><div>Card 4</div></div>"
+        },
+        {
+          "t": "html",
+          "v": "<table>\n<thead><tr><th>Property</th><th>On</th><th>Purpose</th></tr></thead>\n<tbody>\n<tr><td><code>flex-direction</code></td><td>container</td><td>row or column</td></tr>\n<tr><td><code>justify-content</code></td><td>container</td><td>main-axis alignment</td></tr>\n<tr><td><code>align-items</code></td><td>container</td><td>cross-axis alignment</td></tr>\n<tr><td><code>flex-wrap, gap</code></td><td>container</td><td>wrapping and spacing</td></tr>\n<tr><td><code>flex, order, align-self</code></td><td>item</td><td>size, order, own alignment</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> Flexbox is for one dimension (a row or a column at a time). For rows and columns together, use CSS Grid.</div>"
+        }
+      ]
+    },
+    {
+      "id": "grid",
+      "label": "Grid",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Grid Layout</h1>\n<div class=\"subtitle\">Build two-dimensional layouts with rows and columns.</div>\n<div class=\"divider\"></div>\n<h2>Grid container and items</h2>\n<p><b>CSS Grid</b> is a two-dimensional layout system: it controls <b>rows and columns</b> at the same time. Set <code>display: grid</code> on a parent to make it a <b>grid container</b>. Its direct children are <b>grid items</b>. You describe the columns with <code>grid-template-columns</code> and the rows with <code>grid-template-rows</code>. A new unit, <code>fr</code>, means a \"fraction of the free space\": <code>1fr 2fr</code> gives the second column twice the width of the first.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .grid { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px; font-family: Arial; }\n  .grid div { background: #3498db; color: #fff; padding: 20px; text-align: center; }\n</style>\n<div class=\"grid\">\n  <div>1</div><div>2 (wider)</div><div>3</div>\n  <div>4</div><div>5</div><div>6</div>\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Useful sizing helpers</h2>\n<p><code>repeat(3, 1fr)</code> avoids repeating values. <code>minmax(100px, 1fr)</code> sets a minimum and maximum. <code>repeat(auto-fit, minmax(120px, 1fr))</code> makes as many columns as fit, which gives a responsive grid with no media queries. <code>gap</code> (or <code>row-gap</code> and <code>column-gap</code>) sets the spacing between cells. <code>grid-auto-rows</code> sets the height of rows you did not define.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; grid-auto-rows: 60px; font-family: Arial; }\n  .auto div { background: #e67e22; color: #fff; display: flex; align-items: center; justify-content: center; }\n</style>\n<div class=\"auto\"><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div></div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Placing items and named areas</h2>\n<p>Items fill cells in order, but you can place them. <code>grid-column: 1 / 3</code> makes an item span from line 1 to line 3 (two columns), and <code>grid-column: span 2</code> does the same. Grid lines are numbered starting from 1. For whole page layouts, <code>grid-template-areas</code> lets you draw the layout with names, and each item uses <code>grid-area</code> to say where it belongs.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .page { display: grid; gap: 6px; grid-template-columns: 120px 1fr; grid-template-areas: \"head head\" \"side main\" \"foot foot\"; font-family: Arial; }\n  .page > div { padding: 14px; color: #fff; }\n  .h { grid-area: head; background: #2c3e50; }\n  .s { grid-area: side; background: #16a085; }\n  .m { grid-area: main; background: #2980b9; }\n  .f { grid-area: foot; background: #8e44ad; }\n</style>\n<div class=\"page\"><div class=\"h\">Header</div><div class=\"s\">Sidebar</div><div class=\"m\">Main content</div><div class=\"f\">Footer</div></div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Alignment</h2>\n<p><code>justify-items</code> and <code>align-items</code> align items inside their cells; <code>justify-content</code> and <code>align-content</code> align the whole grid inside the container when the tracks are smaller than the container. <code>place-items: center</code> centers everything in both directions.</p>\n<table>\n<thead><tr><th>Property</th><th>Purpose</th></tr></thead>\n<tbody>\n<tr><td><code>grid-template-columns / rows</code></td><td>define the tracks</td></tr>\n<tr><td><code>gap</code></td><td>space between cells</td></tr>\n<tr><td><code>grid-column / grid-row</code></td><td>place or span an item</td></tr>\n<tr><td><code>grid-template-areas</code></td><td>named layout</td></tr>\n<tr><td><code>place-items</code></td><td>align items in cells</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Tip:</b> Use Grid for the overall page and 2D layouts, and Flexbox for components laid out in a single line. They work well together.</div>"
+        }
+      ]
+    },
+    {
+      "id": "transitions",
+      "label": "Transitions",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Transitions</h1>\n<div class=\"subtitle\">Change a property smoothly over time instead of instantly.</div>\n<div class=\"divider\"></div>\n<h2>How transitions work</h2>\n<p>Normally, when a style changes (for example on <code>:hover</code>), it jumps instantly. A <b>transition</b> makes the browser animate the change gradually. You must say <b>which property</b> to animate and for <b>how long</b>. Put the <code>transition</code> on the normal state of the element, not only on the hover state, so it works in both directions.</p>\n<p>The shorthand is <code>transition: property duration timing-function delay;</code>. For example <code>transition: width 2s ease 0.5s;</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .box { width: 100px; height: 60px; background: #3498db; color: #fff; font-family: Arial; transition: width 1s; }\n  .box:hover { width: 300px; }\n</style>\n<div class=\"box\">Hover me</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Timing functions and delay</h2>\n<p><code>transition-timing-function</code> sets the speed curve: <code>ease</code> (default, slow-fast-slow), <code>linear</code> (constant), <code>ease-in</code> (slow start), <code>ease-out</code> (slow end), <code>ease-in-out</code>, or a custom <code>cubic-bezier()</code>. <code>steps(n)</code> jumps in steps. <code>transition-delay</code> waits before starting. Use <code>transition: all 0.3s</code> to animate every changed property, though listing properties is better for performance.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .t { width: 60px; height: 40px; margin: 6px 0; color: #fff; font: 13px Arial; background: #e74c3c; transition: width 2s; }\n  .wrap:hover .t { width: 280px; }\n  .a { transition-timing-function: linear; }\n  .b { transition-timing-function: ease-in; }\n  .c { transition-timing-function: ease-out; }\n  .d { transition-timing-function: steps(5); }\n</style>\n<div class=\"wrap\">\n  <div class=\"t a\">linear</div><div class=\"t b\">ease-in</div><div class=\"t c\">ease-out</div><div class=\"t d\">steps(5)</div>\n</div>\n<p style=\"font-family:Arial\">Hover over the boxes.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Multiple properties and good uses</h2>\n<p>Separate several transitions with commas. Colors, sizes, opacity, shadows and transforms all animate well. Properties like <code>display</code> cannot be animated. For smooth, fast results prefer animating <code>transform</code> and <code>opacity</code>, which the browser can handle on the graphics card.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .btn { display: inline-block; padding: 12px 24px; background: #27ae60; color: #fff; border-radius: 4px; font-family: Arial;\n         box-shadow: 0 2px 4px rgba(0,0,0,.3);\n         transition: background-color .3s, transform .3s, box-shadow .3s; }\n  .btn:hover { background: #1e8449; transform: translateY(-4px) scale(1.05); box-shadow: 0 8px 14px rgba(0,0,0,.3); }\n  .spin { width: 60px; height: 60px; background: #9b59b6; margin: 30px; transition: transform 1s; }\n  .spin:hover { transform: rotate(180deg); border-radius: 50%; }\n</style>\n<div class=\"btn\">Lift me</div>\n<div class=\"spin\"></div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>A transition needs a start value and an end value that can be calculated.</li>\n<li>Put the <code>transition</code> declaration on the element's base rule.</li>\n<li>Keep durations short (0.2s to 0.5s) for interface effects.</li>\n<li>Respect users who prefer less motion with <code>@media (prefers-reduced-motion: reduce)</code>.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> A transition plays only when a property changes. For effects that start on their own or loop, use animations.</div>"
+        }
+      ]
+    },
+    {
+      "id": "animations",
+      "label": "Animations",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Animations</h1>\n<div class=\"subtitle\">Create motion with @keyframes that can run, repeat and loop by themselves.</div>\n<div class=\"divider\"></div>\n<h2>Keyframes</h2>\n<p>An <b>animation</b> lets an element change from one style to another many times, without needing a user action. You define the steps with the <code>@keyframes</code> rule and give it a name. Then you attach it to an element with the <code>animation</code> properties. Inside keyframes you can use <code>from</code> and <code>to</code>, or percentages (<code>0%</code>, <code>50%</code>, <code>100%</code>) for more steps.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  @keyframes colorchange {\n    from { background-color: #e74c3c; }\n    to   { background-color: #3498db; }\n  }\n  .box { width: 120px; height: 80px; animation-name: colorchange; animation-duration: 3s; animation-iteration-count: infinite; animation-direction: alternate; }\n</style>\n<div class=\"box\"></div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Animation properties</h2>\n<ul>\n<li><code>animation-name</code> - the keyframes name.</li>\n<li><code>animation-duration</code> - how long one cycle takes (required).</li>\n<li><code>animation-timing-function</code> - speed curve (ease, linear, ...).</li>\n<li><code>animation-delay</code> - wait before starting.</li>\n<li><code>animation-iteration-count</code> - number of times, or <code>infinite</code>.</li>\n<li><code>animation-direction</code> - <code>normal</code>, <code>reverse</code>, <code>alternate</code>, <code>alternate-reverse</code>.</li>\n<li><code>animation-fill-mode</code> - <code>forwards</code> keeps the end state; <code>backwards</code> applies the first frame during the delay.</li>\n<li><code>animation-play-state</code> - <code>running</code> or <code>paused</code>.</li>\n</ul>\n<p>The shorthand is <code>animation: name duration timing-function delay count direction fill-mode;</code></p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  @keyframes move {\n    0%   { left: 0;     top: 0;    background: #e74c3c; }\n    25%  { left: 150px; top: 0;    background: #f1c40f; }\n    50%  { left: 150px; top: 60px; background: #2ecc71; }\n    75%  { left: 0;     top: 60px; background: #3498db; }\n    100% { left: 0;     top: 0;    background: #e74c3c; }\n  }\n  .stage { position: relative; height: 120px; border: 1px dashed #999; }\n  .dot { position: absolute; width: 50px; height: 50px; border-radius: 50%; animation: move 4s linear infinite; }\n</style>\n<div class=\"stage\"><div class=\"dot\"></div></div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Bounce, spin and pause</h2>\n<p>Transforms (<code>translate</code>, <code>rotate</code>, <code>scale</code>) are the smoothest properties to animate. You can build loaders, bouncing balls, pulsing buttons and fading messages. Hover can pause an animation using <code>animation-play-state: paused</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  @keyframes spin { to { transform: rotate(360deg); } }\n  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-40px); } }\n  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }\n  .row { display: flex; gap: 40px; padding: 50px 20px 10px; }\n  .loader { width: 40px; height: 40px; border: 5px solid #ddd; border-top-color: #e67e22; border-radius: 50%; animation: spin 1s linear infinite; }\n  .ball { width: 40px; height: 40px; background: #9b59b6; border-radius: 50%; animation: bounce 0.8s ease-in-out infinite; }\n  .heart { width: 40px; height: 40px; background: #e74c3c; animation: pulse 1s infinite; }\n  .row:hover > div { animation-play-state: paused; }\n</style>\n<div class=\"row\"><div class=\"loader\"></div><div class=\"ball\"></div><div class=\"heart\"></div></div>\n<p style=\"font-family:Arial\">Hover to pause.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Animations that move a lot can be uncomfortable for some people. Wrap strong motion in <code>@media (prefers-reduced-motion: no-preference)</code>, or switch it off when the user asked for reduced motion. Animate <code>transform</code> and <code>opacity</code> for the best performance.</div>"
+        }
+      ]
+    },
+    {
+      "id": "variables",
+      "label": "Variables",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Variables</h1>\n<div class=\"subtitle\">Store values such as colors and sizes once, then reuse them with var().</div>\n<div class=\"divider\"></div>\n<h2>Declaring and using variables</h2>\n<p>CSS <b>custom properties</b>, usually called CSS variables, let you save a value under a name and reuse it. A variable name starts with two dashes, such as <code>--main-color</code>. You use it with the <code>var()</code> function: <code>color: var(--main-color);</code>. If you later change the value in one place, everything that uses it updates. This is perfect for colors, spacing and font sizes in a theme.</p>\n<p>Variables are normally declared inside the <code>:root</code> selector (which matches the <code>html</code> element), so they are available everywhere on the page.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  :root {\n    --main-color: #8e44ad;\n    --accent: #f1c40f;\n    --radius: 10px;\n    --space: 16px;\n  }\n  .card { background: var(--main-color); color: white; padding: var(--space); border-radius: var(--radius); font-family: Arial; margin-bottom: var(--space); }\n  .card b { color: var(--accent); }\n</style>\n<div class=\"card\">A <b>card</b> built with variables.</div>\n<div class=\"card\">Another <b>card</b>, same colors.</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Scope and overriding</h2>\n<p>Variables follow the cascade and inheritance. A variable declared on a specific element is available only to that element and its descendants, and it can <b>override</b> the global value there. This is how you create a dark theme or colored sections without rewriting every rule.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  :root { --bg: #ecf0f1; --text: #2c3e50; }\n  .panel { background: var(--bg); color: var(--text); padding: 14px; margin: 8px 0; font-family: Arial; border-radius: 6px; }\n  .dark { --bg: #2c3e50; --text: #ecf0f1; }\n</style>\n<div class=\"panel\">Light panel</div>\n<div class=\"panel dark\">Dark panel: same rule, new variable values</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Fallback values and calc()</h2>\n<p><code>var()</code> accepts a second argument used when the variable is not defined: <code>var(--gap, 10px)</code>. Variables work well with <code>calc()</code> for math, such as <code>calc(var(--space) * 2)</code>. They can also be changed with JavaScript, or in a media query to adapt the design for small screens. Variable names are case-sensitive.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  :root { --space: 12px; }\n  .a { padding: calc(var(--space) * 2); background: #fadbd8; font-family: Arial; margin-bottom: 8px; }\n  .b { padding: var(--missing, 30px); background: #d5f5e3; font-family: Arial; }\n  @media (max-width: 400px) { :root { --space: 4px; } }\n</style>\n<div class=\"a\">padding = 2 x --space</div>\n<div class=\"b\">padding from the fallback value (30px)</div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Names start with <code>--</code> and are case-sensitive.</li>\n<li>Declare global values in <code>:root</code>.</li>\n<li>Use <code>var(--name, fallback)</code> for safety.</li>\n<li>Unlike Sass variables, CSS variables are live in the browser and can change at runtime.</li>\n</ul>\n<div class=\"info\"><b>Tip:</b> Give variables meaningful names (<code>--brand-color</code>) rather than describing the value (<code>--purple</code>), because the value may change later.</div>"
+        }
+      ]
+    },
+    {
+      "id": "media-queries",
+      "label": "Media Queries",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Media Queries</h1>\n<div class=\"subtitle\">Apply different styles depending on screen size, orientation and other device features.</div>\n<div class=\"divider\"></div>\n<h2>The @media rule</h2>\n<p>A <b>media query</b> uses the <code>@media</code> rule to apply a block of CSS only when a condition is true. The most common condition is the width of the viewport (the visible window area). The CSS inside the braces is ignored if the condition is false.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "CSS",
+          "code": "@media (max-width: 600px) {\n  body { background-color: lightblue; }\n}\n@media (min-width: 900px) {\n  .sidebar { display: block; }\n}"
+        },
+        {
+          "t": "html",
+          "v": "<p><code>max-width: 600px</code> means \"when the window is 600px wide <b>or less</b>\"; <code>min-width: 900px</code> means \"900px <b>or more</b>\". Combine conditions with <code>and</code>, and list alternatives with a comma (which works like \"or\"): <code>@media (min-width: 500px) and (max-width: 800px)</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { font-family: Arial; }\n  .msg { padding: 14px; color: #fff; background: #27ae60; }\n  .msg::after { content: \" Wide screen (over 600px)\"; }\n  @media (max-width: 600px) {\n    .msg { background: #e67e22; }\n    .msg::after { content: \" Small screen (600px or less)\"; }\n  }\n  @media (max-width: 380px) {\n    .msg { background: #c0392b; }\n    .msg::after { content: \" Tiny screen (380px or less)\"; }\n  }\n</style>\n<div class=\"msg\">Resize the preview:</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Mobile first and breakpoints</h2>\n<p>With the <b>mobile-first</b> approach you write the base styles for small screens, then add <code>min-width</code> queries to improve the layout on larger screens. It keeps the basic CSS simple and loads fast on phones. Typical breakpoints are about 600px (large phones), 768px (tablets) and 1024px (laptops), but you should choose breakpoints where <b>your design</b> starts to look bad, not for specific devices.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  .cols { display: flex; flex-direction: column; gap: 8px; font-family: Arial; }\n  .cols div { background: #3498db; color: #fff; padding: 20px; }\n  @media (min-width: 500px) {\n    .cols { flex-direction: row; }\n    .cols div { flex: 1; }\n  }\n</style>\n<div class=\"cols\"><div>One</div><div>Two</div><div>Three</div></div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Other media features</h2>\n<p>Besides width you can test <code>orientation: landscape</code> or <code>portrait</code>, <code>prefers-color-scheme: dark</code> (dark mode), <code>prefers-reduced-motion</code>, <code>hover: hover</code> (device has a real hover) and the media type <code>print</code> to style the printed page. You also need the viewport meta tag in the HTML head so phones do not pretend to be wide: <code>&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { font-family: Arial; background: #fff; color: #222; }\n  @media (prefers-color-scheme: dark) { body { background: #1e272e; color: #f1f2f6; } }\n  @media (orientation: landscape) { .o::after { content: \"landscape\"; } }\n  @media (orientation: portrait)  { .o::after { content: \"portrait\"; } }\n  @media print { .no-print { display: none; } }\n</style>\n<p>Orientation of this preview: <b class=\"o\"></b></p>\n<p class=\"no-print\">This line disappears when printing.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Use <code>min-width</code> for mobile-first, <code>max-width</code> for desktop-first.</li>\n<li>Put media queries after the base rules so they can override them.</li>\n<li>Test on real devices or the browser's device mode.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Flexible tools like Flexbox wrap, Grid <code>auto-fit</code> and <code>max-width</code> reduce the number of media queries you need.</div>"
+        }
+      ]
+    },
+    {
+      "id": "responsive",
+      "label": "Responsive Design",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>CSS Responsive Design</h1>\n<div class=\"subtitle\">Make one web page look good on phones, tablets and desktops.</div>\n<div class=\"divider\"></div>\n<h2>What is responsive design?</h2>\n<p><b>Responsive web design</b> means a page adapts automatically to the size of the screen. People visit sites from phones, tablets, laptops and big monitors, so a fixed, wide layout is not good enough. A responsive page uses three main ingredients: a <b>flexible layout</b> (percentages, Flexbox, Grid), <b>flexible images</b> (<code>max-width: 100%</code>) and <b>media queries</b>.</p>\n<h3>The viewport meta tag</h3>\n<p>Phones by default render pages as if the screen were about 980px wide and then shrink them. Tell the browser to use the real device width by adding this tag in the <code>&lt;head&gt;</code>:</p>"
+        },
+        {
+          "t": "code",
+          "lang": "CSS",
+          "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Fluid layouts and images</h2>\n<p>Use relative units (<code>%</code>, <code>rem</code>, <code>vw</code>, <code>fr</code>) instead of fixed pixels for widths, and <code>max-width</code> to limit the maximum. For images, <code>max-width: 100%; height: auto;</code> keeps them inside their container. The <code>&lt;picture&gt;</code> element and the <code>srcset</code> attribute can serve different image files for different screens.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>\n  body { font-family: Arial; margin: 0; padding: 10px; }\n  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }\n  .grid img { width: 100%; height: auto; display: block; border-radius: 8px; }\n</style>\n<div class=\"grid\">\n  <img alt=\"one\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='120'%3E%3Crect width='200' height='120' fill='%231abc9c'/%3E%3C/svg%3E\">\n  <img alt=\"two\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='120'%3E%3Crect width='200' height='120' fill='%23e67e22'/%3E%3C/svg%3E\">\n  <img alt=\"three\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='120'%3E%3Crect width='200' height='120' fill='%239b59b6'/%3E%3C/svg%3E\">\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>A complete responsive page</h2>\n<p>This example combines everything: a header, a main area and a sidebar. On small screens the sidebar stacks below the main content; on wider screens it sits beside it. Text sizes use <code>clamp()</code> so headings scale smoothly between a minimum and a maximum.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font-family: Arial, sans-serif; }\n  header { background: #2c3e50; color: #fff; padding: 16px; }\n  header h1 { margin: 0; font-size: clamp(1.2rem, 4vw, 2rem); }\n  .layout { display: flex; flex-wrap: wrap; }\n  main { flex: 3 1 300px; padding: 16px; background: #ecf0f1; }\n  aside { flex: 1 1 160px; padding: 16px; background: #d6eaf8; }\n  footer { background: #34495e; color: #fff; text-align: center; padding: 10px; }\n  @media (max-width: 480px) { header { text-align: center; } }\n</style>\n<header><h1>My Responsive Site</h1></header>\n<div class=\"layout\">\n  <main><h2>Main</h2><p>The main column grows to use the free space.</p></main>\n  <aside><h3>Sidebar</h3><p>Moves below on narrow screens.</p></aside>\n</div>\n<footer>Footer</footer>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Tips for good responsive design</h2>\n<ul>\n<li>Design <b>mobile first</b>, then add features for larger screens.</li>\n<li>Make touch targets (buttons, links) large enough to tap, around 44px.</li>\n<li>Keep line length readable; use <code>max-width</code> in <code>ch</code> units for text.</li>\n<li>Avoid horizontal scrolling on small screens.</li>\n<li>Test in the browser's device toolbar and on real phones.</li>\n<li>Do not hide important content just because the screen is small.</li>\n</ul>\n<div class=\"info\"><b>Key points:</b> Viewport meta tag + flexible units + <code>max-width: 100%</code> images + Flexbox/Grid + media queries = a responsive site that works everywhere.</div>"
+        }
+      ]
+    }
+  ]
+}

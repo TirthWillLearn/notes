@@ -18,6 +18,9 @@ npm run build    # outputs dist/
 ## Adding a subject
 1. Create `src/data/<slug>/theory.json`, `programs.json`, `quiz.json`
 2. Import them and add one entry in `src/subjects.js`
+3. Add the language name to `LANG` in `src/pages/Programs.jsx` and an icon in `src/components/SubjectIcon.jsx`
+
+A program's `output` is `{"type":"text","text":"..."}`, `{"type":"table",...}` (SQL) or `{"type":"preview"}`. With `preview` the website shows the solution's HTML live in a sandboxed frame; this is used for the HTML and CSS subjects. Code examples written as `HTML`, plain `JavaScript` or `Python` get a **Try it** editor.
 
 ## Deploying to Vercel
 1. Import the GitHub repository at vercel.com (Add New -> Project).
@@ -35,4 +38,4 @@ Each question in `src/data/<subject>/quiz.json`:
 `answer` is the index of the correct option. `explanation` is optional; the quiz works without it.
 
 ## Dark mode
-The toggle in the navbar follows the system theme until a student chooses; the choice is saved in `localStorage` (`cca-theme`). Colours come from the tokens in `src/index.css` (`:root` and `.dark`).
+The site opens in light mode. The toggle in the navbar switches to dark; the choice is saved in `localStorage` (`cca-theme`). Colours come from the tokens in `src/index.css` (`:root` and `.dark`).

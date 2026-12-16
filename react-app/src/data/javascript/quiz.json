@@ -1,0 +1,302 @@
+[
+  {
+    "question": "Which keyword declares a variable that cannot be reassigned?",
+    "options": [
+      "const",
+      "var",
+      "let",
+      "static"
+    ],
+    "answer": 0,
+    "explanation": "const creates a binding that cannot be reassigned. let allows reassignment, and var is the older function-scoped form.",
+    "level": "easy"
+  },
+  {
+    "question": "What does typeof null return?",
+    "options": [
+      "\"null\"",
+      "\"undefined\"",
+      "\"number\"",
+      "\"object\""
+    ],
+    "answer": 3,
+    "explanation": "This is a historic quirk of JavaScript: typeof null gives \"object\" even though null is a primitive value.",
+    "level": "easy"
+  },
+  {
+    "question": "What is the result of \"5\" + 3?",
+    "options": [
+      "8",
+      "\"53\"",
+      "NaN",
+      "\"8\""
+    ],
+    "answer": 1,
+    "explanation": "When one operand of + is a string, JavaScript joins them as text, so the result is the string \"53\". With - the string would become a number.",
+    "level": "easy"
+  },
+  {
+    "question": "Which method adds an item to the end of an array?",
+    "options": [
+      "pop()",
+      "shift()",
+      "push()",
+      "unshift()"
+    ],
+    "answer": 2,
+    "explanation": "push() appends to the end. pop() removes from the end, shift() removes from the start and unshift() adds at the start.",
+    "level": "easy"
+  },
+  {
+    "question": "Which of these is a template literal?",
+    "options": [
+      "'Hi ${name}'",
+      "\"Hi ${name}\"",
+      "(Hi ${name})",
+      "`Hi ${name}`"
+    ],
+    "answer": 3,
+    "explanation": "Template literals use backticks, and ${ } inserts a value. Inside normal quotes ${name} is just plain text.",
+    "level": "easy"
+  },
+  {
+    "question": "Which array method returns a new array containing only items that pass a test?",
+    "options": [
+      "filter()",
+      "map()",
+      "reduce()",
+      "forEach()"
+    ],
+    "answer": 0,
+    "explanation": "filter() keeps the items for which the callback returns true. map() transforms every item and reduce() combines them into one value.",
+    "level": "easy"
+  },
+  {
+    "question": "What is the output of [1, 2, 3].map(n => n * 2)?",
+    "options": [
+      "[1, 2, 3]",
+      "6",
+      "[2, 4, 6]",
+      "undefined"
+    ],
+    "answer": 2,
+    "explanation": "map() returns a new array with the callback applied to each item, giving [2, 4, 6]. The original array is not changed.",
+    "level": "easy"
+  },
+  {
+    "question": "How do you write an arrow function that returns the square of n?",
+    "options": [
+      "function => n * n",
+      "n => n * n",
+      "(n) -> n * n",
+      "n => { n * n }"
+    ],
+    "answer": 1,
+    "explanation": "n => n * n returns the value automatically. With curly braces you must write return, otherwise the function returns undefined.",
+    "level": "easy"
+  },
+  {
+    "question": "What is the difference between let and var?",
+    "options": [
+      "let is block-scoped, var is function-scoped",
+      "let is function-scoped, var is block-scoped",
+      "There is no difference",
+      "var cannot be reassigned"
+    ],
+    "answer": 0,
+    "explanation": "let (and const) respect block scope such as inside if or for, while var is only limited to the function and is hoisted as undefined.",
+    "level": "medium"
+  },
+  {
+    "question": "What does this code print?\n\nconsole.log(a);\nvar a = 5;",
+    "options": [
+      "5",
+      "ReferenceError",
+      "null",
+      "undefined"
+    ],
+    "answer": 3,
+    "explanation": "var declarations are hoisted and start as undefined, so the log prints undefined. With let it would throw a ReferenceError instead.",
+    "level": "medium"
+  },
+  {
+    "question": "What is a closure?",
+    "options": [
+      "A function that has no parameters",
+      "A function that remembers variables from the place where it was created",
+      "A loop that never ends",
+      "A way to close the browser window"
+    ],
+    "answer": 1,
+    "explanation": "A closure keeps access to the variables of its outer function even after that function has finished, which is how private counters are built.",
+    "level": "medium"
+  },
+  {
+    "question": "What does the spread operator do in [...a, ...b]?",
+    "options": [
+      "Deletes both arrays",
+      "Compares two arrays",
+      "Copies the items of a and b into a new array",
+      "Creates a Set"
+    ],
+    "answer": 2,
+    "explanation": "Spread expands the items of an iterable in place, so [...a, ...b] builds a new array with all items of a followed by all items of b.",
+    "level": "medium"
+  },
+  {
+    "question": "What is the result of const { x, y = 5 } = { x: 1 }; console.log(x, y);",
+    "options": [
+      "1 undefined",
+      "undefined 5",
+      "Error",
+      "1 5"
+    ],
+    "answer": 3,
+    "explanation": "Object destructuring takes x from the object, and since y is missing the default value 5 is used.",
+    "level": "medium"
+  },
+  {
+    "question": "Which statement about Set is true?",
+    "options": [
+      "It stores only unique values",
+      "It keeps duplicate values",
+      "It stores key-value pairs",
+      "It is the same as an array"
+    ],
+    "answer": 0,
+    "explanation": "A Set automatically ignores duplicates, so new Set([1,1,2]) has only two values. Key-value pairs belong to Map.",
+    "level": "medium"
+  },
+  {
+    "question": "What does Promise.all([p1, p2]) do if p2 rejects?",
+    "options": [
+      "Waits for p1 and returns both results",
+      "Returns the first fulfilled value",
+      "Rejects as soon as p2 rejects",
+      "Ignores the rejection"
+    ],
+    "answer": 2,
+    "explanation": "Promise.all rejects immediately when any promise rejects. Use Promise.allSettled if you want every result, good or bad.",
+    "level": "medium"
+  },
+  {
+    "question": "What does the ?? operator do in a ?? b?",
+    "options": [
+      "Returns b when a is falsy",
+      "Returns b when a is null or undefined",
+      "Checks if a equals b",
+      "Returns a always"
+    ],
+    "answer": 1,
+    "explanation": "Nullish coalescing only falls back for null or undefined, so 0 ?? 5 gives 0 while 0 || 5 gives 5.",
+    "level": "medium"
+  },
+  {
+    "question": "What is printed?\n\nconsole.log(1);\nsetTimeout(() => console.log(2), 0);\nconsole.log(3);",
+    "options": [
+      "1 3 2",
+      "1 2 3",
+      "2 1 3",
+      "3 2 1"
+    ],
+    "answer": 0,
+    "explanation": "Even with 0 ms, setTimeout callbacks run after the current synchronous code finishes, so the order is 1, 3, 2.",
+    "level": "hard"
+  },
+  {
+    "question": "What does this print?\n\nfor (var i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);",
+    "options": [
+      "0 1 2",
+      "2 2 2",
+      "undefined three times",
+      "3 3 3"
+    ],
+    "answer": 3,
+    "explanation": "var is function-scoped so all callbacks share one i, which is 3 when they run. Using let creates a new i for each round and prints 0 1 2.",
+    "level": "hard"
+  },
+  {
+    "question": "In a normal object method, what does this refer to when called as obj.method()?",
+    "options": [
+      "The global object",
+      "obj",
+      "The method itself",
+      "undefined"
+    ],
+    "answer": 1,
+    "explanation": "With the call obj.method(), this is the object before the dot. Arrow functions are different: they take this from the surrounding code.",
+    "level": "hard"
+  },
+  {
+    "question": "What does an async function always return?",
+    "options": [
+      "The value it returns, unchanged",
+      "undefined",
+      "A Promise",
+      "A callback"
+    ],
+    "answer": 2,
+    "explanation": "An async function wraps its return value in a Promise, so you use await or .then() to read it.",
+    "level": "hard"
+  },
+  {
+    "question": "What is the result of [10, 9, 1].sort()?",
+    "options": [
+      "[1, 9, 10]",
+      "[10, 9, 1]",
+      "[9, 10, 1]",
+      "[1, 10, 9]"
+    ],
+    "answer": 3,
+    "explanation": "Without a compare function, sort() converts items to strings and compares them as text, so \"1\" < \"10\" < \"9\". Use sort((a, b) => a - b) for numbers.",
+    "level": "hard"
+  },
+  {
+    "question": "Which code correctly makes class Dog inherit from class Animal?",
+    "options": [
+      "class Dog extends Animal {}",
+      "class Dog implements Animal {}",
+      "class Dog inherits Animal {}",
+      "class Dog : Animal {}"
+    ],
+    "answer": 0,
+    "explanation": "JavaScript uses the extends keyword, and a constructor in the subclass must call super() before using this.",
+    "level": "medium"
+  },
+  {
+    "question": "What does JSON.stringify({ a: 1, b: undefined, c: [2] }) return?",
+    "options": [
+      "'{\"a\":1,\"b\":null,\"c\":[2]}'",
+      "'{a:1,c:[2]}'",
+      "'{\"a\":1,\"c\":[2]}'",
+      "An object"
+    ],
+    "answer": 2,
+    "explanation": "JSON.stringify skips properties whose value is undefined (inside arrays they become null) and returns a text string with double-quoted keys.",
+    "level": "hard"
+  },
+  {
+    "question": "Which of these creates a new object with the same properties as obj plus z: 3?",
+    "options": [
+      "{ obj, z: 3 }",
+      "{ ...obj, z: 3 }",
+      "[...obj, z: 3]",
+      "obj + { z: 3 }"
+    ],
+    "answer": 1,
+    "explanation": "Spread in an object literal copies the own properties of obj into the new object, and later properties like z are added or override.",
+    "level": "easy"
+  },
+  {
+    "question": "What is the output of console.log(0.1 + 0.2 === 0.3)?",
+    "options": [
+      "false",
+      "true",
+      "undefined",
+      "TypeError"
+    ],
+    "answer": 0,
+    "explanation": "Numbers are stored as binary floating point, so 0.1 + 0.2 is 0.30000000000000004. Compare with a small tolerance or round the result.",
+    "level": "medium"
+  }
+]

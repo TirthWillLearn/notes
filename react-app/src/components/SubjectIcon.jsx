@@ -1,4 +1,4 @@
-import { siMysql, siPhp, siPython } from 'simple-icons'
+import { siCss, siHtml5, siJavascript, siMysql, siPhp, siPython } from 'simple-icons'
 
 const mark = (icon) => (
   <svg viewBox="0 0 24 24" className="size-full" aria-hidden="true"><path d={icon.path} fill={`#${icon.hex}`} /></svg>
@@ -14,7 +14,7 @@ const javaCup = (
   </svg>
 )
 
-const MARKS = { python: mark(siPython), mysql: mark(siMysql), php: mark(siPhp), java: javaCup, advjava: javaCup }
+const MARKS = { python: mark(siPython), mysql: mark(siMysql), php: mark(siPhp), java: javaCup, advjava: javaCup, html: mark(siHtml5), css: mark(siCss), javascript: mark(siJavascript) }
 
 export default function SubjectIcon({ subject, size = 44 }) {
   const inner = Math.round(size * (subject.slug === 'mysql' ? 0.8 : 0.64))

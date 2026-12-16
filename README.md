@@ -1,6 +1,6 @@
 # Cursor Computers Academy
 
-Free computer science learning for students: structured **theory notes**, **programs with output** and **quizzes with explanations** for Python, MySQL, Core Java, PHP and Advanced Java, plus an in-browser code playground (Python and JavaScript).
+Free computer science learning for students: structured **theory notes**, **programs with output** and **quizzes with explanations** for Python, MySQL, Core Java, PHP, Advanced Java, HTML, CSS and JavaScript, plus an in-browser code playground (Python, JavaScript and HTML/CSS).
 
 The site is a React app in [`react-app/`](react-app/) and is hosted on Vercel.
 
