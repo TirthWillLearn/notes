@@ -8,7 +8,8 @@
       "SUSPENDED"
     ],
     "answer": 3,
-    "explanation": "The Java thread states are NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING and TERMINATED. SUSPENDED is not a state."
+    "explanation": "The Java thread states are NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING and TERMINATED. SUSPENDED is not a state.",
+    "level": "medium"
   },
   {
     "question": "What does calling Thread.sleep() do to the currently executing thread?",
@@ -19,7 +20,8 @@
       "Moves it to the NEW state"
     ],
     "answer": 1,
-    "explanation": "Thread.sleep() pauses the thread for the given time but it keeps any locks it holds. wait() is the method that releases the lock while waiting."
+    "explanation": "Thread.sleep() pauses the thread for the given time but it keeps any locks it holds. wait() is the method that releases the lock while waiting.",
+    "level": "medium"
   },
   {
     "question": "Which keyword is used to ensure that only one thread can execute a block of code at a time?",
@@ -30,7 +32,8 @@
       "transient"
     ],
     "answer": 1,
-    "explanation": "synchronized locks a block or method so only one thread can run it at a time. volatile only affects visibility, and transient is used with serialization."
+    "explanation": "synchronized locks a block or method so only one thread can run it at a time. volatile only affects visibility, and transient is used with serialization.",
+    "level": "easy"
   },
   {
     "question": "What is the primary purpose of the volatile keyword in Java?",
@@ -41,7 +44,8 @@
       "To make a variable immutable"
     ],
     "answer": 1,
-    "explanation": "volatile makes every read and write go to main memory, so all threads see the latest value. It does not make compound operations such as count++ atomic."
+    "explanation": "volatile makes every read and write go to main memory, so all threads see the latest value. It does not make compound operations such as count++ atomic.",
+    "level": "hard"
   },
   {
     "question": "What is type erasure in Java generics?",
@@ -52,7 +56,8 @@
       "The automatic conversion of primitives to generic wrapper types"
     ],
     "answer": 1,
-    "explanation": "The compiler checks the generic types and then removes them from the bytecode. For example List<String> becomes a plain List, which is why generics are only checked at compile time."
+    "explanation": "The compiler checks the generic types and then removes them from the bytecode. For example List<String> becomes a plain List, which is why generics are only checked at compile time.",
+    "level": "hard"
   },
   {
     "question": "Which wildcard would you use in a generic method parameter to accept a List of any subtype of Number, allowing only reading from it?",
@@ -63,7 +68,8 @@
       "List<?>"
     ],
     "answer": 2,
-    "explanation": "List<? extends Number> accepts a list of Number or any subclass such as Integer or Double. You can safely read Numbers from it, but you cannot add elements to it."
+    "explanation": "List<? extends Number> accepts a list of Number or any subclass such as Integer or Double. You can safely read Numbers from it, but you cannot add elements to it.",
+    "level": "hard"
   },
   {
     "question": "Which internal data structure does HashMap use in Java 8 and later to store entries, and what does it switch to for buckets with many collisions?",
@@ -74,7 +80,8 @@
       "A hash table backed entirely by an array with no collision handling"
     ],
     "answer": 1,
-    "explanation": "Since Java 8 a HashMap bucket that gets too many collisions (more than 8 entries by default) is converted from a linked list into a balanced red-black tree, so lookups stay fast."
+    "explanation": "Since Java 8 a HashMap bucket that gets too many collisions (more than 8 entries by default) is converted from a linked list into a balanced red-black tree, so lookups stay fast.",
+    "level": "hard"
   },
   {
     "question": "What is the key difference between ArrayList and LinkedList in terms of performance?",
@@ -85,7 +92,8 @@
       "There is no performance difference between them"
     ],
     "answer": 0,
-    "explanation": "ArrayList is backed by an array, so get(i) is O(1) but inserting in the middle shifts elements. LinkedList inserts and removes quickly at a node but must walk the list to reach index i. Both allow duplicates."
+    "explanation": "ArrayList is backed by an array, so get(i) is O(1) but inserting in the middle shifts elements. LinkedList inserts and removes quickly at a node but must walk the list to reach index i. Both allow duplicates.",
+    "level": "medium"
   },
   {
     "question": "What is the functional interface used by lambda expressions that take no arguments and return no result?",
@@ -96,7 +104,8 @@
       "Function<T,R>"
     ],
     "answer": 1,
-    "explanation": "Runnable's run() method takes no arguments and returns nothing, so a lambda like () -> System.out.println(\"hi\") fits it. Supplier returns a value, Consumer takes one argument, and Function takes one and returns one."
+    "explanation": "Runnable's run() method takes no arguments and returns nothing, so a lambda like () -> System.out.println(\"hi\") fits it. Supplier returns a value, Consumer takes one argument, and Function takes one and returns one.",
+    "level": "hard"
   },
   {
     "question": "In the Stream API, what is the difference between an intermediate operation and a terminal operation?",
@@ -107,7 +116,8 @@
       "Terminal operations can be chained indefinitely while intermediate operations cannot"
     ],
     "answer": 1,
-    "explanation": "Intermediate operations such as filter and map are lazy and return a new stream. A terminal operation such as collect or forEach starts the processing and produces the result."
+    "explanation": "Intermediate operations such as filter and map are lazy and return a new stream. A terminal operation such as collect or forEach starts the processing and produces the result.",
+    "level": "medium"
   },
   {
     "question": "What does the Stream API's reduce() method do?",
@@ -118,7 +128,8 @@
       "Converts a stream into a List"
     ],
     "answer": 1,
-    "explanation": "reduce() combines all elements into one result with an accumulating function, for example stream.reduce(0, Integer::sum) adds all numbers."
+    "explanation": "reduce() combines all elements into one result with an accumulating function, for example stream.reduce(0, Integer::sum) adds all numbers.",
+    "level": "medium"
   },
   {
     "question": "What is the purpose of java.util.Optional in Java 8+?",
@@ -129,7 +140,8 @@
       "To make variables thread-safe automatically"
     ],
     "answer": 1,
-    "explanation": "Optional is a container that may hold a value or be empty. It makes the possibility of no value explicit and helps avoid NullPointerException with methods like map, orElse and ifPresent."
+    "explanation": "Optional is a container that may hold a value or be empty. It makes the possibility of no value explicit and helps avoid NullPointerException with methods like map, orElse and ifPresent.",
+    "level": "medium"
   },
   {
     "question": "What is the key difference between InputStream/OutputStream and Reader/Writer classes in Java I/O?",
@@ -140,7 +152,8 @@
       "There is no difference, they are aliases of each other"
     ],
     "answer": 0,
-    "explanation": "InputStream and OutputStream work with raw bytes, such as images or any file. Reader and Writer work with characters and handle text encoding. Neither pair is deprecated."
+    "explanation": "InputStream and OutputStream work with raw bytes, such as images or any file. Reader and Writer work with characters and handle text encoding. Neither pair is deprecated.",
+    "level": "medium"
   },
   {
     "question": "What is a key advantage of java.nio (New I/O) over traditional java.io, particularly with Channels and Buffers?",
@@ -151,7 +164,8 @@
       "It eliminates the need for closing streams"
     ],
     "answer": 1,
-    "explanation": "java.nio adds Channels, Buffers and Selectors that support non-blocking I/O, so one thread can manage many connections. It also transfers data efficiently with buffers."
+    "explanation": "java.nio adds Channels, Buffers and Selectors that support non-blocking I/O, so one thread can manage many connections. It also transfers data efficiently with buffers.",
+    "level": "hard"
   },
   {
     "question": "Which interface must a Java class implement to allow its objects to be converted into a byte stream for serialization?",
@@ -162,7 +176,8 @@
       "Comparable"
     ],
     "answer": 1,
-    "explanation": "Serializable is a marker interface with no methods. A class that implements it can be written as a byte stream by ObjectOutputStream."
+    "explanation": "Serializable is a marker interface with no methods. A class that implements it can be written as a byte stream by ObjectOutputStream.",
+    "level": "easy"
   },
   {
     "question": "Which built-in annotation indicates that a method overrides a method declared in a superclass, causing a compile error if it does not?",
@@ -173,7 +188,8 @@
       "@FunctionalInterface"
     ],
     "answer": 2,
-    "explanation": "@Override tells the compiler that the method must override a superclass method. If the name or parameters do not match, you get a compile error."
+    "explanation": "@Override tells the compiler that the method must override a superclass method. If the name or parameters do not match, you get a compile error.",
+    "level": "easy"
   },
   {
     "question": "What does the Java Reflection API primarily allow a program to do?",
@@ -184,7 +200,8 @@
       "Convert Java code into other programming languages"
     ],
     "answer": 1,
-    "explanation": "Reflection lets a program inspect and use classes, methods, fields and constructors at runtime, even private ones with setAccessible(true). Frameworks such as Spring and JUnit depend on it."
+    "explanation": "Reflection lets a program inspect and use classes, methods, fields and constructors at runtime, even private ones with setAccessible(true). Frameworks such as Spring and JUnit depend on it.",
+    "level": "medium"
   },
   {
     "question": "Which JDBC interface represents a precompiled SQL statement that can accept parameters and helps prevent SQL injection?",
@@ -195,7 +212,8 @@
       "ResultSet"
     ],
     "answer": 1,
-    "explanation": "PreparedStatement is precompiled and uses ? placeholders, so values are sent separately from the SQL text. This prevents SQL injection, unlike building a query by joining strings in a Statement."
+    "explanation": "PreparedStatement is precompiled and uses ? placeholders, so values are sent separately from the SQL text. This prevents SQL injection, unlike building a query by joining strings in a Statement.",
+    "level": "easy"
   },
   {
     "question": "What is the main difference between a Servlet's doGet() and doPost() methods?",
@@ -206,7 +224,8 @@
       "There is no functional difference between them"
     ],
     "answer": 0,
-    "explanation": "doGet() handles GET requests, whose parameters appear in the URL, and is used to fetch data. doPost() handles POST requests, which carry data in the request body and are used to submit forms."
+    "explanation": "doGet() handles GET requests, whose parameters appear in the URL, and is used to fetch data. doPost() handles POST requests, which carry data in the request body and are used to submit forms.",
+    "level": "easy"
   },
   {
     "question": "Which design pattern ensures that a class has only one instance and provides a global point of access to it?",
@@ -217,7 +236,8 @@
       "Builder pattern"
     ],
     "answer": 2,
-    "explanation": "Singleton allows only one instance of a class and gives global access to it, usually with a private constructor and a static getInstance() method."
+    "explanation": "Singleton allows only one instance of a class and gives global access to it, usually with a private constructor and a static getInstance() method.",
+    "level": "easy"
   },
   {
     "question": "In the Factory design pattern, what is the main responsibility of the factory class?",
@@ -228,7 +248,8 @@
       "To ensure thread safety across the entire application"
     ],
     "answer": 1,
-    "explanation": "A factory hides object creation. The client asks the factory for an object and receives a common interface type, without knowing which concrete class was created."
+    "explanation": "A factory hides object creation. The client asks the factory for an object and receives a common interface type, without knowing which concrete class was created.",
+    "level": "medium"
   },
   {
     "question": "In the Observer design pattern, what happens when the subject's state changes?",
@@ -239,7 +260,8 @@
       "The change is ignored until an observer polls for it"
     ],
     "answer": 1,
-    "explanation": "The subject keeps a list of observers and notifies all of them automatically when its state changes, like event listeners."
+    "explanation": "The subject keeps a list of observers and notifies all of them automatically when its state changes, like event listeners.",
+    "level": "medium"
   },
   {
     "question": "What is the recommended practice when creating a custom checked exception in Java?",
@@ -250,7 +272,8 @@
       "Implement the Serializable interface instead of extending any exception class"
     ],
     "answer": 1,
-    "explanation": "A custom checked exception should extend Exception (not RuntimeException), so callers must handle or declare it. Give it constructors for a message and a cause, and end its name with Exception."
+    "explanation": "A custom checked exception should extend Exception (not RuntimeException), so callers must handle or declare it. Give it constructors for a message and a cause, and end its name with Exception.",
+    "level": "hard"
   },
   {
     "question": "Which class in the java.time API (introduced in Java 8) represents a date without a time-zone, such as a birthday?",
@@ -261,7 +284,8 @@
       "Instant"
     ],
     "answer": 1,
-    "explanation": "LocalDate holds a date (year, month, day) without a time or time zone, like a birthday. Instant is a moment on the timeline, and Date and Calendar are the older classes."
+    "explanation": "LocalDate holds a date (year, month, day) without a time or time zone, like a birthday. Instant is a moment on the timeline, and Date and Calendar are the older classes.",
+    "level": "easy"
   },
   {
     "question": "In Java regular expressions, what does the pattern \\d+ match?",
@@ -272,6 +296,7 @@
       "Exactly one digit"
     ],
     "answer": 1,
-    "explanation": "\\d matches one digit (0 to 9) and + means one or more times, so \\d+ matches numbers like 7 or 2026. In a Java string it is written \"\\\\d+\"."
+    "explanation": "\\d matches one digit (0 to 9) and + means one or more times, so \\d+ matches numbers like 7 or 2026. In a Java string it is written \"\\\\d+\".",
+    "level": "easy"
   }
 ]

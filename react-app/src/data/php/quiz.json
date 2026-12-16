@@ -8,7 +8,8 @@
       "#"
     ],
     "answer": 1,
-    "explanation": "Every PHP variable name starts with a dollar sign, for example $name = \"Asha\";"
+    "explanation": "Every PHP variable name starts with a dollar sign, for example $name = \"Asha\";",
+    "level": "easy"
   },
   {
     "question": "Which of the following is the correct PHP opening tag?",
@@ -19,7 +20,8 @@
       "<%php"
     ],
     "answer": 1,
-    "explanation": "PHP code starts with <?php and ends with ?>. The server runs everything between them."
+    "explanation": "PHP code starts with <?php and ends with ?>. The server runs everything between them.",
+    "level": "easy"
   },
   {
     "question": "PHP variables are:",
@@ -30,7 +32,8 @@
       "Only uppercase allowed"
     ],
     "answer": 0,
-    "explanation": "PHP variable names are case-sensitive, so $name and $Name are two different variables. Function names are not case-sensitive."
+    "explanation": "PHP variable names are case-sensitive, so $name and $Name are two different variables. Function names are not case-sensitive.",
+    "level": "medium"
   },
   {
     "question": "Which function is used to find the length of a string in PHP?",
@@ -41,7 +44,8 @@
       "sizeof()"
     ],
     "answer": 1,
-    "explanation": "strlen() returns the number of characters in a string. count() and sizeof() work on arrays."
+    "explanation": "strlen() returns the number of characters in a string. count() and sizeof() work on arrays.",
+    "level": "easy"
   },
   {
     "question": "What will strtoupper(\"hello\") return?",
@@ -52,7 +56,8 @@
       "hELLO"
     ],
     "answer": 2,
-    "explanation": "strtoupper() converts every letter to uppercase, so strtoupper(\"hello\") returns HELLO."
+    "explanation": "strtoupper() converts every letter to uppercase, so strtoupper(\"hello\") returns HELLO.",
+    "level": "easy"
   },
   {
     "question": "Which function is used to combine two or more strings in PHP?",
@@ -63,7 +68,8 @@
       "The . operator or concat via .= "
     ],
     "answer": 3,
-    "explanation": "PHP joins strings with the dot operator, as in $a . $b, and .= appends to an existing string. It has no built-in merge() or concat() function for strings."
+    "explanation": "PHP joins strings with the dot operator, as in $a . $b, and .= appends to an existing string. It has no built-in merge() or concat() function for strings.",
+    "level": "medium"
   },
   {
     "question": "How do you create an indexed array in PHP?",
@@ -74,7 +80,8 @@
       "$arr = set(1, 2, 3);"
     ],
     "answer": 0,
-    "explanation": "array(1, 2, 3) creates an indexed array whose keys are 0, 1 and 2. The short form [1, 2, 3] works too. Curly braces are not array syntax in PHP."
+    "explanation": "array(1, 2, 3) creates an indexed array whose keys are 0, 1 and 2. The short form [1, 2, 3] works too. Curly braces are not array syntax in PHP.",
+    "level": "medium"
   },
   {
     "question": "How do you access the value 'blue' from $colors = array(\"fav\" => \"blue\");?",
@@ -85,7 +92,8 @@
       "$colors.fav"
     ],
     "answer": 2,
-    "explanation": "Associative arrays are read by their key in square brackets, so $colors[\"fav\"] gives \"blue\". The arrow -> is used for objects, not arrays."
+    "explanation": "Associative arrays are read by their key in square brackets, so $colors[\"fav\"] gives \"blue\". The arrow -> is used for objects, not arrays.",
+    "level": "medium"
   },
   {
     "question": "Which function adds an element to the end of an array in PHP?",
@@ -96,7 +104,8 @@
       "array_add()"
     ],
     "answer": 0,
-    "explanation": "array_push($arr, $value) adds an element at the end of an array. The shorthand $arr[] = $value; does the same."
+    "explanation": "array_push($arr, $value) adds an element at the end of an array. The shorthand $arr[] = $value; does the same.",
+    "level": "medium"
   },
   {
     "question": "Which operator is used for string concatenation in PHP?",
@@ -107,7 +116,8 @@
       "-"
     ],
     "answer": 2,
-    "explanation": "The dot (.) joins strings in PHP. The + operator only adds numbers."
+    "explanation": "The dot (.) joins strings in PHP. The + operator only adds numbers.",
+    "level": "easy"
   },
   {
     "question": "What does the === operator check in PHP?",
@@ -118,7 +128,8 @@
       "Neither value nor type"
     ],
     "answer": 2,
-    "explanation": "=== is the identical operator: it is true only when both the value and the type match. For example 5 == \"5\" is true, but 5 === \"5\" is false."
+    "explanation": "=== is the identical operator: it is true only when both the value and the type match. For example 5 == \"5\" is true, but 5 === \"5\" is false.",
+    "level": "hard"
   },
   {
     "question": "Which control structure is best suited for testing a variable against many possible values?",
@@ -129,7 +140,8 @@
       "for"
     ],
     "answer": 1,
-    "explanation": "switch compares one value against many possible cases, which is cleaner than a long chain of if-else statements."
+    "explanation": "switch compares one value against many possible cases, which is cleaner than a long chain of if-else statements.",
+    "level": "medium"
   },
   {
     "question": "Which loop is guaranteed to execute its body at least once in PHP?",
@@ -140,7 +152,8 @@
       "foreach"
     ],
     "answer": 2,
-    "explanation": "A do-while loop runs the body first and checks the condition afterwards, so it always runs at least once."
+    "explanation": "A do-while loop runs the body first and checks the condition afterwards, so it always runs at least once.",
+    "level": "medium"
   },
   {
     "question": "Which loop is specifically designed to iterate over arrays in PHP?",
@@ -151,7 +164,8 @@
       "foreach"
     ],
     "answer": 3,
-    "explanation": "foreach is built for arrays: foreach ($items as $item) { ... } visits every element in turn."
+    "explanation": "foreach is built for arrays: foreach ($items as $item) { ... } visits every element in turn.",
+    "level": "easy"
   },
   {
     "question": "How do you define a function in PHP?",
@@ -162,7 +176,8 @@
       "void myFunc() {}"
     ],
     "answer": 0,
-    "explanation": "PHP functions are declared with the function keyword, as in function myFunc() { }. def is Python and void is used in Java and C."
+    "explanation": "PHP functions are declared with the function keyword, as in function myFunc() { }. def is Python and void is used in Java and C.",
+    "level": "easy"
   },
   {
     "question": "How do you pass a parameter by reference to a PHP function?",
@@ -173,7 +188,8 @@
       "function myFunc(ref $x)"
     ],
     "answer": 1,
-    "explanation": "An ampersand before the parameter passes the variable by reference, so changes made inside the function also change the original variable."
+    "explanation": "An ampersand before the parameter passes the variable by reference, so changes made inside the function also change the original variable.",
+    "level": "hard"
   },
   {
     "question": "Which superglobal array is used to collect form data sent with the HTTP GET method?",
@@ -184,7 +200,8 @@
       "$_FORM"
     ],
     "answer": 1,
-    "explanation": "$_GET holds the data sent in the URL query string with the GET method. $_POST holds data sent with the POST method."
+    "explanation": "$_GET holds the data sent in the URL query string with the GET method. $_POST holds data sent with the POST method.",
+    "level": "medium"
   },
   {
     "question": "Which superglobal is used to store data across multiple pages for a single user session?",
@@ -195,7 +212,8 @@
       "$_ENV"
     ],
     "answer": 1,
-    "explanation": "$_SESSION keeps data on the server for one user across many pages. $_COOKIE data is stored in the user's browser instead."
+    "explanation": "$_SESSION keeps data on the server for one user across many pages. $_COOKIE data is stored in the user's browser instead.",
+    "level": "hard"
   },
   {
     "question": "Which function must be called before using $_SESSION in a PHP script?",
@@ -206,7 +224,8 @@
       "session_open()"
     ],
     "answer": 1,
-    "explanation": "session_start() must be called before using $_SESSION, and before any output is sent to the browser."
+    "explanation": "session_start() must be called before using $_SESSION, and before any output is sent to the browser.",
+    "level": "hard"
   },
   {
     "question": "Which keyword is used to create a class in PHP?",
@@ -217,7 +236,8 @@
       "new"
     ],
     "answer": 0,
-    "explanation": "The class keyword defines a class, as in class Car { }. The new keyword then creates an object from it, and PHP has no object keyword for this."
+    "explanation": "The class keyword defines a class, as in class Car { }. The new keyword then creates an object from it, and PHP has no object keyword for this.",
+    "level": "easy"
   },
   {
     "question": "What is the name of the constructor method in a PHP class?",
@@ -228,7 +248,8 @@
       "ClassName()"
     ],
     "answer": 0,
-    "explanation": "The constructor is named __construct(), with two underscores, and it runs automatically when an object is created. __init__ is the Python name."
+    "explanation": "The constructor is named __construct(), with two underscores, and it runs automatically when an object is created. __init__ is the Python name.",
+    "level": "hard"
   },
   {
     "question": "Which keyword allows a PHP class to inherit from another class?",
@@ -239,7 +260,8 @@
       "uses"
     ],
     "answer": 2,
-    "explanation": "extends makes a class inherit from another class, as in class Dog extends Animal. implements is used for interfaces."
+    "explanation": "extends makes a class inherit from another class, as in class Dog extends Animal. implements is used for interfaces.",
+    "level": "medium"
   },
   {
     "question": "What does an interface in PHP define?",
@@ -250,7 +272,8 @@
       "A final class that cannot be extended"
     ],
     "answer": 1,
-    "explanation": "An interface lists method signatures without bodies. Any class that implements the interface must define all of those methods."
+    "explanation": "An interface lists method signatures without bodies. Any class that implements the interface must define all of those methods.",
+    "level": "hard"
   },
   {
     "question": "Which block of code is used to catch an exception thrown in a try block?",
@@ -261,7 +284,8 @@
       "rescue"
     ],
     "answer": 0,
-    "explanation": "A catch block follows try and handles the exception: try { ... } catch (Exception $e) { ... }. except is Python's word for it."
+    "explanation": "A catch block follows try and handles the exception: try { ... } catch (Exception $e) { ... }. except is Python's word for it.",
+    "level": "medium"
   },
   {
     "question": "Which PHP extension provides an object-oriented, database-agnostic way to connect to a MySQL database?",
@@ -272,6 +296,7 @@
       "GD"
     ],
     "answer": 1,
-    "explanation": "PDO (PHP Data Objects) gives one object-oriented interface that works with many databases, including MySQL. MySQLi works with MySQL only, cURL makes HTTP requests and GD handles images."
+    "explanation": "PDO (PHP Data Objects) gives one object-oriented interface that works with many databases, including MySQL. MySQLi works with MySQL only, cURL makes HTTP requests and GD handles images.",
+    "level": "hard"
   }
 ]
