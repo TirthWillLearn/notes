@@ -119,8 +119,8 @@ export default function Footer() {
                 <span className="leading-relaxed">{CONTACT.hours.map((l) => <span key={l} className="block">{l}</span>)}</span></li>
               <li className="flex items-start gap-4"><PinIcon size={22} className="mt-0.5 shrink-0 text-gold-400" />
                 <div>
-                  <address className="not-italic leading-relaxed">{CONTACT.address.map((l) => <span key={l} className="block">{l}</span>)}</address>
-                  <a href={MAPS_HREF} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 font-semibold text-gold-400 transition hover:text-gold-400/80 hover:underline hover:underline-offset-4">
+                  <address className="max-w-xs text-[13px] not-italic leading-snug text-white/75">{CONTACT.address.join(' ')}</address>
+                  <a href={MAPS_HREF} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-gold-400 transition hover:text-gold-400/80 hover:underline hover:underline-offset-4">
                     View on Google Maps
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.500" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
                     <span className="sr-only">(opens in a new tab)</span>
