@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+html, body { margin: 0; padding: 0; }
+
+/* Styles for the theory content (HTML migrated from the original pages) */
+.theory-content h1 { margin: 0; font-size: 30px; line-height: 1.2; color: #202532; }
+.theory-content h2 { font-size: 22px; margin: 32px 0 10px; color: #252a34; font-weight: 700; }
+.theory-content h3 { font-size: 19px; margin: 24px 0 8px; color: #252a34; font-weight: 700; }
+.theory-content p { font-size: 16px; line-height: 1.7; color: #3f4652; margin: 12px 0; }
+.theory-content strong { color: #303744; }
+.theory-content .subtitle { margin-top: 10px; color: #687386; font-size: 16px; line-height: 1.6; }
+.theory-content .divider { height: 1px; background: #e5e8ee; margin: 28px 0; }
+.theory-content ul, .theory-content ol, .theory-content .topic-list { padding-left: 22px; color: #3f4652; font-size: 16px; line-height: 1.8; }
+.theory-content ul { list-style: disc; }
+.theory-content ol { list-style: decimal; }
+.theory-content li { margin-bottom: 2px; }
+.theory-content .output-title { margin-top: 25px; font-size: 14px; font-weight: 600; color: #687386; }
+.theory-content .output { margin-top: 8px; background: #f8f9fb; border: 1px solid #e2e6ed; border-radius: 8px; padding: 14px 18px; font-family: Consolas, monospace; font-size: 14px; color: #303744; line-height: 1.7; white-space: pre-wrap; overflow-x: auto; }
+.theory-content .info { margin-top: 25px; padding: 17px 20px; background: #f3f4ff; border-left: 4px solid #6366f1; border-radius: 6px; color: #454a65; line-height: 1.6; font-size: 15px; }
+.theory-content code { font-family: Consolas, monospace; background: #f1f3f8; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+.theory-content table { border-collapse: collapse; max-width: 100%; display: block; overflow-x: auto; margin: 14px 0; }
+.theory-content th, .theory-content td { border: 1px solid #e2e6ed; padding: 8px 12px; text-align: left; font-size: 14px; color: #303744; }
+.theory-content th { background: #f3f4f8; }
+
+/* SQL result tables inside theory outputs */
+.theory-content .output:has(table.sql-result) { background: transparent; padding: 0; border: 0; overflow-x: auto; }
+.theory-content table.sql-result { display: table; width: 100%; margin: 0; border-collapse: collapse; font-family: Consolas, monospace; font-size: 14px; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.theory-content table.sql-result th { text-align: left; padding: 10px 14px; background: #1f2937; color: #fff; font-weight: bold; border: 0; }
+.theory-content table.sql-result td { padding: 9px 14px; color: #222; border: 0; border-bottom: 1px solid #eee; }
+.theory-content table.sql-result tr:last-child td { border-bottom: none; }
+.theory-content table.sql-result tr.alt { background: #f9fafb; }
+@media (max-width: 600px) {
+  .theory-content table.sql-result { font-size: 12px; }
+  .theory-content table.sql-result th, .theory-content table.sql-result td { padding: 7px 10px; white-space: nowrap; }
+}
+@media (min-width: 700px) { .theory-content h1 { font-size: 36px; } .theory-content h2 { font-size: 24px; } .theory-content p { font-size: 17px; line-height: 1.8; } }
