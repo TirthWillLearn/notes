@@ -4,13 +4,13 @@ import { ArrowRight, ClockIcon, PhoneIcon, PinIcon } from './icons.jsx'
 
 /* ------------------------------------------------------------------
    Academy details. Edit here only.
-   - email:  leave null until the official address is confirmed.
+   - email:  official academy address (shown with a mailto link).
    - mapsUrl: paste the verified Google Maps share link of the academy.
              While null, the button opens a Google Maps search for the address.
    - ACADEMY links: set `to` when the page exists (null = not available yet).
 ------------------------------------------------------------------- */
 const CONTACT = {
-  email: null,
+  email: 'info@cursorcomputersacademy.in',
   phoneLabel: '+91 91379 31761',
   phoneHref: 'tel:+919137931761',
   hours: ['Mon – Sat: 9:00 AM – 9:00 PM', 'Sun: 9:00 AM – 1:00 PM'],
@@ -37,18 +37,6 @@ function GroupTitle({ children }) {
 }
 
 const linkCls = 'text-[15px] text-white/75 transition hover:text-white'
-
-function MapsPin() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z" fill="#EA4335" />
-      <path d="M12 2a7 7 0 0 0-5.600 2.800L12 11Z" fill="#4285F4" />
-      <path d="M5 9c0 1.400.4 2.800 1 4.100L12 11 6.400 4.800A7 7 0 0 0 5 9Z" fill="#FBBC04" />
-      <path d="M12 2a7 7 0 0 1 5.600 2.800L12 11Z" fill="#34A853" />
-      <circle cx="12" cy="9" r="2.600" fill="#fff" />
-    </svg>
-  )
-}
 
 function Waves() {
   return (
@@ -130,14 +118,15 @@ export default function Footer() {
               <li className="flex items-start gap-4"><ClockIcon size={22} className="shrink-0 text-gold-400" />
                 <span className="leading-relaxed">{CONTACT.hours.map((l) => <span key={l} className="block">{l}</span>)}</span></li>
               <li className="flex items-start gap-4"><PinIcon size={22} className="mt-0.5 shrink-0 text-gold-400" />
-                <address className="not-italic leading-relaxed">{CONTACT.address.map((l) => <span key={l} className="block">{l}</span>)}</address></li>
+                <div>
+                  <address className="not-italic leading-relaxed">{CONTACT.address.map((l) => <span key={l} className="block">{l}</span>)}</address>
+                  <a href={MAPS_HREF} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 font-semibold text-gold-400 transition hover:text-gold-400/80 hover:underline hover:underline-offset-4">
+                    View on Google Maps
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.500" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </div></li>
             </ul>
-            <a href={MAPS_HREF} target="_blank" rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2.5 rounded-xl border border-gold-500 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(229,173,34,0.15),0_6px_20px_rgba(0,0,0,0.25)] backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/10">
-              <MapsPin />View on Google Maps
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.500" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
           </div>
         </div>
 
