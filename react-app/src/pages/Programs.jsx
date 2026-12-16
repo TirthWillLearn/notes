@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Navigate, useParams } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { getSubject } from '../subjects.js'
 import CodeBlock from '../components/CodeBlock.jsx'
 import OutputPanel from '../components/OutputPanel.jsx'
@@ -8,6 +8,8 @@ import Breadcrumbs from '../components/Breadcrumbs.jsx'
 import ListSidebar from '../components/ListSidebar.jsx'
 import PrevNext from '../components/PrevNext.jsx'
 import { CloseIcon, ListIcon } from '../components/icons.jsx'
+import MatchBar from '../components/MatchBar.jsx'
+import { Highlight, wordsFrom } from '../components/Highlight.jsx'
 
 const LANG = { python: 'Python', mysql: 'SQL', java: 'Java', php: 'PHP', advjava: 'Java' }
 
@@ -15,6 +17,13 @@ export default function Programs() {
   const { slug, num } = useParams()
   const s = getSubject(slug)
   const [drawer, setDrawer] = useState(false)
+  const [params, setParams] = useSearchParams()
+  const words = useMemo(() => wordsFrom(params.get('q')), [params])
+  useEffect(() => {
+    if (!words.length) return
+    const t = setTimeout(() => document.querySelector('article mark.search-hit')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150)
+    return () => clearTimeout(t)
+  }, [num, slug, words])
   if (!s) return <Navigate to="/" replace />
   const list = s.programs
   const idx = num ? list.findIndex((p) => String(p.num) === num) : 0
@@ -41,16 +50,17 @@ export default function Programs() {
           </aside>
 
           <article className="min-w-0 rounded-xl border border-line bg-white p-5 shadow-card sm:p-8">
+            <MatchBar words={words} onClear={() => setParams({}, { replace: true })} />
             <span className="inline-block rounded-full bg-gold-100 px-3 py-1 text-xs font-bold text-brand-900">Program {p.num} of {list.length}</span>
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{p.title}</h1>
+            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl"><Highlight text={p.title} words={words} /></h1>
             {p.question && (
               <div className="mt-5 rounded-lg border border-brand-100 border-l-4 border-l-gold-500 bg-brand-50 px-4 py-3.5">
                 <div className="text-xs font-bold uppercase tracking-wider text-muted">Problem</div>
-                <p className="mt-1 leading-relaxed text-slate-700">{p.question}</p>
+                <p className="mt-1 leading-relaxed text-slate-700"><Highlight text={p.question} words={words} /></p>
               </div>
             )}
             <h2 className="mt-7 text-lg font-bold text-ink">Solution</h2>
-            <CodeBlock key={`${slug}-${p.num}`} code={p.solution} lang={LANG[slug]} />
+            <CodeBlock key={`${slug}-${p.num}`} code={p.solution} lang={LANG[slug]} words={words} />
             <OutputPanel output={p.output} />
             <PrevNext kind="program" prev={idx > 0 ? link(list[idx - 1]) : null} next={idx < list.length - 1 ? link(list[idx + 1]) : null} />
           </article>
