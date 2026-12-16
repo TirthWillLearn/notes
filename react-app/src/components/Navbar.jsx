@@ -1,46 +1,90 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { subjects } from '../subjects.js'
+import Logo from './Logo.jsx'
+import SubjectIcon from './SubjectIcon.jsx'
+import SearchModal from './SearchModal.jsx'
+import { ChevronDown, ChevronRight, CloseIcon, MenuIcon, SearchIcon } from './icons.jsx'
 
-const linkCls = 'block w-full sm:w-auto text-left px-[18px] py-3 text-sm font-semibold text-gray-700 hover:text-indigo-600 hover:bg-[#f0f5ff] transition cursor-pointer max-sm:border-b max-sm:border-gray-200'
+const RESERVED = ['notes', 'programs', 'quiz']
+const tab = (active) => `rounded-lg px-3.5 py-2 text-[15px] font-semibold transition ${active ? 'bg-brand-50 text-brand-600' : 'text-ink hover:bg-brand-50 hover:text-brand-600'}`
+
+function SubjectsDropdown({ active }) {
+  const [open, setOpen] = useState(false)
+  const wrap = useRef(null)
+  const { pathname } = useLocation()
+  useEffect(() => { setOpen(false) }, [pathname])
+  return (
+    <div ref={wrap} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => { if (!wrap.current.contains(e.relatedTarget)) setOpen(false) }}
+      onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false) }}>
+      <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} className={`${tab(active)} inline-flex items-center gap-1`}>
+        Subjects <ChevronDown size={16} className={`transition ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div role="menu" className="absolute left-0 top-full z-50 w-60 pt-2">
+          <div className="overflow-hidden rounded-xl border border-line bg-white p-1.5 shadow-pop">
+            {subjects.map((s) => (
+              <Link key={s.slug} role="menuitem" to={`/${s.slug}`} className="group flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium text-ink transition hover:bg-brand-50 hover:text-brand-700">
+                <SubjectIcon subject={s} size={30} />
+                <span className="flex-1">{s.name}</span>
+                <ChevronRight size={16} className="text-muted group-hover:text-gold-500" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false)
-  const [openDrop, setOpenDrop] = useState(null)
+  const [mobile, setMobile] = useState(false)
+  const [searching, setSearching] = useState(false)
   const { pathname } = useLocation()
-  const close = () => { setOpen(false); setOpenDrop(null) }
+  const first = pathname.split('/')[1]
+  const subjectActive = subjects.some((s) => s.slug === first)
+
+  useEffect(() => { setMobile(false) }, [pathname])
+  useEffect(() => {
+    const h = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearching(true) } }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [])
 
   return (
-    <nav className="sticky top-0 z-[1000] bg-white border-b border-gray-200 shadow-sm">
-      <div className="relative mx-auto flex max-w-[1000px] items-center px-[15px]">
-        <div className={`${open ? 'flex' : 'hidden'} sm:flex max-sm:absolute max-sm:top-full max-sm:left-0 max-sm:w-full max-sm:flex-col max-sm:bg-white max-sm:shadow-lg max-sm:z-[1002] flex-1 items-center`}>
-          <Link to="/" onClick={close} className={`${linkCls} ${pathname === '/' ? 'text-indigo-600 bg-[#f0f5ff]' : ''}`}>Home</Link>
-          {subjects.map((s) => {
-            const active = pathname.startsWith('/' + s.slug)
-            const isOpen = openDrop === s.slug
-            return (
-              <div key={s.slug} className="group relative max-sm:w-full">
-                <button
-                  type="button"
-                  onClick={() => setOpenDrop(isOpen ? null : s.slug)}
-                  className={`${linkCls} ${active ? 'text-indigo-600 bg-[#f0f5ff]' : ''}`}
-                >
-                  {s.nav} &#9662;
-                </button>
-                <div className={`${isOpen ? 'block' : 'hidden'} sm:hidden sm:group-hover:block sm:absolute sm:top-full sm:left-0 sm:min-w-40 sm:rounded-b-lg sm:border sm:border-gray-200 bg-white sm:shadow-lg z-[1001]`}>
-                  {['theory', 'programs', 'quiz'].map((p) => (
-                    <NavLink key={p} to={`/${s.slug}/${p}`} onClick={close}
-                      className="block border-b border-gray-100 px-[18px] py-[11px] text-sm text-gray-700 hover:bg-[#f0f5ff] hover:text-indigo-600 max-sm:pl-9 capitalize">
-                      {p}
-                    </NavLink>
-                  ))}
-                </div>
-              </div>
-            )
-          })}
+    <>
+      <header className="sticky top-0 z-[1000] border-b border-line bg-white/95 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-4 px-4 sm:px-6">
+          <Logo />
+          <span className="mx-2 hidden h-9 w-px bg-line lg:block" />
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+            <NavLink to="/" end className={({ isActive }) => tab(isActive)}>Home</NavLink>
+            <SubjectsDropdown active={subjectActive} />
+            {RESERVED.map((r) => <NavLink key={r} to={`/${r}`} className={({ isActive }) => tab(isActive)}>{r[0].toUpperCase() + r.slice(1)}</NavLink>)}
+          </nav>
+          <div className="ml-auto flex items-center gap-2">
+            <button type="button" onClick={() => setSearching(true)} className="hidden h-10 w-72 items-center gap-2.5 rounded-xl border border-line bg-white px-3 text-sm text-muted transition hover:border-brand-200 hover:shadow-card md:flex xl:w-80">
+              <SearchIcon size={18} /><span className="flex-1 text-left">Search topics, programs, quizzes...</span>
+              <kbd className="rounded border border-line bg-slate-50 px-1.5 py-0.5 text-[11px]">⌘ K</kbd>
+            </button>
+            <button type="button" aria-label="Search" onClick={() => setSearching(true)} className="grid size-10 place-items-center rounded-lg text-ink hover:bg-brand-50 md:hidden"><SearchIcon /></button>
+            <button type="button" aria-label="Menu" aria-expanded={mobile} onClick={() => setMobile(!mobile)} className="grid size-10 place-items-center rounded-lg text-ink hover:bg-brand-50 lg:hidden">{mobile ? <CloseIcon /> : <MenuIcon />}</button>
+          </div>
         </div>
-        <button type="button" aria-label="Menu" onClick={() => setOpen(!open)} className="ml-auto p-3 text-[22px] text-gray-700 sm:hidden">&#9776;</button>
-      </div>
-    </nav>
+        {mobile && (
+          <nav className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-line bg-white px-4 pb-4 pt-2 lg:hidden" aria-label="Mobile">
+            {[['/', 'Home'], ['/notes', 'Notes'], ['/programs', 'Programs'], ['/quiz', 'Quiz']].map(([to, l]) => (
+              <Link key={to} to={to} className="block rounded-lg px-3 py-3 font-semibold text-ink hover:bg-brand-50">{l}</Link>
+            ))}
+            <div className="mt-2 px-3 pb-1 text-xs font-bold uppercase tracking-wider text-muted">Subjects</div>
+            {subjects.map((s) => (
+              <Link key={s.slug} to={`/${s.slug}`} className="flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium text-ink hover:bg-brand-50"><SubjectIcon subject={s} size={30} />{s.name}</Link>
+            ))}
+          </nav>
+        )}
+      </header>
+      {searching && <SearchModal onClose={() => setSearching(false)} />}
+    </>
   )
 }

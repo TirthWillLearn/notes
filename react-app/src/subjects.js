@@ -17,11 +17,11 @@ import advjava_programs from './data/advjava/programs.json'
 import advjava_quiz from './data/advjava/quiz.json'
 
 export const subjects = [
-  { slug: 'python', nav: 'Python', card: 'Python Programming', subtitle: 'Python Programming', name: 'Python', theory: python_theory, programs: python_programs, quiz: python_quiz },
-  { slug: 'mysql', nav: 'MySQL', card: 'MySQL Database', subtitle: 'MySQL Database', name: 'MySQL', theory: mysql_theory, programs: mysql_programs, quiz: mysql_quiz },
-  { slug: 'java', nav: 'Java', card: 'Core Java', subtitle: 'Core Java Programming', name: 'Core Java', theory: java_theory, programs: java_programs, quiz: java_quiz },
-  { slug: 'php', nav: 'PHP', card: 'PHP Programming', subtitle: 'PHP Programming', name: 'PHP', theory: php_theory, programs: php_programs, quiz: php_quiz },
-  { slug: 'advjava', nav: 'Advanced Java', card: 'Advanced Java', subtitle: 'Advanced Java Programming', name: 'Advanced Java', theory: advjava_theory, programs: advjava_programs, quiz: advjava_quiz },
+  { slug: 'python', nav: 'Python', card: 'Python Programming', subtitle: 'Python Programming', name: 'Python', short: 'Py', description: 'Learn Python from basics to advanced with theory, programs and quizzes.', theory: python_theory, programs: python_programs, quiz: python_quiz },
+  { slug: 'mysql', nav: 'MySQL', card: 'MySQL Database', subtitle: 'MySQL Database', name: 'MySQL', short: 'My', description: 'Master relational databases, SQL queries, joins and database design.', theory: mysql_theory, programs: mysql_programs, quiz: mysql_quiz },
+  { slug: 'java', nav: 'Java', card: 'Core Java', subtitle: 'Core Java Programming', name: 'Core Java', short: 'J', description: 'Object-oriented programming, collections, exceptions and core Java concepts.', theory: java_theory, programs: java_programs, quiz: java_quiz },
+  { slug: 'php', nav: 'PHP', card: 'PHP Programming', subtitle: 'PHP Programming', name: 'PHP', short: 'php', description: 'Server-side scripting, forms, sessions and working with databases in PHP.', theory: php_theory, programs: php_programs, quiz: php_quiz },
+  { slug: 'advjava', nav: 'Advanced Java', card: 'Advanced Java', subtitle: 'Advanced Java Programming', name: 'Advanced Java', short: 'AJ', description: 'JDBC, Servlets, JSP, networking, multithreading and Swing.', theory: advjava_theory, programs: advjava_programs, quiz: advjava_quiz },
 ]
 
 export const getSubject = (slug) => subjects.find((s) => s.slug === slug)

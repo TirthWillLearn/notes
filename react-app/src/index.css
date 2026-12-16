@@ -1,36 +1,61 @@
 @import "tailwindcss";
 
-html, body { margin: 0; padding: 0; }
+/* ===== Design tokens: Cursor Computers Academy blue + gold ===== */
+@theme {
+  --font-sans: Inter, "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --color-brand-50: #f3f8ff;
+  --color-brand-100: #e6f0fd;
+  --color-brand-200: #cfe2fa;
+  --color-brand-400: #5aa5f0;
+  --color-brand-500: #2589e8;
+  --color-brand-600: #1769c2;
+  --color-brand-700: #124a91;
+  --color-brand-900: #0b2a54;
+  --color-gold-100: #fdf3d6;
+  --color-gold-400: #f2c75c;
+  --color-gold-500: #e5ad22;
+  --color-ink: #172033;
+  --color-muted: #64748b;
+  --color-line: #e3eaf3;
+  --shadow-card: 0 1px 2px rgba(23, 32, 51, 0.04), 0 4px 14px rgba(23, 32, 51, 0.05);
+  --shadow-pop: 0 12px 32px rgba(18, 74, 145, 0.14);
+}
 
-/* Styles for the theory content (HTML migrated from the original pages) */
-.theory-content h1 { margin: 0; font-size: 30px; line-height: 1.2; color: #202532; }
-.theory-content h2 { font-size: 22px; margin: 32px 0 10px; color: #252a34; font-weight: 700; }
-.theory-content h3 { font-size: 19px; margin: 24px 0 8px; color: #252a34; font-weight: 700; }
-.theory-content p { font-size: 16px; line-height: 1.7; color: #3f4652; margin: 12px 0; }
-.theory-content strong { color: #303744; }
-.theory-content .subtitle { margin-top: 10px; color: #687386; font-size: 16px; line-height: 1.6; }
-.theory-content .divider { height: 1px; background: #e5e8ee; margin: 28px 0; }
-.theory-content ul, .theory-content ol, .theory-content .topic-list { padding-left: 22px; color: #3f4652; font-size: 16px; line-height: 1.8; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; border-radius: 6px; }
+
+/* ===== Theory content (HTML migrated from the original pages) ===== */
+.theory-content h1 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; color: var(--color-ink); }
+.theory-content h2 { font-size: 21px; margin: 34px 0 10px; font-weight: 700; color: var(--color-ink); letter-spacing: -0.01em; scroll-margin-top: 90px; }
+.theory-content h3 { font-size: 17px; margin: 24px 0 8px; font-weight: 700; color: var(--color-ink); }
+.theory-content p { font-size: 16px; line-height: 1.75; color: #334155; margin: 12px 0; }
+.theory-content strong { color: var(--color-ink); }
+.theory-content .subtitle { margin-top: 10px; color: var(--color-muted); font-size: 16px; line-height: 1.65; }
+.theory-content .divider { height: 1px; background: var(--color-line); margin: 24px 0 8px; }
+.theory-content ul, .theory-content ol, .theory-content .topic-list { padding-left: 22px; color: #334155; font-size: 16px; line-height: 1.8; margin: 10px 0; }
 .theory-content ul { list-style: disc; }
 .theory-content ol { list-style: decimal; }
-.theory-content li { margin-bottom: 2px; }
-.theory-content .output-title { margin-top: 25px; font-size: 14px; font-weight: 600; color: #687386; }
-.theory-content .output { margin-top: 8px; background: #f8f9fb; border: 1px solid #e2e6ed; border-radius: 8px; padding: 14px 18px; font-family: Consolas, monospace; font-size: 14px; color: #303744; line-height: 1.7; white-space: pre-wrap; overflow-x: auto; }
-.theory-content .info { margin-top: 25px; padding: 17px 20px; background: #f3f4ff; border-left: 4px solid #6366f1; border-radius: 6px; color: #454a65; line-height: 1.6; font-size: 15px; }
-.theory-content code { font-family: Consolas, monospace; background: #f1f3f8; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+.theory-content li { margin-bottom: 3px; }
+.theory-content li::marker { color: var(--color-gold-500); }
+.theory-content code { font-family: var(--font-mono); background: var(--color-brand-50); color: var(--color-brand-700); padding: 1px 6px; border-radius: 5px; font-size: 0.9em; border: 1px solid var(--color-brand-100); }
+.theory-content .output-title { margin-top: 22px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--color-muted); }
+.theory-content .output { margin-top: 6px; background: #f8fafc; border: 1px solid var(--color-line); border-left: 3px solid var(--color-brand-500); border-radius: 8px; padding: 14px 18px; font-family: var(--font-mono); font-size: 14px; color: var(--color-ink); line-height: 1.7; white-space: pre-wrap; overflow-x: auto; }
+.theory-content .info { margin-top: 24px; padding: 15px 18px; background: var(--color-brand-50); border: 1px solid var(--color-brand-100); border-left: 4px solid var(--color-gold-500); border-radius: 8px; color: #334155; line-height: 1.65; font-size: 15px; }
 .theory-content table { border-collapse: collapse; max-width: 100%; display: block; overflow-x: auto; margin: 14px 0; }
-.theory-content th, .theory-content td { border: 1px solid #e2e6ed; padding: 8px 12px; text-align: left; font-size: 14px; color: #303744; }
-.theory-content th { background: #f3f4f8; }
+.theory-content th, .theory-content td { border: 1px solid var(--color-line); padding: 8px 12px; text-align: left; font-size: 14px; }
+.theory-content th { background: var(--color-brand-50); }
 
-/* SQL result tables inside theory outputs */
+/* SQL result tables */
 .theory-content .output:has(table.sql-result) { background: transparent; padding: 0; border: 0; overflow-x: auto; }
-.theory-content table.sql-result { display: table; width: 100%; margin: 0; border-collapse: collapse; font-family: Consolas, monospace; font-size: 14px; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-.theory-content table.sql-result th { text-align: left; padding: 10px 14px; background: #1f2937; color: #fff; font-weight: bold; border: 0; }
-.theory-content table.sql-result td { padding: 9px 14px; color: #222; border: 0; border-bottom: 1px solid #eee; }
+.theory-content table.sql-result { display: table; width: 100%; margin: 0; border-collapse: collapse; font-family: var(--font-mono); font-size: 14px; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-card); }
+.theory-content table.sql-result th { text-align: left; padding: 10px 14px; background: var(--color-brand-700); color: #fff; font-weight: 700; border: 0; }
+.theory-content table.sql-result td { padding: 9px 14px; color: #222; border: 0; border-bottom: 1px solid #eef2f7; }
 .theory-content table.sql-result tr:last-child td { border-bottom: none; }
-.theory-content table.sql-result tr.alt { background: #f9fafb; }
+.theory-content table.sql-result tr.alt { background: #f8fafc; }
 @media (max-width: 600px) {
   .theory-content table.sql-result { font-size: 12px; }
   .theory-content table.sql-result th, .theory-content table.sql-result td { padding: 7px 10px; white-space: nowrap; }
 }
-@media (min-width: 700px) { .theory-content h1 { font-size: 36px; } .theory-content h2 { font-size: 24px; } .theory-content p { font-size: 17px; line-height: 1.8; } }
+@media (min-width: 768px) { .theory-content h1 { font-size: 34px; } .theory-content h2 { font-size: 23px; } .theory-content p { font-size: 16.5px; } }

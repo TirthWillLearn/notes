@@ -1,50 +1,61 @@
 import { useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
-import Footer from '../components/Footer.jsx'
-import SqlTable from '../components/SqlTable.jsx'
 import { getSubject } from '../subjects.js'
+import CodeBlock from '../components/CodeBlock.jsx'
+import OutputPanel from '../components/OutputPanel.jsx'
+import SubjectHeader from '../components/SubjectHeader.jsx'
+import Breadcrumbs from '../components/Breadcrumbs.jsx'
+import ListSidebar from '../components/ListSidebar.jsx'
+import PrevNext from '../components/PrevNext.jsx'
+import { CloseIcon, ListIcon } from '../components/icons.jsx'
 
-function Program({ p, open, toggle }) {
-  return (
-    <div className="mb-3 overflow-hidden rounded-[10px] bg-white shadow-md">
-      <button type="button" onClick={toggle} className="flex w-full items-center justify-between bg-white px-4 py-4 sm:px-5 sm:py-[18px] text-left text-[15px] sm:text-base font-bold transition hover:bg-[#f0f5ff]">
-        <span>{p.num}. {p.title}</span>
-        <span className={`text-lg transition-transform ${open ? 'rotate-180' : ''}`}>&#9660;</span>
-      </button>
-      {open && (
-        <div className="border-t border-[#eee] px-4 pb-[18px] sm:px-5 sm:pb-5">
-          {p.question && <div className="mb-[15px] mt-[18px] leading-relaxed"><strong className="text-gray-700">Question: </strong>{p.question}</div>}
-          <strong className="mb-2 mt-[18px] block">Solution:</strong>
-          <pre className="overflow-x-auto rounded-lg bg-[#1e1e1e] p-[18px] font-mono text-[13px] sm:text-sm leading-relaxed text-[#f8f8f2]">{p.solution}</pre>
-          <div className="mt-[15px]">
-            <strong>Output:</strong>
-            {p.output.type === 'table'
-              ? <div className="mt-2"><SqlTable headers={p.output.headers} rows={p.output.rows} /></div>
-              : <div className="mt-2 whitespace-pre-wrap rounded-lg bg-gray-100 p-3.5 font-mono leading-normal">{p.output.text}</div>}
-          </div>
-        </div>
-      )}
-    </div>
-  )
-}
+const LANG = { python: 'Python', mysql: 'SQL', java: 'Java', php: 'PHP', advjava: 'Java' }
 
 export default function Programs() {
-  const s = getSubject(useParams().slug)
-  const [openSet, setOpenSet] = useState(() => new Set())
-  const flip = (n) => setOpenSet((o) => { const x = new Set(o); x.has(n) ? x.delete(n) : x.add(n); return x })
+  const { slug, num } = useParams()
+  const s = getSubject(slug)
+  const [drawer, setDrawer] = useState(false)
   if (!s) return <Navigate to="/" replace />
+  const list = s.programs
+  const idx = num ? list.findIndex((p) => String(p.num) === num) : 0
+  if (idx < 0) return <Navigate to={`/${slug}/programs`} replace />
+  const p = list[idx]
+  const link = (x) => ({ to: `/${slug}/programs/${x.num}`, label: `${x.num}. ${x.title}` })
+  const items = list.map((x) => ({ key: x.num, label: x.title, to: `/${slug}/programs/${x.num}`, active: x.num === p.num }))
+
   return (
     <>
-      <main className="mx-auto mt-[35px] max-w-[950px] px-[15px]">
-        <div className="mb-[30px] text-center">
-          <h2 className="text-[21px] sm:text-[25px] font-bold text-gray-800">{s.programs.length} {s.name} Programs with Solutions</h2>
-          <p className="mt-2 text-gray-500">Click on any program to view the question, solution and output.</p>
+      <SubjectHeader subject={s} />
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
+        <div className="flex items-center justify-between">
+          <Breadcrumbs items={[{ label: s.name, to: `/${slug}` }, { label: 'Programs', to: `/${slug}/programs` }, { label: `Program ${p.num}` }]} />
+          <button type="button" onClick={() => setDrawer(true)} className="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-1.5 text-sm font-semibold text-brand-700 lg:hidden"><ListIcon size={16} />Programs</button>
         </div>
-        {s.programs.map((p) => (
-          <Program key={s.slug + p.num} p={p} open={openSet.has(p.num)} toggle={() => flip(p.num)} />
-        ))}
-      </main>
-      <Footer />
+        <div className="grid items-start gap-6 pb-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+          {drawer && <div className="fixed inset-0 z-[1500] bg-ink/40 lg:hidden" onClick={() => setDrawer(false)} />}
+          <aside className={`${drawer ? 'fixed inset-y-0 left-0 z-[1600] w-[310px] bg-white p-3 shadow-pop' : 'hidden'} lg:sticky lg:top-20 lg:z-0 lg:block lg:max-h-[calc(100vh-6rem)] lg:w-auto lg:bg-transparent lg:p-0 lg:shadow-none`}>
+            {drawer && <button type="button" onClick={() => setDrawer(false)} aria-label="Close programs" className="mb-2 ml-auto grid size-9 place-items-center rounded-lg hover:bg-brand-50 lg:hidden"><CloseIcon /></button>}
+            <div className={drawer ? 'max-h-[calc(100vh-5rem)] overflow-y-auto' : 'max-h-[inherit] overflow-y-auto'}>
+              <ListSidebar title={`${s.name} Programs`} subtitle={`${list.length} programs`} items={items} onNavigate={() => setDrawer(false)} />
+            </div>
+          </aside>
+
+          <article className="min-w-0 rounded-xl border border-line bg-white p-5 shadow-card sm:p-8">
+            <span className="inline-block rounded-full bg-gold-100 px-3 py-1 text-xs font-bold text-brand-900">Program {p.num} of {list.length}</span>
+            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{p.title}</h1>
+            {p.question && (
+              <div className="mt-5 rounded-lg border border-brand-100 border-l-4 border-l-gold-500 bg-brand-50 px-4 py-3.5">
+                <div className="text-xs font-bold uppercase tracking-wider text-muted">Problem</div>
+                <p className="mt-1 leading-relaxed text-slate-700">{p.question}</p>
+              </div>
+            )}
+            <h2 className="mt-7 text-lg font-bold text-ink">Solution</h2>
+            <CodeBlock key={`${slug}-${p.num}`} code={p.solution} lang={LANG[slug]} />
+            <OutputPanel output={p.output} />
+            <PrevNext kind="program" prev={idx > 0 ? link(list[idx - 1]) : null} next={idx < list.length - 1 ? link(list[idx + 1]) : null} />
+          </article>
+        </div>
+      </div>
     </>
   )
 }

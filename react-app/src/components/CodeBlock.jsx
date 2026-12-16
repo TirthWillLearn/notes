@@ -1,22 +1,36 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { highlight } from '../highlight.js'
+import { CheckIcon, CopyIcon } from './icons.jsx'
+
+const COLORS = { keyword: '#7db8ff', string: '#f2c75c', number: '#ffb86b', comment: '#6b7a90', function: '#8fd3c8', variable: '#cfe2fa' }
 
 export default function CodeBlock({ code, lang }) {
   const [copied, setCopied] = useState(false)
+  const lines = useMemo(() => highlight(code, lang), [code, lang])
   const copy = async () => {
-    try { await navigator.clipboard.writeText(code) } catch { /* clipboard blocked */ }
+    try { await navigator.clipboard.writeText(code) } catch { /* clipboard unavailable */ }
     setCopied(true)
     setTimeout(() => setCopied(false), 1500)
   }
   return (
-    <div className="mt-5">
-      <div className="flex items-center justify-between rounded-t-[9px] bg-[#171b24] px-[15px] py-[10px] text-[13px] text-[#aeb6c5]">
-        <span>{lang}</span>
-        <button type="button" onClick={copy} className="rounded-md bg-[#292f3c] px-[11px] py-1.5 text-xs text-[#dce1ea] transition hover:bg-[#3a4252]">
-          {copied ? 'Copied!' : 'Copy'}
+    <div className="my-5 overflow-hidden rounded-xl border border-[#1b2a44] bg-[#0f1b2e] shadow-card">
+      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 text-xs text-[#9db0cc]">
+        <span className="font-semibold tracking-wide">{lang}</span>
+        <button type="button" onClick={copy} className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1 font-medium text-[#dbe6f7] transition hover:bg-white/20">
+          {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}{copied ? 'Copied' : 'Copy'}
         </button>
       </div>
-      <div className="overflow-x-auto rounded-b-[9px] bg-[#1e2430] p-[15px] sm:p-5 shadow-[0_8px_20px_rgba(20,25,35,0.12)]">
-        <pre className="m-0 whitespace-pre font-mono text-[13px] sm:text-[15px] leading-[1.7] text-[#e6eaf0]">{code}</pre>
+      <div className="overflow-x-auto py-3.5">
+        <pre className="m-0 min-w-max font-mono text-[13px] leading-[1.75] text-[#e6edf8] sm:text-sm">
+          {lines.map((ln, i) => (
+            <div key={i} className="flex px-4">
+              <span className="mr-4 w-6 shrink-0 select-none text-right text-[#51627f]">{i + 1}</span>
+              <code className="whitespace-pre !border-0 !bg-transparent !p-0 !text-inherit">
+                {ln.length ? ln.map((tk, j) => <span key={j} style={tk.c ? { color: COLORS[tk.c], fontStyle: tk.c === 'comment' ? 'italic' : undefined } : undefined}>{tk.t}</span>) : ' '}
+              </code>
+            </div>
+          ))}
+        </pre>
       </div>
     </div>
   )
