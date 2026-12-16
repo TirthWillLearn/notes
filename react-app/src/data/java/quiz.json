@@ -8,7 +8,8 @@
       "void main(String args)"
     ],
     "answer": 1,
-    "explanation": "The JVM looks for exactly this signature. public lets the JVM call it, static means no object is needed, void means it returns nothing, and String[] args receives command-line arguments."
+    "explanation": "The JVM looks for exactly this signature. public lets the JVM call it, static means no object is needed, void means it returns nothing, and String[] args receives command-line arguments.",
+    "level": "medium"
   },
   {
     "question": "Which data type is used to store a single character in Java?",
@@ -19,7 +20,8 @@
       "letter"
     ],
     "answer": 1,
-    "explanation": "char holds a single character written in single quotes, such as 'A'. String is a class for text, and Character is the wrapper class for char."
+    "explanation": "char holds a single character written in single quotes, such as 'A'. String is a class for text, and Character is the wrapper class for char.",
+    "level": "easy"
   },
   {
     "question": "What is the size of an int data type in Java?",
@@ -30,7 +32,8 @@
       "Depends on the platform"
     ],
     "answer": 1,
-    "explanation": "An int is always 4 bytes (32 bits) in Java on every platform, which holds values from about -2.1 billion to 2.1 billion."
+    "explanation": "An int is always 4 bytes (32 bits) in Java on every platform, which holds values from about -2.1 billion to 2.1 billion.",
+    "level": "medium"
   },
   {
     "question": "Which keyword is used to declare a constant variable in Java?",
@@ -41,7 +44,8 @@
       "constant"
     ],
     "answer": 1,
-    "explanation": "final means the variable can be assigned only once and cannot be changed afterwards. const is a reserved word in Java but is not used."
+    "explanation": "final means the variable can be assigned only once and cannot be changed afterwards. const is a reserved word in Java but is not used.",
+    "level": "easy"
   },
   {
     "question": "What is the default value of a boolean variable in Java?",
@@ -52,7 +56,8 @@
       "null"
     ],
     "answer": 1,
-    "explanation": "Fields of type boolean start as false by default (numbers start at 0 and objects at null). Local variables get no default value at all."
+    "explanation": "Fields of type boolean start as false by default (numbers start at 0 and objects at null). Local variables get no default value at all.",
+    "level": "medium"
   },
   {
     "question": "Which operator is used to compare two values for equality in Java?",
@@ -63,7 +68,8 @@
       "!="
     ],
     "answer": 1,
-    "explanation": "== compares two values for equality. A single = assigns a value, and != checks that values are not equal. For the contents of Strings, use equals()."
+    "explanation": "== compares two values for equality. A single = assigns a value, and != checks that values are not equal. For the contents of Strings, use equals().",
+    "level": "easy"
   },
   {
     "question": "What is the output of: System.out.println(10 % 3);?",
@@ -74,7 +80,8 @@
       "3.33"
     ],
     "answer": 1,
-    "explanation": "% gives the remainder of a division. 10 divided by 3 is 3 with 1 left over, so the result is 1."
+    "explanation": "% gives the remainder of a division. 10 divided by 3 is 3 with 1 left over, so the result is 1.",
+    "level": "medium"
   },
   {
     "question": "Which control statement is used for multi-way branching in Java?",
@@ -85,7 +92,8 @@
       "do-while"
     ],
     "answer": 1,
-    "explanation": "switch chooses one branch out of many by the value of an expression, with a case for each value."
+    "explanation": "switch chooses one branch out of many by the value of an expression, with a case for each value.",
+    "level": "easy"
   },
   {
     "question": "What is the correct syntax of a for loop in Java?",
@@ -96,7 +104,8 @@
       "foreach (int i = 0; i < 10)"
     ],
     "answer": 0,
-    "explanation": "A Java for loop has three parts in round brackets: initialization, condition and update, written as for (int i = 0; i < 10; i++). The range() form is Python."
+    "explanation": "A Java for loop has three parts in round brackets: initialization, condition and update, written as for (int i = 0; i < 10; i++). The range() form is Python.",
+    "level": "easy"
   },
   {
     "question": "Which loop guarantees at least one execution of its body?",
@@ -107,7 +116,8 @@
       "enhanced for loop"
     ],
     "answer": 2,
-    "explanation": "A do-while loop checks its condition after running the body, so the body always runs at least once."
+    "explanation": "A do-while loop checks its condition after running the body, so the body always runs at least once.",
+    "level": "medium"
   },
   {
     "question": "How do you declare an array of integers in Java?",
@@ -118,7 +128,8 @@
       "int[] arr = int[5];"
     ],
     "answer": 0,
-    "explanation": "int arr[] = new int[5]; creates an array that holds 5 integers. int[] arr = new int[5]; is the same thing. The other options are not valid Java syntax."
+    "explanation": "int arr[] = new int[5]; creates an array that holds 5 integers. int[] arr = new int[5]; is the same thing. The other options are not valid Java syntax.",
+    "level": "medium"
   },
   {
     "question": "What is the index of the first element in a Java array?",
@@ -129,7 +140,8 @@
       "Depends on the array"
     ],
     "answer": 1,
-    "explanation": "Java arrays are zero-based, so the first element is at index 0 and the last one is at length - 1."
+    "explanation": "Java arrays are zero-based, so the first element is at index 0 and the last one is at length - 1.",
+    "level": "easy"
   },
   {
     "question": "Which method is used to find the length of a String in Java?",
@@ -140,7 +152,8 @@
       "count()"
     ],
     "answer": 1,
-    "explanation": "String objects use the length() method. Arrays use the length field without brackets, and collections use size()."
+    "explanation": "String objects use the length() method. Arrays use the length field without brackets, and collections use size().",
+    "level": "easy"
   },
   {
     "question": "What does the method charAt(0) return for the string \"Java\"?",
@@ -151,7 +164,8 @@
       "Java"
     ],
     "answer": 0,
-    "explanation": "charAt(0) returns the character at index 0, which is 'J' for \"Java\". Index 1 would give 'a'."
+    "explanation": "charAt(0) returns the character at index 0, which is 'J' for \"Java\". Index 1 would give 'a'.",
+    "level": "medium"
   },
   {
     "question": "What is a method in Java?",
@@ -162,7 +176,8 @@
       "A keyword used for loops"
     ],
     "answer": 1,
-    "explanation": "A method is a named block of code that performs a task. It can take parameters, return a value, and be reused by calling it."
+    "explanation": "A method is a named block of code that performs a task. It can take parameters, return a value, and be reused by calling it.",
+    "level": "medium"
   },
   {
     "question": "Which keyword is used to create an object in Java?",
@@ -173,7 +188,8 @@
       "create"
     ],
     "answer": 2,
-    "explanation": "new creates an object in memory and calls the constructor, for example Student s = new Student();"
+    "explanation": "new creates an object in memory and calls the constructor, for example Student s = new Student();",
+    "level": "easy"
   },
   {
     "question": "What is a constructor in Java?",
@@ -184,7 +200,8 @@
       "A method used to destroy objects"
     ],
     "answer": 1,
-    "explanation": "A constructor has the same name as its class and no return type. It runs automatically when an object is created with new and sets up the object's initial state."
+    "explanation": "A constructor has the same name as its class and no return type. It runs automatically when an object is created with new and sets up the object's initial state.",
+    "level": "medium"
   },
   {
     "question": "Which keyword is used for inheritance in Java?",
@@ -195,7 +212,8 @@
       "super"
     ],
     "answer": 2,
-    "explanation": "extends makes a class inherit from another class, as in class Dog extends Animal. implements is used for interfaces, and super refers to the parent class."
+    "explanation": "extends makes a class inherit from another class, as in class Dog extends Animal. implements is used for interfaces, and super refers to the parent class.",
+    "level": "medium"
   },
   {
     "question": "What is polymorphism in Java?",
@@ -206,7 +224,8 @@
       "Using multiple constructors"
     ],
     "answer": 1,
-    "explanation": "Polymorphism means one name or reference can behave in many forms, for example a parent-class reference calling an overridden method runs the child's version."
+    "explanation": "Polymorphism means one name or reference can behave in many forms, for example a parent-class reference calling an overridden method runs the child's version.",
+    "level": "hard"
   },
   {
     "question": "Which access modifier makes a member accessible only within the same class?",
@@ -217,7 +236,8 @@
       "private"
     ],
     "answer": 3,
-    "explanation": "private members can be used only inside their own class. Default members are visible in the same package, protected adds subclasses, and public means everywhere."
+    "explanation": "private members can be used only inside their own class. Default members are visible in the same package, protected adds subclasses, and public means everywhere.",
+    "level": "medium"
   },
   {
     "question": "Which keyword is used to handle exceptions in Java?",
@@ -228,7 +248,8 @@
       "All of the above"
     ],
     "answer": 3,
-    "explanation": "try holds code that may fail, catch handles the exception, and throw raises one. All three are part of exception handling, together with finally and throws."
+    "explanation": "try holds code that may fail, catch handles the exception, and throw raises one. All three are part of exception handling, together with finally and throws.",
+    "level": "hard"
   },
   {
     "question": "What is an interface in Java?",
@@ -239,7 +260,8 @@
       "A package in Java"
     ],
     "answer": 1,
-    "explanation": "An interface is a contract of abstract methods. A class that implements it must provide those methods, and a class can implement many interfaces."
+    "explanation": "An interface is a contract of abstract methods. A class that implements it must provide those methods, and a class can implement many interfaces.",
+    "level": "hard"
   },
   {
     "question": "Which keyword is used to declare an abstract class?",
@@ -250,7 +272,8 @@
       "static"
     ],
     "answer": 1,
-    "explanation": "abstract marks a class that cannot be instantiated directly and may contain abstract methods. virtual is a C++ and C# keyword, not Java."
+    "explanation": "abstract marks a class that cannot be instantiated directly and may contain abstract methods. virtual is a C++ and C# keyword, not Java.",
+    "level": "hard"
   },
   {
     "question": "Which collection class in Java stores elements as key-value pairs?",
@@ -261,7 +284,8 @@
       "LinkedList"
     ],
     "answer": 2,
-    "explanation": "HashMap stores data as key-value pairs. ArrayList and LinkedList store ordered lists of items, and HashSet stores unique values."
+    "explanation": "HashMap stores data as key-value pairs. ArrayList and LinkedList store ordered lists of items, and HashSet stores unique values.",
+    "level": "hard"
   },
   {
     "question": "What is the parent class of all classes in Java?",
@@ -272,6 +296,7 @@
       "System"
     ],
     "answer": 1,
-    "explanation": "java.lang.Object is the root of the class hierarchy. Every class extends it directly or indirectly, which is why all objects have methods like toString() and equals()."
+    "explanation": "java.lang.Object is the root of the class hierarchy. Every class extends it directly or indirectly, which is why all objects have methods like toString() and equals().",
+    "level": "hard"
   }
 ]

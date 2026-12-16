@@ -8,7 +8,8 @@
       "console.log(\"Hello World\")"
     ],
     "answer": 0,
-    "explanation": "print() is Python's built-in function for showing output. echo is used in shell scripts and PHP, printf is from C, and console.log is JavaScript."
+    "explanation": "print() is Python's built-in function for showing output. echo is used in shell scripts and PHP, printf is from C, and console.log is JavaScript.",
+    "level": "easy"
   },
   {
     "question": "How do you create a variable in Python?",
@@ -19,7 +20,8 @@
       "dim x = 5"
     ],
     "answer": 1,
-    "explanation": "Python has no declaration keyword and no type to write. Assigning a value, as in x = 5, creates the variable, and its type comes from the value."
+    "explanation": "Python has no declaration keyword and no type to write. Assigning a value, as in x = 5, creates the variable, and its type comes from the value.",
+    "level": "easy"
   },
   {
     "question": "Which data type is used to store text in Python?",
@@ -30,7 +32,8 @@
       "string"
     ],
     "answer": 2,
-    "explanation": "Text is stored in the str type. Python has no separate char type, and \"text\" or \"string\" are not built-in type names."
+    "explanation": "Text is stored in the str type. Python has no separate char type, and \"text\" or \"string\" are not built-in type names.",
+    "level": "easy"
   },
   {
     "question": "What is the output of: print(type(10))?",
@@ -41,7 +44,8 @@
       "<class 'number'>"
     ],
     "answer": 0,
-    "explanation": "10 is a whole number, so type(10) is the int class, and print() shows it as <class 'int'>."
+    "explanation": "10 is a whole number, so type(10) is the int class, and print() shows it as <class 'int'>.",
+    "level": "medium"
   },
   {
     "question": "Which operator is used for exponentiation in Python?",
@@ -52,7 +56,8 @@
       "%%"
     ],
     "answer": 1,
-    "explanation": "** raises a number to a power, for example 2 ** 3 is 8. ^ is bitwise XOR and % is the remainder (modulus) operator."
+    "explanation": "** raises a number to a power, for example 2 ** 3 is 8. ^ is bitwise XOR and % is the remainder (modulus) operator.",
+    "level": "medium"
   },
   {
     "question": "What does the len() function do?",
@@ -63,7 +68,8 @@
       "Returns the last element"
     ],
     "answer": 2,
-    "explanation": "len() returns how many items an object holds, for example len(\"Hello\") is 5 and len([1, 2, 3]) is 3."
+    "explanation": "len() returns how many items an object holds, for example len(\"Hello\") is 5 and len([1, 2, 3]) is 3.",
+    "level": "medium"
   },
   {
     "question": "How do you start a comment in Python?",
@@ -74,7 +80,8 @@
       "--"
     ],
     "answer": 1,
-    "explanation": "A # starts a comment, and Python ignores everything after it on that line. // is floor division in Python, and /* */ is a comment style from C and Java."
+    "explanation": "A # starts a comment, and Python ignores everything after it on that line. // is floor division in Python, and /* */ is a comment style from C and Java.",
+    "level": "easy"
   },
   {
     "question": "Which keyword is used to define a function in Python?",
@@ -85,7 +92,8 @@
       "define"
     ],
     "answer": 1,
-    "explanation": "def starts a function definition, for example def greet(): ... The other words are used in other languages (function in JavaScript and PHP)."
+    "explanation": "def starts a function definition, for example def greet(): ... The other words are used in other languages (function in JavaScript and PHP).",
+    "level": "easy"
   },
   {
     "question": "What is the output of: print(10 // 3)?",
@@ -96,7 +104,8 @@
       "1"
     ],
     "answer": 1,
-    "explanation": "// is floor division: it divides and rounds down to a whole number, so 10 // 3 is 3. Normal division 10 / 3 would give 3.333..."
+    "explanation": "// is floor division: it divides and rounds down to a whole number, so 10 // 3 is 3. Normal division 10 / 3 would give 3.333...",
+    "level": "medium"
   },
   {
     "question": "Which of these is a mutable data type in Python?",
@@ -107,7 +116,8 @@
       "int"
     ],
     "answer": 2,
-    "explanation": "A list can be changed after it is created (append, remove, change an item). Tuples, strings and integers are immutable."
+    "explanation": "A list can be changed after it is created (append, remove, change an item). Tuples, strings and integers are immutable.",
+    "level": "hard"
   },
   {
     "question": "How do you create a list in Python?",
@@ -118,7 +128,8 @@
       "list = <1, 2, 3>"
     ],
     "answer": 1,
-    "explanation": "Square brackets create a list. Round brackets create a tuple and curly braces create a set or a dictionary."
+    "explanation": "Square brackets create a list. Round brackets create a tuple and curly braces create a set or a dictionary.",
+    "level": "medium"
   },
   {
     "question": "What does the append() method do?",
@@ -129,7 +140,8 @@
       "Reverses the list"
     ],
     "answer": 1,
-    "explanation": "append() adds one item at the end of the list: [1, 2].append(3) makes the list [1, 2, 3]."
+    "explanation": "append() adds one item at the end of the list: [1, 2].append(3) makes the list [1, 2, 3].",
+    "level": "easy"
   },
   {
     "question": "Which loop is used to iterate over a sequence in Python?",
@@ -140,7 +152,8 @@
       "switch loop"
     ],
     "answer": 0,
-    "explanation": "A for loop goes through every item of a sequence such as a list, string or range. Python has no do-while, repeat or switch loop."
+    "explanation": "A for loop goes through every item of a sequence such as a list, string or range. Python has no do-while, repeat or switch loop.",
+    "level": "easy"
   },
   {
     "question": "What is the correct syntax for an if statement in Python?",
@@ -151,7 +164,8 @@
       "if x > 5 do"
     ],
     "answer": 1,
-    "explanation": "Python ends the condition with a colon and uses indentation instead of braces: if x > 5: followed by an indented block."
+    "explanation": "Python ends the condition with a colon and uses indentation instead of braces: if x > 5: followed by an indented block.",
+    "level": "easy"
   },
   {
     "question": "What does the range(5) function return?",
@@ -162,7 +176,8 @@
       "Numbers from 1 to 4"
     ],
     "answer": 1,
-    "explanation": "range(5) starts at 0 and stops before 5, so it gives 0, 1, 2, 3, 4. The stop value is never included."
+    "explanation": "range(5) starts at 0 and stops before 5, so it gives 0, 1, 2, 3, 4. The stop value is never included.",
+    "level": "medium"
   },
   {
     "question": "Which method removes the last item from a list?",
@@ -173,7 +188,8 @@
       "discard()"
     ],
     "answer": 2,
-    "explanation": "pop() removes the last item and returns it. remove() deletes a given value, discard() belongs to sets, and Python lists have no delete() method."
+    "explanation": "pop() removes the last item and returns it. remove() deletes a given value, discard() belongs to sets, and Python lists have no delete() method.",
+    "level": "medium"
   },
   {
     "question": "What is a tuple in Python?",
@@ -184,7 +200,8 @@
       "An unordered set of unique items"
     ],
     "answer": 1,
-    "explanation": "A tuple is an ordered collection that cannot be changed after it is created. It is written with round brackets, for example (1, 2, 3)."
+    "explanation": "A tuple is an ordered collection that cannot be changed after it is created. It is written with round brackets, for example (1, 2, 3).",
+    "level": "hard"
   },
   {
     "question": "How do you access a dictionary value in Python?",
@@ -195,7 +212,8 @@
       "dict.get[key]"
     ],
     "answer": 1,
-    "explanation": "Put the key in square brackets: d[\"name\"]. The get() method also works, but it uses round brackets, as in d.get(\"name\")."
+    "explanation": "Put the key in square brackets: d[\"name\"]. The get() method also works, but it uses round brackets, as in d.get(\"name\").",
+    "level": "hard"
   },
   {
     "question": "What does the strip() method do?",
@@ -206,7 +224,8 @@
       "Reverses a string"
     ],
     "answer": 2,
-    "explanation": "strip() removes whitespace from both ends of a string, so \"  hi  \".strip() gives \"hi\". split() cuts a string into a list and lower() changes case."
+    "explanation": "strip() removes whitespace from both ends of a string, so \"  hi  \".strip() gives \"hi\". split() cuts a string into a list and lower() changes case.",
+    "level": "hard"
   },
   {
     "question": "Which keyword is used to handle exceptions in Python?",
@@ -217,7 +236,8 @@
       "rescue"
     ],
     "answer": 1,
-    "explanation": "Python uses try and except. The word catch belongs to Java, JavaScript and PHP."
+    "explanation": "Python uses try and except. The word catch belongs to Java, JavaScript and PHP.",
+    "level": "hard"
   },
   {
     "question": "What is the output of: print(\"Hello\" + \" \" + \"World\")?",
@@ -228,7 +248,8 @@
       "Error"
     ],
     "answer": 0,
-    "explanation": "The + operator joins strings. The middle string \" \" is a single space, so the result is Hello World."
+    "explanation": "The + operator joins strings. The middle string \" \" is a single space, so the result is Hello World.",
+    "level": "easy"
   },
   {
     "question": "Which function converts a string to an integer in Python?",
@@ -239,7 +260,8 @@
       "num()"
     ],
     "answer": 1,
-    "explanation": "int() converts a value to an integer, for example int(\"42\") is 42. str() makes text and float() makes a decimal number."
+    "explanation": "int() converts a value to an integer, for example int(\"42\") is 42. str() makes text and float() makes a decimal number.",
+    "level": "medium"
   },
   {
     "question": "What does the break statement do?",
@@ -250,7 +272,8 @@
       "Pauses the loop"
     ],
     "answer": 2,
-    "explanation": "break leaves the loop immediately. To skip only the current round and continue with the next one, use continue."
+    "explanation": "break leaves the loop immediately. To skip only the current round and continue with the next one, use continue.",
+    "level": "medium"
   },
   {
     "question": "How do you open a file in Python?",
@@ -261,7 +284,8 @@
       "read(\"file.txt\")"
     ],
     "answer": 0,
-    "explanation": "open(\"file.txt\") is the built-in function that opens a file and returns a file object. It is usually used with the with statement so the file closes automatically."
+    "explanation": "open(\"file.txt\") is the built-in function that opens a file and returns a file object. It is usually used with the with statement so the file closes automatically.",
+    "level": "medium"
   },
   {
     "question": "What is the output of: print(bool(0))?",
@@ -272,6 +296,7 @@
       "Error"
     ],
     "answer": 1,
-    "explanation": "Zero counts as false in Python, so bool(0) is False. Empty strings, empty lists and None are false as well."
+    "explanation": "Zero counts as false in Python, so bool(0) is False. Empty strings, empty lists and None are false as well.",
+    "level": "hard"
   }
 ]
