@@ -1,0 +1,1621 @@
+{
+ "kind": "html",
+ "items": {
+  "intro": {
+   "steps": [
+    "Create a heading <code>&lt;h1&gt;</code> that says <code>Hello Web</code>",
+    "Add a paragraph <code>&lt;p&gt;</code> below it with any text"
+   ],
+   "starter": "<!-- Write your page here -->\n",
+   "solution": "<h1>Hello Web</h1>\n<p>My first page.</p>",
+   "checks": [
+    {
+     "msg": "A <h1> heading with the text Hello Web",
+     "sel": "h1",
+     "text": "Hello Web"
+    },
+    {
+     "msg": "A <p> paragraph",
+     "sel": "p"
+    }
+   ]
+  },
+  "editors": {
+   "steps": [
+    "Add a heading <code>&lt;h2&gt;</code> that says <code>Notes</code>",
+    "Add a paragraph <code>&lt;p&gt;</code> with the text <code>Saved in a .html file</code>"
+   ],
+   "starter": "",
+   "solution": "<h2>Notes</h2>\n<p>Saved in a .html file</p>",
+   "checks": [
+    {
+     "msg": "An <h2> heading that says Notes",
+     "sel": "h2",
+     "text": "Notes"
+    },
+    {
+     "msg": "A <p> that says Saved in a .html file",
+     "sel": "p",
+     "text": "Saved in a .html file"
+    }
+   ]
+  },
+  "basic": {
+   "steps": [
+    "Write a full page: <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> with a <code>&lt;title&gt;</code> that says <code>My Page</code>, and a <code>&lt;body&gt;</code>",
+    "Put an <code>&lt;h1&gt;</code> that says <code>Welcome</code> inside the body"
+   ],
+   "starter": "<!DOCTYPE html>\n<html>\n<head>\n\n</head>\n<body>\n\n</body>\n</html>",
+   "solution": "<!DOCTYPE html>\n<html>\n<head>\n  <title>My Page</title>\n</head>\n<body>\n  <h1>Welcome</h1>\n</body>\n</html>",
+   "checks": [
+    {
+     "msg": "A <title> that says My Page inside <head>",
+     "sel": "head > title",
+     "text": "My Page"
+    },
+    {
+     "msg": "An <h1> that says Welcome inside <body>",
+     "sel": "body > h1",
+     "text": "Welcome"
+    }
+   ]
+  },
+  "elements": {
+   "steps": [
+    "Make a paragraph <code>&lt;p&gt;</code> that contains the word <code>important</code> inside a <code>&lt;strong&gt;</code> element",
+    "Add a line break <code>&lt;br&gt;</code> somewhere inside the paragraph"
+   ],
+   "starter": "",
+   "solution": "<p>This is <strong>important</strong>.<br>New line here.</p>",
+   "checks": [
+    {
+     "msg": "A <p> containing <strong>important</strong>",
+     "sel": "p strong",
+     "text": "important"
+    },
+    {
+     "msg": "A <br> inside the paragraph",
+     "sel": "p br"
+    }
+   ]
+  },
+  "attributes": {
+   "steps": [
+    "Create a link <code>&lt;a&gt;</code> with the text <code>Open</code> that goes to <code>https://example.com</code>",
+    "Make it open in a new tab with <code>target=&quot;_blank&quot;</code>"
+   ],
+   "starter": "",
+   "solution": "<a href=\"https://example.com\" target=\"_blank\">Open</a>",
+   "checks": [
+    {
+     "msg": "A link with the text Open",
+     "sel": "a",
+     "text": "Open"
+    },
+    {
+     "msg": "Its href is https://example.com",
+     "sel": "a",
+     "attrs": {
+      "href": "https://example.com"
+     }
+    },
+    {
+     "msg": "It has target=\"_blank\"",
+     "sel": "a",
+     "attrs": {
+      "target": "_blank"
+     }
+    }
+   ]
+  },
+  "headings": {
+   "steps": [
+    "Add an <code>&lt;h1&gt;</code> that says <code>Main title</code>",
+    "Add an <code>&lt;h2&gt;</code> that says <code>Section</code>",
+    "Add an <code>&lt;h3&gt;</code> that says <code>Sub-section</code>"
+   ],
+   "starter": "",
+   "solution": "<h1>Main title</h1>\n<h2>Section</h2>\n<h3>Sub-section</h3>",
+   "checks": [
+    {
+     "msg": "<h1> says Main title",
+     "sel": "h1",
+     "text": "Main title"
+    },
+    {
+     "msg": "<h2> says Section",
+     "sel": "h2",
+     "text": "Section"
+    },
+    {
+     "msg": "<h3> says Sub-section",
+     "sel": "h3",
+     "text": "Sub-section"
+    }
+   ]
+  },
+  "paragraphs": {
+   "steps": [
+    "Write two separate paragraphs with <code>&lt;p&gt;</code>",
+    "Between them put a horizontal line with <code>&lt;hr&gt;</code>"
+   ],
+   "starter": "",
+   "solution": "<p>First paragraph.</p>\n<hr>\n<p>Second paragraph.</p>",
+   "checks": [
+    {
+     "msg": "Two <p> paragraphs",
+     "sel": "p",
+     "count": 2
+    },
+    {
+     "msg": "One <hr> line",
+     "sel": "hr"
+    }
+   ]
+  },
+  "styles": {
+   "steps": [
+    "Make a paragraph <code>&lt;p&gt;</code> with the text <code>Styled</code>",
+    "Give it an inline <code>style</code> attribute that sets <code>color: red</code>"
+   ],
+   "starter": "",
+   "solution": "<p style=\"color: red;\">Styled</p>",
+   "checks": [
+    {
+     "msg": "A <p> that says Styled",
+     "sel": "p",
+     "text": "Styled"
+    },
+    {
+     "msg": "It has a style attribute with color: red",
+     "sel": "p",
+     "inc": {
+      "style": "color"
+     }
+    },
+    {
+     "msg": "The colour is red",
+     "sel": "p",
+     "inc": {
+      "style": "red"
+     }
+    }
+   ]
+  },
+  "formatting": {
+   "steps": [
+    "Write <code>bold</code> in <code>&lt;b&gt;</code> tags",
+    "Write <code>italic</code> in <code>&lt;i&gt;</code> tags",
+    "Highlight the word <code>marked</code> with <code>&lt;mark&gt;</code>"
+   ],
+   "starter": "",
+   "solution": "<p><b>bold</b> <i>italic</i> <mark>marked</mark></p>",
+   "checks": [
+    {
+     "msg": "<b> with the text bold",
+     "sel": "b",
+     "text": "bold"
+    },
+    {
+     "msg": "<i> with the text italic",
+     "sel": "i",
+     "text": "italic"
+    },
+    {
+     "msg": "<mark> with the text marked",
+     "sel": "mark",
+     "text": "marked"
+    }
+   ]
+  },
+  "quotations": {
+   "steps": [
+    "Add a block quotation with <code>&lt;blockquote&gt;</code>",
+    "Add a short inline quote with <code>&lt;q&gt;</code> inside a paragraph"
+   ],
+   "starter": "",
+   "solution": "<blockquote>Learning never exhausts the mind.</blockquote>\n<p>He said <q>keep going</q>.</p>",
+   "checks": [
+    {
+     "msg": "A <blockquote> with some text",
+     "sel": "blockquote"
+    },
+    {
+     "msg": "A <q> inside a <p>",
+     "sel": "p q"
+    }
+   ]
+  },
+  "comments": {
+   "steps": [
+    "Add a comment that contains the word <code>todo</code>",
+    "Add a paragraph that says <code>Visible</code>"
+   ],
+   "starter": "",
+   "solution": "<!-- todo: add more later -->\n<p>Visible</p>",
+   "checks": [
+    {
+     "msg": "A comment <!-- ... --> that contains todo",
+     "comment": true,
+     "sel": "",
+     "text": "todo"
+    },
+    {
+     "msg": "A <p> that says Visible",
+     "sel": "p",
+     "text": "Visible"
+    }
+   ]
+  },
+  "colors": {
+   "steps": [
+    "Make a <code>&lt;div&gt;</code> with a <code>background-color</code> of <code>#ffeb99</code> using the <code>style</code> attribute",
+    "Put the text <code>Yellow box</code> inside it"
+   ],
+   "starter": "",
+   "solution": "<div style=\"background-color: #ffeb99;\">Yellow box</div>",
+   "checks": [
+    {
+     "msg": "A <div> that says Yellow box",
+     "sel": "div",
+     "text": "Yellow box"
+    },
+    {
+     "msg": "Its style sets background-color #ffeb99",
+     "sel": "div",
+     "inc": {
+      "style": "background-color: #ffeb99"
+     }
+    }
+   ]
+  },
+  "css": {
+   "steps": [
+    "Add a <code>&lt;style&gt;</code> element that sets <code>h1 { color: blue; }</code>",
+    "Add an <code>&lt;h1&gt;</code> that says <code>Blue title</code>"
+   ],
+   "starter": "",
+   "solution": "<style>\n  h1 { color: blue; }\n</style>\n<h1>Blue title</h1>",
+   "checks": [
+    {
+     "msg": "A <style> element that mentions color: blue",
+     "sel": "style",
+     "text": "color: blue"
+    },
+    {
+     "msg": "An <h1> that says Blue title",
+     "sel": "h1",
+     "text": "Blue title"
+    }
+   ]
+  },
+  "links": {
+   "steps": [
+    "Create a link with the text <code>Visit site</code> that goes to <code>https://example.com</code>",
+    "Create a second link with the text <code>Go to top</code> that goes to <code>#top</code>"
+   ],
+   "starter": "",
+   "solution": "<a href=\"https://example.com\">Visit site</a>\n<a href=\"#top\">Go to top</a>",
+   "checks": [
+    {
+     "msg": "A link to https://example.com that says Visit site",
+     "sel": "a",
+     "text": "Visit site",
+     "attrs": {
+      "href": "https://example.com"
+     }
+    },
+    {
+     "msg": "A link to #top that says Go to top",
+     "sel": "a",
+     "text": "Go to top",
+     "attrs": {
+      "href": "#top"
+     }
+    }
+   ]
+  },
+  "images": {
+   "steps": [
+    "Add an image <code>&lt;img&gt;</code> whose <code>src</code> is <code>photo.jpg</code>",
+    "Give it <code>alt</code> text <code>A friendly dog</code>",
+    "Set its <code>width</code> to <code>200</code>"
+   ],
+   "starter": "",
+   "solution": "<img src=\"photo.jpg\" alt=\"A friendly dog\" width=\"200\">",
+   "checks": [
+    {
+     "msg": "An <img> with src photo.jpg",
+     "sel": "img",
+     "attrs": {
+      "src": "photo.jpg"
+     }
+    },
+    {
+     "msg": "alt text A friendly dog",
+     "sel": "img",
+     "attrs": {
+      "alt": "A friendly dog"
+     }
+    },
+    {
+     "msg": "width 200",
+     "sel": "img",
+     "attrs": {
+      "width": "200"
+     }
+    }
+   ]
+  },
+  "favicon": {
+   "steps": [
+    "Inside <code>&lt;head&gt;</code> add a <code>&lt;link&gt;</code> with <code>rel=&quot;icon&quot;</code> and <code>href=&quot;favicon.ico&quot;</code>"
+   ],
+   "starter": "<head>\n\n</head>",
+   "solution": "<head>\n  <link rel=\"icon\" href=\"favicon.ico\">\n</head>",
+   "checks": [
+    {
+     "msg": "A <link rel=\"icon\">",
+     "sel": "link",
+     "attrs": {
+      "rel": "icon"
+     }
+    },
+    {
+     "msg": "Its href is favicon.ico",
+     "sel": "link",
+     "attrs": {
+      "href": "favicon.ico"
+     }
+    }
+   ]
+  },
+  "title": {
+   "steps": [
+    "Write a <code>&lt;title&gt;</code> that says <code>Contact us</code> inside <code>&lt;head&gt;</code>"
+   ],
+   "starter": "<head>\n\n</head>",
+   "solution": "<head>\n  <title>Contact us</title>\n</head>",
+   "checks": [
+    {
+     "msg": "A <title> that says Contact us inside <head>",
+     "sel": "head > title",
+     "text": "Contact us"
+    }
+   ]
+  },
+  "tables": {
+   "steps": [
+    "Build a table with a header row of <code>&lt;th&gt;</code> cells: <code>Name</code> and <code>Age</code>",
+    "Add one data row with <code>&lt;td&gt;</code> cells: <code>Asha</code> and <code>20</code>"
+   ],
+   "starter": "",
+   "solution": "<table>\n  <tr><th>Name</th><th>Age</th></tr>\n  <tr><td>Asha</td><td>20</td></tr>\n</table>",
+   "checks": [
+    {
+     "msg": "A <table>",
+     "sel": "table"
+    },
+    {
+     "msg": "Two <th> header cells (Name, Age)",
+     "sel": "th",
+     "count": 2
+    },
+    {
+     "msg": "A <td> that says Asha",
+     "sel": "td",
+     "text": "Asha"
+    },
+    {
+     "msg": "A <td> that says 20",
+     "sel": "td",
+     "text": "20"
+    }
+   ]
+  },
+  "lists": {
+   "steps": [
+    "Create an unordered list <code>&lt;ul&gt;</code> with three items <code>&lt;li&gt;</code>",
+    "Create an ordered list <code>&lt;ol&gt;</code> with two items"
+   ],
+   "starter": "",
+   "solution": "<ul>\n  <li>Tea</li>\n  <li>Milk</li>\n  <li>Sugar</li>\n</ul>\n<ol>\n  <li>Boil</li>\n  <li>Serve</li>\n</ol>",
+   "checks": [
+    {
+     "msg": "A <ul> with 3 <li> items",
+     "sel": "ul > li",
+     "count": 3
+    },
+    {
+     "msg": "An <ol> with 2 <li> items",
+     "sel": "ol > li",
+     "count": 2
+    }
+   ]
+  },
+  "block-inline": {
+   "steps": [
+    "Write a <code>&lt;p&gt;</code> that has the word <code>inline</code> inside a <code>&lt;span&gt;</code>",
+    "Add a <code>&lt;div&gt;</code> that says <code>block</code>"
+   ],
+   "starter": "",
+   "solution": "<p>This is <span>inline</span> text.</p>\n<div>block</div>",
+   "checks": [
+    {
+     "msg": "A <span> with the word inline inside a <p>",
+     "sel": "p span",
+     "text": "inline"
+    },
+    {
+     "msg": "A <div> that says block",
+     "sel": "div",
+     "text": "block"
+    }
+   ]
+  },
+  "div": {
+   "steps": [
+    "Create a <code>&lt;div&gt;</code> that holds an <code>&lt;h2&gt;</code> saying <code>Card</code> and a <code>&lt;p&gt;</code>"
+   ],
+   "starter": "",
+   "solution": "<div>\n  <h2>Card</h2>\n  <p>Some text.</p>\n</div>",
+   "checks": [
+    {
+     "msg": "A <div> containing an <h2> that says Card",
+     "sel": "div h2",
+     "text": "Card"
+    },
+    {
+     "msg": "The same <div> also contains a <p>",
+     "sel": "div p"
+    }
+   ]
+  },
+  "classes": {
+   "steps": [
+    "Make two paragraphs that share the class <code>note</code>",
+    "Give the first paragraph the text <code>One</code> and the second <code>Two</code>"
+   ],
+   "starter": "",
+   "solution": "<p class=\"note\">One</p>\n<p class=\"note\">Two</p>",
+   "checks": [
+    {
+     "msg": "Two elements with class note",
+     "sel": ".note",
+     "count": 2
+    },
+    {
+     "msg": "One says One",
+     "sel": ".note",
+     "text": "One"
+    },
+    {
+     "msg": "One says Two",
+     "sel": ".note",
+     "text": "Two"
+    }
+   ]
+  },
+  "id": {
+   "steps": [
+    "Make a heading <code>&lt;h2&gt;</code> with the id <code>intro</code>",
+    "Add a link to it: <code>&lt;a href=&quot;#intro&quot;&gt;</code> with any text"
+   ],
+   "starter": "",
+   "solution": "<a href=\"#intro\">Jump</a>\n<h2 id=\"intro\">Intro</h2>",
+   "checks": [
+    {
+     "msg": "An <h2> with id intro",
+     "sel": "h2#intro"
+    },
+    {
+     "msg": "A link to #intro",
+     "sel": "a",
+     "attrs": {
+      "href": "#intro"
+     }
+    }
+   ]
+  },
+  "global-attributes": {
+   "steps": [
+    "Write a <code>&lt;p&gt;</code> with a <code>title</code> attribute that says <code>Hint</code>",
+    "Give the same paragraph a <code>data-level</code> attribute with the value <code>3</code>",
+    "Add the attribute hidden to a second paragraph"
+   ],
+   "starter": "",
+   "solution": "<p title=\"Hint\" data-level=\"3\">Hover me</p>\n<p hidden>You cannot see me</p>",
+   "checks": [
+    {
+     "msg": "A <p> with title Hint",
+     "sel": "p",
+     "attrs": {
+      "title": "Hint"
+     }
+    },
+    {
+     "msg": "A <p> with data-level 3",
+     "sel": "p",
+     "attrs": {
+      "data-level": "3"
+     }
+    },
+    {
+     "msg": "A <p> with the hidden attribute",
+     "sel": "p",
+     "has": [
+      "hidden"
+     ]
+    }
+   ]
+  },
+  "buttons": {
+   "steps": [
+    "Add a <code>&lt;button&gt;</code> that says <code>Click me</code>",
+    "Give it <code>type=&quot;button&quot;</code>"
+   ],
+   "starter": "",
+   "solution": "<button type=\"button\">Click me</button>",
+   "checks": [
+    {
+     "msg": "A <button> that says Click me",
+     "sel": "button",
+     "text": "Click me"
+    },
+    {
+     "msg": "It has type=\"button\"",
+     "sel": "button",
+     "attrs": {
+      "type": "button"
+     }
+    }
+   ]
+  },
+  "iframes": {
+   "steps": [
+    "Add an <code>&lt;iframe&gt;</code> whose <code>src</code> is <code>https://example.com</code>",
+    "Give it a <code>title</code> of <code>Example</code>"
+   ],
+   "starter": "",
+   "solution": "<iframe src=\"https://example.com\" title=\"Example\"></iframe>",
+   "checks": [
+    {
+     "msg": "An <iframe> with src https://example.com",
+     "sel": "iframe",
+     "attrs": {
+      "src": "https://example.com"
+     }
+    },
+    {
+     "msg": "title Example",
+     "sel": "iframe",
+     "attrs": {
+      "title": "Example"
+     }
+    }
+   ]
+  },
+  "javascript": {
+   "steps": [
+    "Add a <code>&lt;script&gt;</code> that changes the text of the paragraph with id <code>msg</code>",
+    "The paragraph <code>&lt;p id=&quot;msg&quot;&gt;</code> must exist"
+   ],
+   "starter": "",
+   "solution": "<p id=\"msg\">Old</p>\n<script>\n  document.getElementById(\"msg\").textContent = \"New\";\n</script>",
+   "checks": [
+    {
+     "msg": "A <p> with id msg",
+     "sel": "p#msg"
+    },
+    {
+     "msg": "A <script> that uses getElementById",
+     "sel": "script",
+     "text": "getElementById"
+    }
+   ]
+  },
+  "head": {
+   "steps": [
+    "In <code>&lt;head&gt;</code> add <code>&lt;meta charset=&quot;utf-8&quot;&gt;</code> and a <code>&lt;title&gt;</code> that says <code>Head test</code>"
+   ],
+   "starter": "<head>\n\n</head>",
+   "solution": "<head>\n  <meta charset=\"utf-8\">\n  <title>Head test</title>\n</head>",
+   "checks": [
+    {
+     "msg": "<meta charset=\"utf-8\">",
+     "sel": "head meta",
+     "attrs": {
+      "charset": "utf-8"
+     }
+    },
+    {
+     "msg": "A <title> that says Head test",
+     "sel": "head title",
+     "text": "Head test"
+    }
+   ]
+  },
+  "layout": {
+   "steps": [
+    "Build a page layout with <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> and <code>&lt;footer&gt;</code>",
+    "Put some text in each"
+   ],
+   "starter": "",
+   "solution": "<header>Top</header>\n<nav>Menu</nav>\n<main>Content</main>\n<footer>Bottom</footer>",
+   "checks": [
+    {
+     "msg": "A <header>",
+     "sel": "header"
+    },
+    {
+     "msg": "A <nav>",
+     "sel": "nav"
+    },
+    {
+     "msg": "A <main>",
+     "sel": "main"
+    },
+    {
+     "msg": "A <footer>",
+     "sel": "footer"
+    }
+   ]
+  },
+  "responsive": {
+   "steps": [
+    "In <code>&lt;head&gt;</code> add the viewport meta tag: <code>name=&quot;viewport&quot;</code> and <code>content=&quot;width=device-width, initial-scale=1&quot;</code>"
+   ],
+   "starter": "<head>\n\n</head>",
+   "solution": "<head>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n</head>",
+   "checks": [
+    {
+     "msg": "A <meta name=\"viewport\">",
+     "sel": "meta",
+     "attrs": {
+      "name": "viewport"
+     }
+    },
+    {
+     "msg": "Its content includes width=device-width",
+     "sel": "meta",
+     "inc": {
+      "content": "width=device-width"
+     }
+    }
+   ]
+  },
+  "computercode": {
+   "steps": [
+    "Show the code <code>x = 5</code> inside a <code>&lt;code&gt;</code> element",
+    "Show the key <code>Ctrl</code> with <code>&lt;kbd&gt;</code>",
+    "Show sample output <code>Done</code> with <code>&lt;samp&gt;</code>"
+   ],
+   "starter": "",
+   "solution": "<p><code>x = 5</code></p>\n<p>Press <kbd>Ctrl</kbd></p>\n<p><samp>Done</samp></p>",
+   "checks": [
+    {
+     "msg": "<code> that says x = 5",
+     "sel": "code",
+     "text": "x = 5"
+    },
+    {
+     "msg": "<kbd> that says Ctrl",
+     "sel": "kbd",
+     "text": "Ctrl"
+    },
+    {
+     "msg": "<samp> that says Done",
+     "sel": "samp",
+     "text": "Done"
+    }
+   ]
+  },
+  "semantic": {
+   "steps": [
+    "Use <code>&lt;article&gt;</code> with a <code>&lt;section&gt;</code> inside it",
+    "Add an <code>&lt;aside&gt;</code> next to it"
+   ],
+   "starter": "",
+   "solution": "<article>\n  <section><h2>Part</h2></section>\n</article>\n<aside>Side note</aside>",
+   "checks": [
+    {
+     "msg": "An <article> containing a <section>",
+     "sel": "article section"
+    },
+    {
+     "msg": "An <aside>",
+     "sel": "aside"
+    }
+   ]
+  },
+  "dialog": {
+   "steps": [
+    "Add a <code>&lt;dialog&gt;</code> with the <code>open</code> attribute that says <code>Hello</code>",
+    "Add a button that says <code>Close</code> inside it"
+   ],
+   "starter": "",
+   "solution": "<dialog open>\n  <p>Hello</p>\n  <button>Close</button>\n</dialog>",
+   "checks": [
+    {
+     "msg": "A <dialog> with the open attribute",
+     "sel": "dialog",
+     "has": [
+      "open"
+     ]
+    },
+    {
+     "msg": "It contains the text Hello",
+     "sel": "dialog",
+     "text": "Hello"
+    },
+    {
+     "msg": "It contains a Close button",
+     "sel": "dialog button",
+     "text": "Close"
+    }
+   ]
+  },
+  "details": {
+   "steps": [
+    "Create a <code>&lt;details&gt;</code> element with a <code>&lt;summary&gt;</code> that says <code>More</code>",
+    "Add a paragraph inside it with the hidden text"
+   ],
+   "starter": "",
+   "solution": "<details>\n  <summary>More</summary>\n  <p>Hidden until opened.</p>\n</details>",
+   "checks": [
+    {
+     "msg": "A <details> with a <summary> that says More",
+     "sel": "details > summary",
+     "text": "More"
+    },
+    {
+     "msg": "A <p> inside the <details>",
+     "sel": "details p"
+    }
+   ]
+  },
+  "entities": {
+   "steps": [
+    "Show the copyright symbol using the entity <code>&amp;copy;</code>",
+    "Show a less-than sign with <code>&amp;lt;</code>"
+   ],
+   "starter": "",
+   "solution": "<p>&copy; 2025 &lt;Academy&gt;</p>",
+   "checks": [
+    {
+     "msg": "The © symbol is in the page",
+     "sel": "p",
+     "text": "©"
+    },
+    {
+     "msg": "A < sign is shown as text",
+     "sel": "p",
+     "text": "<"
+    }
+   ]
+  },
+  "symbols": {
+   "steps": [
+    "Show a heart using <code>&amp;hearts;</code>",
+    "Show an arrow using <code>&amp;rarr;</code>"
+   ],
+   "starter": "",
+   "solution": "<p>&hearts; &rarr;</p>",
+   "checks": [
+    {
+     "msg": "A ♥ heart",
+     "sel": "p",
+     "text": "♥"
+    },
+    {
+     "msg": "A → arrow",
+     "sel": "p",
+     "text": "→"
+    }
+   ]
+  },
+  "emojis": {
+   "steps": [
+    "Add a paragraph that contains a smiley emoji such as <code>😀</code>",
+    "Add <code>&lt;meta charset=&quot;utf-8&quot;&gt;</code> in <code>&lt;head&gt;</code>"
+   ],
+   "starter": "",
+   "solution": "<head><meta charset=\"utf-8\"></head>\n<p>Hello 😀</p>",
+   "checks": [
+    {
+     "msg": "A paragraph with an emoji",
+     "sel": "p",
+     "text": "😀"
+    },
+    {
+     "msg": "<meta charset=\"utf-8\">",
+     "sel": "meta",
+     "attrs": {
+      "charset": "utf-8"
+     }
+    }
+   ]
+  },
+  "charsets": {
+   "steps": [
+    "Add <code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code> to the head"
+   ],
+   "starter": "<head>\n\n</head>",
+   "solution": "<head>\n  <meta charset=\"UTF-8\">\n</head>",
+   "checks": [
+    {
+     "msg": "A <meta charset=\"UTF-8\">",
+     "sel": "meta",
+     "attrs": {
+      "charset": "utf-8"
+     }
+    }
+   ]
+  },
+  "languages": {
+   "steps": [
+    "Set the page language to English with <code>lang=&quot;en&quot;</code> on the <code>&lt;html&gt;</code> tag",
+    "Add any heading inside the body"
+   ],
+   "starter": "<html>\n<body>\n\n</body>\n</html>",
+   "solution": "<html lang=\"en\">\n<body>\n  <h1>Hello</h1>\n</body>\n</html>",
+   "checks": [
+    {
+     "msg": "<html lang=\"en\">",
+     "sel": "html",
+     "attrs": {
+      "lang": "en"
+     }
+    },
+    {
+     "msg": "A heading",
+     "sel": "h1,h2,h3"
+    }
+   ]
+  },
+  "url-encoding": {
+   "steps": [
+    "Make a link whose <code>href</code> is <code>https://example.com/search?q=hello%20world</code>",
+    "The link text should be <code>Search</code>"
+   ],
+   "starter": "",
+   "solution": "<a href=\"https://example.com/search?q=hello%20world\">Search</a>",
+   "checks": [
+    {
+     "msg": "The link says Search",
+     "sel": "a",
+     "text": "Search"
+    },
+    {
+     "msg": "The href has %20 for the space",
+     "sel": "a",
+     "attrs": {
+      "href": "https://example.com/search?q=hello%20world"
+     }
+    }
+   ]
+  },
+  "performance": {
+   "steps": [
+    "Add an image with <code>loading=&quot;lazy&quot;</code>, <code>src=&quot;big.jpg&quot;</code> and <code>alt=&quot;Big&quot;</code>",
+    "Give it a <code>width</code> and <code>height</code>"
+   ],
+   "starter": "",
+   "solution": "<img src=\"big.jpg\" alt=\"Big\" width=\"400\" height=\"300\" loading=\"lazy\">",
+   "checks": [
+    {
+     "msg": "An <img> with loading=\"lazy\"",
+     "sel": "img",
+     "attrs": {
+      "loading": "lazy"
+     }
+    },
+    {
+     "msg": "An alt of Big",
+     "sel": "img",
+     "attrs": {
+      "alt": "Big"
+     }
+    },
+    {
+     "msg": "A width and a height",
+     "sel": "img",
+     "has": [
+      "width",
+      "height"
+     ]
+    }
+   ]
+  },
+  "meta": {
+   "steps": [
+    "Add a description: <code>&lt;meta name=&quot;description&quot; content=&quot;...&quot;&gt;</code> with any text"
+   ],
+   "starter": "",
+   "solution": "<meta name=\"description\" content=\"Free notes for students.\">",
+   "checks": [
+    {
+     "msg": "A <meta name=\"description\">",
+     "sel": "meta",
+     "attrs": {
+      "name": "description"
+     }
+    },
+    {
+     "msg": "It has a content text",
+     "sel": "meta",
+     "has": [
+      "content"
+     ]
+    }
+   ]
+  },
+  "seo": {
+   "steps": [
+    "Add a <code>&lt;title&gt;</code> that says <code>Free HTML notes</code>",
+    "Add a meta description",
+    "Add one <code>&lt;h1&gt;</code>"
+   ],
+   "starter": "",
+   "solution": "<head>\n  <title>Free HTML notes</title>\n  <meta name=\"description\" content=\"Learn HTML step by step.\">\n</head>\n<h1>HTML notes</h1>",
+   "checks": [
+    {
+     "msg": "A <title> that says Free HTML notes",
+     "sel": "title",
+     "text": "Free HTML notes"
+    },
+    {
+     "msg": "A meta description",
+     "sel": "meta",
+     "attrs": {
+      "name": "description"
+     }
+    },
+    {
+     "msg": "Exactly one <h1>",
+     "sel": "h1",
+     "count": 1
+    }
+   ]
+  },
+  "forms": {
+   "steps": [
+    "Make a <code>&lt;form&gt;</code> with a <code>&lt;label&gt;</code> that says <code>Name</code>",
+    "Add a text <code>&lt;input&gt;</code> with <code>id=&quot;name&quot;</code> linked to the label with <code>for</code>",
+    "Add a submit button"
+   ],
+   "starter": "",
+   "solution": "<form>\n  <label for=\"name\">Name</label>\n  <input type=\"text\" id=\"name\">\n  <button type=\"submit\">Send</button>\n</form>",
+   "checks": [
+    {
+     "msg": "A <form>",
+     "sel": "form"
+    },
+    {
+     "msg": "A <label> that says Name, for=name",
+     "sel": "label",
+     "text": "Name",
+     "attrs": {
+      "for": "name"
+     }
+    },
+    {
+     "msg": "An <input> with id name",
+     "sel": "input#name"
+    },
+    {
+     "msg": "A submit button",
+     "sel": "button[type=submit], input[type=submit]"
+    }
+   ]
+  },
+  "form-attributes": {
+   "steps": [
+    "Make a <code>&lt;form&gt;</code> with <code>action=&quot;/save&quot;</code> and <code>method=&quot;post&quot;</code>",
+    "Put a text input and a submit button inside"
+   ],
+   "starter": "",
+   "solution": "<form action=\"/save\" method=\"post\">\n  <input type=\"text\" name=\"q\">\n  <button>Save</button>\n</form>",
+   "checks": [
+    {
+     "msg": "action=\"/save\"",
+     "sel": "form",
+     "attrs": {
+      "action": "/save"
+     }
+    },
+    {
+     "msg": "method=\"post\"",
+     "sel": "form",
+     "attrs": {
+      "method": "post"
+     }
+    },
+    {
+     "msg": "An input inside the form",
+     "sel": "form input"
+    }
+   ]
+  },
+  "form-elements": {
+   "steps": [
+    "Add a <code>&lt;select&gt;</code> with two <code>&lt;option&gt;</code> choices",
+    "Add a <code>&lt;textarea&gt;</code>",
+    "Add a <code>&lt;button&gt;</code>"
+   ],
+   "starter": "",
+   "solution": "<select>\n  <option>Red</option>\n  <option>Blue</option>\n</select>\n<textarea></textarea>\n<button>Send</button>",
+   "checks": [
+    {
+     "msg": "A <select> with 2 <option> items",
+     "sel": "select option",
+     "count": 2
+    },
+    {
+     "msg": "A <textarea>",
+     "sel": "textarea"
+    },
+    {
+     "msg": "A <button>",
+     "sel": "button"
+    }
+   ]
+  },
+  "input-types": {
+   "steps": [
+    "Add an input of type <code>email</code>",
+    "Add an input of type <code>password</code>",
+    "Add an input of type <code>checkbox</code>"
+   ],
+   "starter": "",
+   "solution": "<input type=\"email\">\n<input type=\"password\">\n<input type=\"checkbox\">",
+   "checks": [
+    {
+     "msg": "type=email",
+     "sel": "input",
+     "attrs": {
+      "type": "email"
+     }
+    },
+    {
+     "msg": "type=password",
+     "sel": "input",
+     "attrs": {
+      "type": "password"
+     }
+    },
+    {
+     "msg": "type=checkbox",
+     "sel": "input",
+     "attrs": {
+      "type": "checkbox"
+     }
+    }
+   ]
+  },
+  "input-attributes": {
+   "steps": [
+    "Add a text input with a <code>placeholder</code> of <code>Your name</code>",
+    "Make it <code>required</code>",
+    "Give it <code>maxlength=&quot;20&quot;</code>"
+   ],
+   "starter": "",
+   "solution": "<input type=\"text\" placeholder=\"Your name\" required maxlength=\"20\">",
+   "checks": [
+    {
+     "msg": "placeholder Your name",
+     "sel": "input",
+     "attrs": {
+      "placeholder": "Your name"
+     }
+    },
+    {
+     "msg": "required",
+     "sel": "input",
+     "has": [
+      "required"
+     ]
+    },
+    {
+     "msg": "maxlength 20",
+     "sel": "input",
+     "attrs": {
+      "maxlength": "20"
+     }
+    }
+   ]
+  },
+  "input-form-attributes": {
+   "steps": [
+    "Make a <code>&lt;form id=&quot;f1&quot;&gt;</code>",
+    "Put a button OUTSIDE the form that belongs to it with <code>form=&quot;f1&quot;</code>"
+   ],
+   "starter": "",
+   "solution": "<form id=\"f1\"><input name=\"a\"></form>\n<button form=\"f1\">Send</button>",
+   "checks": [
+    {
+     "msg": "A form with id f1",
+     "sel": "form#f1"
+    },
+    {
+     "msg": "A <button form=\"f1\"> outside the form",
+     "sel": "button",
+     "attrs": {
+      "form": "f1"
+     }
+    }
+   ]
+  },
+  "form-validation": {
+   "steps": [
+    "Add an email input that is <code>required</code>",
+    "Add a number input with <code>min=&quot;1&quot;</code> and <code>max=&quot;10&quot;</code>"
+   ],
+   "starter": "",
+   "solution": "<form>\n  <input type=\"email\" required>\n  <input type=\"number\" min=\"1\" max=\"10\">\n</form>",
+   "checks": [
+    {
+     "msg": "A required email input",
+     "sel": "input[type=email]",
+     "has": [
+      "required"
+     ]
+    },
+    {
+     "msg": "A number input with min 1",
+     "sel": "input[type=number]",
+     "attrs": {
+      "min": "1"
+     }
+    },
+    {
+     "msg": "... and max 10",
+     "sel": "input[type=number]",
+     "attrs": {
+      "max": "10"
+     }
+    }
+   ]
+  },
+  "progress-meter": {
+   "steps": [
+    "Add a <code>&lt;progress&gt;</code> with <code>value=&quot;40&quot;</code> and <code>max=&quot;100&quot;</code>",
+    "Add a <code>&lt;meter&gt;</code> with <code>value=&quot;0.6&quot;</code>"
+   ],
+   "starter": "",
+   "solution": "<progress value=\"40\" max=\"100\"></progress>\n<meter value=\"0.6\"></meter>",
+   "checks": [
+    {
+     "msg": "A <progress> with value 40, max 100",
+     "sel": "progress",
+     "attrs": {
+      "value": "40",
+      "max": "100"
+     }
+    },
+    {
+     "msg": "A <meter> with value 0.6",
+     "sel": "meter",
+     "attrs": {
+      "value": "0.6"
+     }
+    }
+   ]
+  },
+  "canvas": {
+   "steps": [
+    "Add a <code>&lt;canvas&gt;</code> with <code>id=&quot;c&quot;</code>, <code>width=&quot;200&quot;</code> and <code>height=&quot;100&quot;</code>",
+    "Add a script that calls <code>getContext</code>"
+   ],
+   "starter": "",
+   "solution": "<canvas id=\"c\" width=\"200\" height=\"100\"></canvas>\n<script>\n  const ctx = document.getElementById(\"c\").getContext(\"2d\");\n  ctx.fillRect(10, 10, 50, 50);\n</script>",
+   "checks": [
+    {
+     "msg": "A <canvas id=\"c\" width=200 height=100>",
+     "sel": "canvas#c",
+     "attrs": {
+      "width": "200",
+      "height": "100"
+     }
+    },
+    {
+     "msg": "A script that uses getContext",
+     "sel": "script",
+     "text": "getContext"
+    }
+   ]
+  },
+  "svg": {
+   "steps": [
+    "Add an <code>&lt;svg&gt;</code> that contains a <code>&lt;circle&gt;</code>",
+    "Give the circle <code>r=&quot;30&quot;</code>"
+   ],
+   "starter": "",
+   "solution": "<svg width=\"100\" height=\"100\">\n  <circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"orange\"/>\n</svg>",
+   "checks": [
+    {
+     "msg": "An <svg> with a <circle>",
+     "sel": "svg circle"
+    },
+    {
+     "msg": "The circle has r=30",
+     "sel": "svg circle",
+     "attrs": {
+      "r": "30"
+     }
+    }
+   ]
+  },
+  "media": {
+   "steps": [
+    "Add a <code>&lt;video&gt;</code> with the <code>controls</code> attribute",
+    "Inside it add a <code>&lt;source&gt;</code> with <code>src=&quot;movie.mp4&quot;</code>"
+   ],
+   "starter": "",
+   "solution": "<video controls>\n  <source src=\"movie.mp4\" type=\"video/mp4\">\n</video>",
+   "checks": [
+    {
+     "msg": "A <video> with controls",
+     "sel": "video",
+     "has": [
+      "controls"
+     ]
+    },
+    {
+     "msg": "A <source> with src movie.mp4",
+     "sel": "video source",
+     "attrs": {
+      "src": "movie.mp4"
+     }
+    }
+   ]
+  },
+  "video": {
+   "steps": [
+    "Add a <code>&lt;video&gt;</code> with <code>width=&quot;320&quot;</code>, <code>controls</code> and <code>src=&quot;clip.mp4&quot;</code>"
+   ],
+   "starter": "",
+   "solution": "<video width=\"320\" controls src=\"clip.mp4\"></video>",
+   "checks": [
+    {
+     "msg": "A <video> with width 320",
+     "sel": "video",
+     "attrs": {
+      "width": "320"
+     }
+    },
+    {
+     "msg": "It has controls",
+     "sel": "video",
+     "has": [
+      "controls"
+     ]
+    },
+    {
+     "msg": "src clip.mp4",
+     "sel": "video",
+     "attrs": {
+      "src": "clip.mp4"
+     }
+    }
+   ]
+  },
+  "audio": {
+   "steps": [
+    "Add an <code>&lt;audio&gt;</code> with <code>controls</code> and <code>src=&quot;song.mp3&quot;</code>"
+   ],
+   "starter": "",
+   "solution": "<audio controls src=\"song.mp3\"></audio>",
+   "checks": [
+    {
+     "msg": "An <audio> with controls",
+     "sel": "audio",
+     "has": [
+      "controls"
+     ]
+    },
+    {
+     "msg": "src song.mp3",
+     "sel": "audio",
+     "attrs": {
+      "src": "song.mp3"
+     }
+    }
+   ]
+  },
+  "youtube": {
+   "steps": [
+    "Embed a video with an <code>&lt;iframe&gt;</code> whose <code>src</code> contains <code>youtube.com/embed/</code>",
+    "Give it a <code>title</code>"
+   ],
+   "starter": "",
+   "solution": "<iframe width=\"420\" height=\"315\" src=\"https://www.youtube.com/embed/VIDEO_ID\" title=\"My video\"></iframe>",
+   "checks": [
+    {
+     "msg": "An <iframe> with youtube.com/embed in its src",
+     "sel": "iframe",
+     "inc": {
+      "src": "youtube.com/embed/"
+     }
+    },
+    {
+     "msg": "A title attribute",
+     "sel": "iframe",
+     "has": [
+      "title"
+     ]
+    }
+   ]
+  },
+  "accessibility": {
+   "steps": [
+    "Add an image with <code>src=&quot;logo.png&quot;</code> and descriptive <code>alt</code> text",
+    "Add a button that has the text <code>Search</code>"
+   ],
+   "starter": "",
+   "solution": "<img src=\"logo.png\" alt=\"Academy logo\">\n<button>Search</button>",
+   "checks": [
+    {
+     "msg": "An <img> with a non-empty alt",
+     "sel": "img[alt]:not([alt=\"\"])"
+    },
+    {
+     "msg": "A <button> that says Search",
+     "sel": "button",
+     "text": "Search"
+    }
+   ]
+  },
+  "aria": {
+   "steps": [
+    "Add a <code>&lt;button&gt;</code> with the <code>aria-label</code> <code>Close</code>",
+    "Add a <code>&lt;div&gt;</code> with <code>role=&quot;alert&quot;</code>"
+   ],
+   "starter": "",
+   "solution": "<button aria-label=\"Close\">X</button>\n<div role=\"alert\">Saved!</div>",
+   "checks": [
+    {
+     "msg": "A <button aria-label=\"Close\">",
+     "sel": "button",
+     "attrs": {
+      "aria-label": "Close"
+     }
+    },
+    {
+     "msg": "A <div role=\"alert\">",
+     "sel": "div",
+     "attrs": {
+      "role": "alert"
+     }
+    }
+   ]
+  },
+  "keyboard-focus": {
+   "steps": [
+    "Make a <code>&lt;div&gt;</code> focusable with <code>tabindex=&quot;0&quot;</code>",
+    "Add a second element with <code>tabindex=&quot;-1&quot;</code>"
+   ],
+   "starter": "",
+   "solution": "<div tabindex=\"0\">Focus me</div>\n<div tabindex=\"-1\">Only by script</div>",
+   "checks": [
+    {
+     "msg": "tabindex=\"0\"",
+     "sel": "[tabindex]",
+     "attrs": {
+      "tabindex": "0"
+     }
+    },
+    {
+     "msg": "tabindex=\"-1\"",
+     "sel": "[tabindex]",
+     "attrs": {
+      "tabindex": "-1"
+     }
+    }
+   ]
+  },
+  "landmarks": {
+   "steps": [
+    "Use a <code>&lt;nav&gt;</code> with an <code>aria-label</code>",
+    "Add a <code>&lt;main&gt;</code> that holds an <code>&lt;h1&gt;</code>"
+   ],
+   "starter": "",
+   "solution": "<nav aria-label=\"Main\">Menu</nav>\n<main>\n  <h1>Page</h1>\n</main>",
+   "checks": [
+    {
+     "msg": "A <nav> with an aria-label",
+     "sel": "nav",
+     "has": [
+      "aria-label"
+     ]
+    },
+    {
+     "msg": "A <main> with an <h1>",
+     "sel": "main h1"
+    }
+   ]
+  },
+  "skip-links": {
+   "steps": [
+    "Add a link <code>&lt;a href=&quot;#main&quot;&gt;</code> that says <code>Skip to content</code>",
+    "Add a <code>&lt;main&gt;</code> with <code>id=&quot;main&quot;</code>"
+   ],
+   "starter": "",
+   "solution": "<a href=\"#main\">Skip to content</a>\n<nav>Menu</nav>\n<main id=\"main\">Content</main>",
+   "checks": [
+    {
+     "msg": "A link to #main that says Skip to content",
+     "sel": "a",
+     "text": "Skip to content",
+     "attrs": {
+      "href": "#main"
+     }
+    },
+    {
+     "msg": "A <main> with id main",
+     "sel": "main#main"
+    }
+   ]
+  },
+  "color-contrast": {
+   "steps": [
+    "Write a paragraph with dark text (<code>color: #222</code>) on a light background (<code>background: #fff</code>) using the <code>style</code> attribute"
+   ],
+   "starter": "",
+   "solution": "<p style=\"color: #222; background: #fff;\">Easy to read</p>",
+   "checks": [
+    {
+     "msg": "A <p> with a style attribute",
+     "sel": "p",
+     "has": [
+      "style"
+     ]
+    },
+    {
+     "msg": "Text colour #222",
+     "sel": "p",
+     "inc": {
+      "style": "#222"
+     }
+    },
+    {
+     "msg": "Background #fff",
+     "sel": "p",
+     "inc": {
+      "style": "#fff"
+     }
+    }
+   ]
+  },
+  "web-apis": {
+   "steps": [
+    "Add a <code>&lt;button id=&quot;go&quot;&gt;</code> and a script that listens for a <code>click</code>"
+   ],
+   "starter": "",
+   "solution": "<button id=\"go\">Go</button>\n<script>\n  document.getElementById(\"go\").addEventListener(\"click\", () => alert(\"Hi\"));\n</script>",
+   "checks": [
+    {
+     "msg": "A button with id go",
+     "sel": "button#go"
+    },
+    {
+     "msg": "A script with addEventListener",
+     "sel": "script",
+     "text": "addEventListener"
+    }
+   ]
+  },
+  "drag-drop": {
+   "steps": [
+    "Make a <code>&lt;div&gt;</code> draggable with <code>draggable=&quot;true&quot;</code>",
+    "Add a drop zone <code>&lt;div id=&quot;zone&quot;&gt;</code>"
+   ],
+   "starter": "",
+   "solution": "<div draggable=\"true\">Drag me</div>\n<div id=\"zone\">Drop here</div>",
+   "checks": [
+    {
+     "msg": "draggable=\"true\"",
+     "sel": "div",
+     "attrs": {
+      "draggable": "true"
+     }
+    },
+    {
+     "msg": "A div with id zone",
+     "sel": "div#zone"
+    }
+   ]
+  },
+  "popover": {
+   "steps": [
+    "Add a button with <code>popovertarget=&quot;tip&quot;</code>",
+    "Add a <code>&lt;div&gt;</code> with <code>id=&quot;tip&quot;</code> and the <code>popover</code> attribute"
+   ],
+   "starter": "",
+   "solution": "<button popovertarget=\"tip\">Show</button>\n<div id=\"tip\" popover>Hello!</div>",
+   "checks": [
+    {
+     "msg": "A button with popovertarget=tip",
+     "sel": "button",
+     "attrs": {
+      "popovertarget": "tip"
+     }
+    },
+    {
+     "msg": "A div#tip with popover",
+     "sel": "div#tip",
+     "has": [
+      "popover"
+     ]
+    }
+   ]
+  },
+  "web-components": {
+   "steps": [
+    "Use a custom element named <code>&lt;my-card&gt;</code> with some text inside"
+   ],
+   "starter": "",
+   "solution": "<my-card>Hello</my-card>",
+   "checks": [
+    {
+     "msg": "A <my-card> element",
+     "sel": "my-card"
+    }
+   ]
+  },
+  "security": {
+   "steps": [
+    "Add a link with <code>target=&quot;_blank&quot;</code> and <code>rel=&quot;noopener noreferrer&quot;</code>",
+    "The link text should be <code>Safe link</code>"
+   ],
+   "starter": "",
+   "solution": "<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">Safe link</a>",
+   "checks": [
+    {
+     "msg": "A link that says Safe link",
+     "sel": "a",
+     "text": "Safe link"
+    },
+    {
+     "msg": "target=\"_blank\"",
+     "sel": "a",
+     "attrs": {
+      "target": "_blank"
+     }
+    },
+    {
+     "msg": "rel includes noopener",
+     "sel": "a",
+     "inc": {
+      "rel": "noopener"
+     }
+    }
+   ]
+  },
+  "advanced-forms": {
+   "steps": [
+    "Group fields with a <code>&lt;fieldset&gt;</code> that has a <code>&lt;legend&gt;</code>",
+    "Add an input with a <code>list</code> attribute and a matching <code>&lt;datalist&gt;</code>"
+   ],
+   "starter": "",
+   "solution": "<fieldset>\n  <legend>Pick</legend>\n  <input list=\"cities\">\n  <datalist id=\"cities\"><option value=\"Pune\"><option value=\"Delhi\"></datalist>\n</fieldset>",
+   "checks": [
+    {
+     "msg": "A <fieldset> with a <legend>",
+     "sel": "fieldset legend"
+    },
+    {
+     "msg": "An <input list>",
+     "sel": "input",
+     "has": [
+      "list"
+     ]
+    },
+    {
+     "msg": "A <datalist>",
+     "sel": "datalist"
+    }
+   ]
+  }
+ }
+}
