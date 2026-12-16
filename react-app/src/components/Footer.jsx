@@ -2,7 +2,16 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { subjects } from '../subjects.js'
 import { LogoMark } from './Logo.jsx'
-import { ArrowRight } from './icons.jsx'
+import { ClockIcon, PhoneIcon, PinIcon } from './icons.jsx'
+
+// Academy contact details (from the academy's Google listing)
+const CONTACT = {
+  address: ['Shop No 16, Arihant Darshan CHS Ltd,', '90 Feet Rd, above IDBI Bank, Venkatesh Park,', 'Bhayandar West, Mira Bhayandar,', 'Maharashtra 401101'],
+  phoneLabel: '+91 91379 31761',
+  phoneHref: 'tel:+919137931761',
+  hours: ['Mon–Sat: 9:00 AM – 9:00 PM', 'Sun: 9:00 AM – 1:00 PM'],
+}
+const MAPS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Cursor Computers Academy, ' + CONTACT.address.join(' '))}`
 
 const totals = {
   topics: subjects.reduce((n, s) => n + s.theory.topics.length, 0),
@@ -38,7 +47,7 @@ export default function Footer() {
         <div className="pointer-events-none absolute -bottom-32 left-10 size-72 rounded-full bg-gold-500/10 blur-3xl" />
 
         <div className="relative mx-auto max-w-[1400px] px-4 pb-8 pt-14 sm:px-6">
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_0.8fr_1.4fr]">
             <div>
               <div className="flex items-center gap-3">
                 <span className="grid size-12 place-items-center rounded-xl bg-white/95"><LogoMark size={30} /></span>
@@ -59,14 +68,22 @@ export default function Footer() {
             <Col title="Learn">
               <A to="/notes">Notes</A><A to="/programs">Programs</A><A to="/quiz">Quizzes</A><A to="/">Home</A>
             </Col>
-            <Col title="Start Here">
-              <A to="/python/theory/intro">Introduction to Python</A>
-              <A to="/mysql/theory/intro">Introduction to MySQL</A>
-              <A to="/java/theory/intro">Introduction to Java</A>
-              <li>
-                <Link to="/notes" className="mt-1 inline-flex items-center gap-2 rounded-lg bg-gold-500 px-4 py-2 text-sm font-bold text-brand-900 transition hover:bg-gold-400">Browse all notes <ArrowRight size={16} /></Link>
-              </li>
-            </Col>
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-gold-400">Contact Us</h3>
+              <ul className="mt-4 space-y-4 text-sm text-white/75">
+                <li className="flex gap-3"><PinIcon size={18} className="mt-0.5 shrink-0 text-gold-400" />
+                  <address className="not-italic leading-relaxed">{CONTACT.address.map((l) => <span key={l} className="block">{l}</span>)}
+                    <a href={MAPS} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-block font-semibold text-gold-400 hover:underline hover:underline-offset-4">Get directions &rarr;</a>
+                  </address>
+                </li>
+                <li className="flex items-center gap-3"><PhoneIcon size={18} className="shrink-0 text-gold-400" />
+                  <a href={CONTACT.phoneHref} className="font-semibold text-white hover:underline hover:decoration-gold-500 hover:underline-offset-4">{CONTACT.phoneLabel}</a>
+                </li>
+                <li className="flex gap-3"><ClockIcon size={18} className="mt-0.5 shrink-0 text-gold-400" />
+                  <span className="leading-relaxed">{CONTACT.hours.map((l) => <span key={l} className="block">{l}</span>)}</span>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between pr-14">
