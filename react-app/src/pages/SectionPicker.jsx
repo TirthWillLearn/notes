@@ -10,6 +10,9 @@ const BLURB = {
   java: 'Explore Java fundamentals, object-oriented programming and core concepts.',
   php: 'Learn PHP syntax, server-side programming and web development concepts.',
   advjava: 'Explore advanced Java concepts and enterprise development topics.',
+  html: 'Learn to build web pages with tags, links, images, tables and forms.',
+  css: 'Style web pages with colours, layouts, Flexbox, Grid and animations.',
+  javascript: 'Learn variables, functions, the DOM and events to make pages interactive.',
 }
 
 const META = {
@@ -72,12 +75,12 @@ export default function SectionPicker({ kind }) {
         <section aria-label={`${m.cardTitle} subjects`} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {subjects.map((s, i) => (
             <Link key={s.slug} to={`/${s.slug}/${m.to}`}
-              className={`group relative flex items-start gap-5 overflow-hidden rounded-2xl border border-line bg-white p-5 pb-6 shadow-card transition duration-200 hover:-translate-y-1 hover:border-brand-200 hover:shadow-pop sm:p-6 sm:pb-7 ${span(i, subjects.length)} ${i === 4 ? 'sm:col-span-2' : ''}`}>
+              className={`group relative flex items-start gap-5 overflow-hidden rounded-2xl border border-line bg-white p-5 pb-6 shadow-card transition duration-200 hover:-translate-y-1 hover:border-brand-200 hover:shadow-pop sm:p-6 sm:pb-7 ${span(i, subjects.length)}`}>
               <SubjectIcon subject={s} size={72} />
-              <div className="min-w-0 flex-1">
+              <div className="flex min-w-0 flex-1 flex-col self-stretch">
                 <h2 className="text-xl font-extrabold tracking-tight text-ink">{s.name} {m.cardTitle}</h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{m.desc(s)}</p>
-                <div className="mt-4 flex items-center justify-between">
+                <div className="mt-auto flex items-center justify-between pt-4">
                   <span className="inline-flex items-center gap-2 rounded-lg bg-brand-50 px-3 py-1.5 text-sm font-bold text-brand-700"><m.Icon size={16} />{m.count(s)}</span>
                   <span className="grid size-9 place-items-center rounded-full border border-line text-brand-600 transition group-hover:border-brand-600 group-hover:bg-brand-600 group-hover:text-white"><ArrowRight size={16} className="transition group-hover:translate-x-0.5" /></span>
                 </div>
