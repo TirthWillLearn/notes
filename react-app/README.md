@@ -22,6 +22,15 @@ npm run build    # outputs dist/
 
 A program's `output` is `{"type":"text","text":"..."}`, `{"type":"table",...}` (SQL) or `{"type":"preview"}`. With `preview` the website shows the solution's HTML live in a sandboxed frame; this is used for the HTML and CSS subjects. Code examples written as `HTML`, plain `JavaScript` or `Python` get a **Try it** editor.
 
+## Search engines and share previews (SEO)
+- `src/seoText.js`: the title and description for every kind of page. Edit the wording here.
+- `src/academy.js`: address, phone, email and opening hours (used by the footer, About, Classes, FAQ and Google's business data). `mapsUrl` can hold the verified Google Maps link.
+- `src/faq.js`: the FAQ questions and answers.
+- `scripts/seo.mjs` runs after `vite build` and writes one HTML file per page with that page's own title, description and share tags (so Google, WhatsApp and Instagram see them even though they do not run JavaScript), plus `sitemap.xml` and `robots.txt`.
+- The site address is taken from `SITE_URL`, or on Vercel from `VERCEL_PROJECT_PRODUCTION_URL` (set automatically). Without an address the sitemap, canonical links and the share image are skipped. If you add a custom domain, set `SITE_URL` in Vercel's project settings.
+- `public/og-image.jpg` (1200x630) is the picture shown when a link is shared.
+- Academy pages: `src/pages/About.jsx`, `Classes.jsx`, `FAQ.jsx`. The subject list on Classes comes from the subject data automatically.
+
 ## Deploying to Vercel
 1. Import the GitHub repository at vercel.com (Add New -> Project).
 2. Set **Root Directory** to `react-app` (Framework Preset: Vite, build `npm run build`, output `dist`).

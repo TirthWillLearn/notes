@@ -4,10 +4,13 @@ import SubjectHeader from '../components/SubjectHeader.jsx'
 import Breadcrumbs from '../components/Breadcrumbs.jsx'
 import { useVisited } from '../components/useVisited.js'
 import { ArrowRight, BookIcon, ChevronRight, CheckIcon, CodeIcon, TrophyIcon } from '../components/icons.jsx'
+import { usePageMeta, subjectStats } from '../usePageMeta.js'
+import { META } from '../seoText.js'
 
 export default function SubjectIndex() {
   const s = getSubject(useParams().slug)
   const [visited] = useVisited(s?.slug ?? '')
+  usePageMeta(s ? META.subject(subjectStats(s)) : META.home())
   if (!s) return <Navigate to="/" replace />
   const topics = s.theory.topics
   const pct = Math.round((visited.filter((v) => topics.some((t) => t.id === v)).length / topics.length) * 100)

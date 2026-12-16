@@ -2,22 +2,8 @@ import { Link } from 'react-router-dom'
 import { LogoMark } from './Logo.jsx'
 import { CapIcon, ClockIcon, LayersIcon, MailIcon, PhoneIcon, PinIcon } from './icons.jsx'
 
-/* ------------------------------------------------------------------
-   Academy details. Edit here only.
-   - mapsUrl: paste the verified Google Maps share link of the academy.
-              While null, the link opens a Google Maps search for the address.
-   - ACADEMY: add { label, to } once the page exists. Items without a route are
-              not shown, and the whole column hides until at least one is added.
-------------------------------------------------------------------- */
-const CONTACT = {
-  email: 'info@cursorcomputersacademy.in',
-  phoneLabel: '+91 91379 31761',
-  phoneHref: 'tel:+919137931761',
-  hours: ['Mon – Sat: 9:00 AM – 9:00 PM', 'Sun: 9:00 AM – 1:00 PM'],
-  address: 'Shop No 16, Arihant Darshan CHS Ltd, 90 Feet Rd, above IDBI Bank, Venkatesh Park, Bhayandar West, Mira Bhayandar, Maharashtra 401101',
-  mapsUrl: null,
-}
-const MAPS_HREF = CONTACT.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Cursor Computers Academy, ${CONTACT.address}`)}`
+import { ACADEMY as CONTACT, MAPS_HREF } from '../academy.js'
+// Academy details (address, phone, hours...) live in src/academy.js. Edit them there.
 
 const EXPLORE = [
   { label: 'Home', to: '/' },
@@ -27,8 +13,11 @@ const EXPLORE = [
   { label: 'Quizzes', to: '/quiz' },
   { label: 'Playground', to: '/playground' },
 ]
-// About / Classes / Learning Resources: no pages exist yet, so nothing is shown.
-const ACADEMY = [] // e.g. { label: 'Classes', to: '/classes' }
+const ACADEMY = [
+  { label: 'About Us', to: '/about' },
+  { label: 'Classes', to: '/classes' },
+  { label: 'FAQ', to: '/faq' },
+]
 
 const goToSubjects = () => setTimeout(() => document.getElementById('explore-subjects')?.scrollIntoView({ behavior: 'smooth' }), 300)
 const linkCls = 'inline-block text-[13px] text-white/70 hover:text-white'

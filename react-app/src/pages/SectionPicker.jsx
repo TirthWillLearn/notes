@@ -3,6 +3,8 @@ import { subjects } from '../subjects.js'
 import SubjectIcon from '../components/SubjectIcon.jsx'
 import Breadcrumbs from '../components/Breadcrumbs.jsx'
 import { ArrowRight, BookIcon, CodeIcon, TrophyIcon } from '../components/icons.jsx'
+import { usePageMeta } from '../usePageMeta.js'
+import { META as SEO } from '../seoText.js'
 
 const BLURB = {
   python: 'Learn Python fundamentals, programming concepts and practical examples.',
@@ -56,6 +58,7 @@ function Cap() {
 
 export default function SectionPicker({ kind }) {
   const m = META[kind]
+  usePageMeta(SEO[kind]())
   return (
     <main className="bg-gradient-to-b from-brand-50 via-[var(--surface)] to-[var(--surface)] pb-4">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">

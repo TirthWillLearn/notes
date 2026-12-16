@@ -3,6 +3,8 @@ import { Navigate, useParams } from 'react-router-dom'
 import SubjectHeader from '../components/SubjectHeader.jsx'
 import Breadcrumbs from '../components/Breadcrumbs.jsx'
 import { getSubject } from '../subjects.js'
+import { usePageMeta, subjectStats } from '../usePageMeta.js'
+import { META } from '../seoText.js'
 
 const SECONDS = 30
 const PASS = 60 // pass mark (%) for the final test
@@ -217,6 +219,7 @@ function QuizFlow({ subject }) {
 
 export default function Quiz() {
   const s = getSubject(useParams().slug)
+  usePageMeta(s ? META.subjectQuiz(subjectStats(s)) : META.quiz())
   if (!s) return <Navigate to="/" replace />
   return (
     <>

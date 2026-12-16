@@ -3,6 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom'
 import Runner from '../components/Runner.jsx'
 import HtmlRunner from '../components/HtmlRunner.jsx'
 import { TerminalIcon } from '../components/icons.jsx'
+import { usePageMeta } from '../usePageMeta.js'
+import { META } from '../seoText.js'
 
 const LANGS = {
   python: { label: 'Python', code: `# Edit this code and press Run\nname = input("Your name: ")\nprint("Hello,", name + "!")\n\nfor i in range(1, 6):\n    print(i, "x 7 =", i * 7)\n` , input: 'Asha' },
@@ -12,6 +14,7 @@ const LANGS = {
 const KEY = (l) => `cca-playground-${l}`
 
 export default function Playground() {
+  usePageMeta(META.playground())
   const [params, setParams] = useSearchParams()
   const lang = LANGS[params.get('lang')] ? params.get('lang') : 'python'
   const [code, setCode] = useState(() => localStorage.getItem(KEY(lang)) ?? LANGS[lang].code)

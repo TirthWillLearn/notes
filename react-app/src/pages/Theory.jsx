@@ -10,6 +10,8 @@ import { useVisited } from '../components/useVisited.js'
 import MatchBar from '../components/MatchBar.jsx'
 import { highlightHtml, wordsFrom } from '../components/Highlight.jsx'
 import { CloseIcon, ListIcon } from '../components/icons.jsx'
+import { usePageMeta, subjectStats } from '../usePageMeta.js'
+import { META } from '../seoText.js'
 
 // Give every <h2> an id (for "On this page") and collect them.
 function prepare(topic, words) {
@@ -72,6 +74,7 @@ export default function Theory() {
     return () => clearTimeout(t)
   }, [topic, words])
   useEffect(() => { if (topic) mark(topic.id) }, [topic, mark])
+  usePageMeta(!s ? META.home() : topicId && topic ? META.topic(subjectStats(s), topic) : META.subjectNotes(subjectStats(s)))
   if (!s) return <Navigate to="/" replace />
   if (!topic) return <Navigate to={`/${slug}/theory`} replace />
 
