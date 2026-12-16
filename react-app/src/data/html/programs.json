@@ -1,0 +1,902 @@
+[
+  {
+    "num": 1,
+    "title": "My First Web Page",
+    "question": "Write a complete HTML5 page that shows the text Hello, World! on the screen.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n  <title>My First Page</title>\n</head>\n<body>\n  <!-- Everything inside body is visible -->\n  <h1>Hello, World!</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 2,
+    "title": "Page With Language and Charset",
+    "question": "Create a page that declares the language as English and sets the UTF-8 character set.",
+    "solution": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Language Demo</title>\n</head>\n<body>\n  <h1>Welcome</h1>\n  <p>This page uses UTF-8, so symbols like caf&eacute; and ₹ display correctly.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 3,
+    "title": "All Six Headings",
+    "question": "Show all six heading levels, from h1 to h6.",
+    "solution": "<h1>Heading 1</h1>\n<h2>Heading 2</h2>\n<h3>Heading 3</h3>\n<h4>Heading 4</h4>\n<h5>Heading 5</h5>\n<h6>Heading 6</h6>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 4,
+    "title": "Paragraphs",
+    "question": "Write a page with two paragraphs of text.",
+    "solution": "<h2>About Me</h2>\n<p>My name is Riya. I am learning HTML and I enjoy building small web pages.</p>\n<p>HTML ignores extra spaces       and\nline breaks inside a paragraph, so this text still\nflows as one normal paragraph.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 5,
+    "title": "Line Breaks",
+    "question": "Use the br tag to show an address on several lines inside one paragraph.",
+    "solution": "<p>\n  Cursor Computers Academy<br>\n  12 Main Road<br>\n  Ahmedabad, Gujarat<br>\n  India\n</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 6,
+    "title": "Horizontal Rule",
+    "question": "Separate two sections of a page with a horizontal line.",
+    "solution": "<h2>Morning</h2>\n<p>Wake up, exercise and have breakfast.</p>\n<hr>\n<h2>Evening</h2>\n<p>Study HTML and relax.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 7,
+    "title": "Preformatted Text",
+    "question": "Use the pre tag to keep spaces and line breaks exactly as typed.",
+    "solution": "<h3>A small poem</h3>\n<pre>\n  Roses are red,\n    Violets are blue,\n      HTML is fun,\n        And so are you.\n</pre>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 8,
+    "title": "Text Formatting Tags",
+    "question": "Show bold, italic, underlined, marked, small, deleted and inserted text.",
+    "solution": "<p><b>Bold text</b></p>\n<p><strong>Strong (important) text</strong></p>\n<p><i>Italic text</i></p>\n<p><em>Emphasized text</em></p>\n<p><mark>Highlighted text</mark></p>\n<p><small>Small text</small></p>\n<p><del>Deleted text</del> <ins>Inserted text</ins></p>\n<p><u>Underlined text</u></p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 9,
+    "title": "Subscript and Superscript",
+    "question": "Write the chemical formula H2O and the math expression x squared plus 5.",
+    "solution": "<p>Water is H<sub>2</sub>O.</p>\n<p>Carbon dioxide is CO<sub>2</sub>.</p>\n<p>Area of a square: x<sup>2</sup> + 5</p>\n<p>This is the 1<sup>st</sup> of the month.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 10,
+    "title": "Quotations",
+    "question": "Show a block quotation, a short inline quote and an abbreviation.",
+    "solution": "<p>A famous saying:</p>\n<blockquote cite=\"https://example.com\">\n  The only way to learn a new programming language is by writing programs in it.\n</blockquote>\n<p>She said <q>practice every day</q> and smiled.</p>\n<p>Use <abbr title=\"HyperText Markup Language\">HTML</abbr> to build pages.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 11,
+    "title": "Citation and Address",
+    "question": "Use the cite and address tags correctly.",
+    "solution": "<p>My favourite book is <cite>The Little Prince</cite>.</p>\n<address>\n  Written by <b>Cursor Computers Academy</b><br>\n  Visit us at 12 Main Road<br>\n  Phone: 0123 456 789\n</address>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 12,
+    "title": "HTML Comments",
+    "question": "Add a comment that is not shown on the page and one that hides a line of code.",
+    "solution": "<h1>Comments</h1>\n<!-- This comment is not displayed in the browser -->\n<p>You can see this paragraph.</p>\n<!-- <p>This paragraph is commented out, so it is hidden.</p> -->\n<p>Comments help you explain your code.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 13,
+    "title": "Color Names",
+    "question": "Give three paragraphs different colors using color names and the style attribute.",
+    "solution": "<p style=\"color:red\">This text is red.</p>\n<p style=\"color:blue\">This text is blue.</p>\n<p style=\"color:green\">This text is green.</p>\n<p style=\"color:tomato\">Tomato is also a valid color name.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 14,
+    "title": "Background Colors",
+    "question": "Give a page section and some text different background colors.",
+    "solution": "<h1 style=\"background-color:lightblue\">Light blue heading</h1>\n<p style=\"background-color:lightyellow\">A paragraph on a light yellow background.</p>\n<div style=\"background-color:pink; padding:10px\">A div with pink background and padding.</div>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 15,
+    "title": "HEX, RGB and HSL Colors",
+    "question": "Show the same family of colors written as HEX, RGB and HSL values.",
+    "solution": "<p style=\"background-color:#ff6347\">HEX: #ff6347</p>\n<p style=\"background-color:rgb(255, 99, 71)\">RGB: rgb(255, 99, 71)</p>\n<p style=\"background-color:hsl(9, 100%, 64%)\">HSL: hsl(9, 100%, 64%)</p>\n<p style=\"background-color:rgba(255, 99, 71, 0.4)\">RGBA with 40% opacity</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 16,
+    "title": "Border Colors",
+    "question": "Draw boxes with different border colors and styles.",
+    "solution": "<h2 style=\"border:2px solid red\">Solid red border</h2>\n<h2 style=\"border:3px dashed blue\">Dashed blue border</h2>\n<h2 style=\"border:4px dotted green\">Dotted green border</h2>\n<h2 style=\"border:5px double purple\">Double purple border</h2>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 17,
+    "title": "Text Style Attribute",
+    "question": "Use the style attribute to change font, size, alignment and color of text.",
+    "solution": "<h1 style=\"text-align:center; color:navy\">Centered Title</h1>\n<p style=\"font-family:Verdana; font-size:20px\">Verdana text, 20 pixels.</p>\n<p style=\"font-family:'Times New Roman'; font-size:24px; color:darkgreen\">Times New Roman text, 24 pixels.</p>\n<p style=\"text-align:right\">Right aligned text.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 18,
+    "title": "Internal CSS",
+    "question": "Use a style element in the head to style all paragraphs and the h1 heading.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { background-color: #f0f4f8; font-family: Arial, sans-serif; }\n    h1 { color: #2c5282; text-align: center; }\n    p { color: #444; font-size: 18px; }\n  </style>\n</head>\n<body>\n  <h1>Internal CSS</h1>\n  <p>All paragraphs share the same style.</p>\n  <p>This is another styled paragraph.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 19,
+    "title": "Inline Style vs Internal Style",
+    "question": "Show that an inline style overrides a rule written in the style element.",
+    "solution": "<style>\n  p { color: gray; }\n</style>\n<p>This paragraph uses the style rule (gray).</p>\n<p style=\"color:crimson\">This paragraph uses an inline style (crimson), which wins.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 20,
+    "title": "Simple Link",
+    "question": "Create a link that opens a web page when clicked.",
+    "solution": "<h2>Useful Links</h2>\n<p>Visit <a href=\"https://www.example.com\">Example.com</a> to learn more.</p>\n<p>Links are usually blue and underlined.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 21,
+    "title": "Link Targets",
+    "question": "Make one link open in a new tab and another in the same tab.",
+    "solution": "<p><a href=\"https://www.example.com\">Opens in the same tab</a></p>\n<p><a href=\"https://www.example.com\" target=\"_blank\" rel=\"noopener\">Opens in a new tab</a></p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 22,
+    "title": "Email and Phone Links",
+    "question": "Create a mailto link and a tel link.",
+    "solution": "<p>Email us:\n  <a href=\"mailto:info@example.com\">info@example.com</a></p>\n<p>Call us:\n  <a href=\"tel:+911234567890\">+91 123 456 7890</a></p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 23,
+    "title": "Bookmark Links Inside a Page",
+    "question": "Make a link at the top that jumps to a section at the bottom using an id.",
+    "solution": "<p><a href=\"#end\">Jump to the end</a></p>\n<p style=\"height:300px; background:#eef\">Scroll space...</p>\n<h2 id=\"end\">The End</h2>\n<p>You jumped here using a bookmark link.</p>\n<a href=\"#top\">Back to top</a>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 24,
+    "title": "Styled Links",
+    "question": "Style a link with different colors for normal and hover states, and remove its underline.",
+    "solution": "<style>\n  a { color: green; text-decoration: none; font-size: 20px; }\n  a:hover { color: red; text-decoration: underline; }\n</style>\n<p><a href=\"#\">Hover over this link</a></p>\n<p><a href=\"#\" style=\"background:#ffd54f; padding:6px 12px; color:#333\">A button-like link</a></p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 25,
+    "title": "Link Tooltip With Title",
+    "question": "Add a title attribute to a link so a tooltip shows on hover.",
+    "solution": "<p>Hover over the link:</p>\n<a href=\"https://www.example.com\" title=\"Go to the Example website\">Example website</a>\n<p>The title attribute shows extra information.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 26,
+    "title": "Insert an Image",
+    "question": "Show an image using an inline SVG data URI with alt text.",
+    "solution": "<h2>My Picture</h2>\n<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%234a90d9'/%3E%3Ccircle cx='60' cy='40' r='22' fill='%23ffd54f'/%3E%3C/svg%3E\" alt=\"A yellow sun on a blue sky\" width=\"120\" height=\"80\">",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 27,
+    "title": "Image Size",
+    "question": "Show the same image at two different sizes.",
+    "solution": "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%234a90d9'/%3E%3Ccircle cx='60' cy='40' r='22' fill='%23ffd54f'/%3E%3C/svg%3E\" alt=\"Sky\" width=\"60\" height=\"40\">\n<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%234a90d9'/%3E%3Ccircle cx='60' cy='40' r='22' fill='%23ffd54f'/%3E%3C/svg%3E\" alt=\"Sky\" width=\"240\" height=\"160\">\n<p>Same picture, small and large.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 28,
+    "title": "Image Alt Text",
+    "question": "Show a broken image so the alt text appears instead.",
+    "solution": "<p>This image cannot load, so its alt text is shown:</p>\n<img src=\"missing-photo.jpg\" alt=\"A photo of a red bicycle\" width=\"200\" height=\"40\">",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 29,
+    "title": "Image Border and Style",
+    "question": "Give an image a border, rounded corners and a shadow.",
+    "solution": "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%2343a047'/%3E%3Cpolygon points='60,10 100,70 20,70' fill='%23c8e6c9'/%3E%3C/svg%3E\" alt=\"Green hill\" width=\"180\"\n  style=\"border:4px solid #333; border-radius:12px; box-shadow:4px 4px 8px gray\">",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 30,
+    "title": "Image as a Link",
+    "question": "Make an image clickable by placing it inside an anchor.",
+    "solution": "<a href=\"https://www.example.com\">\n  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%234a90d9'/%3E%3Ccircle cx='60' cy='40' r='22' fill='%23ffd54f'/%3E%3C/svg%3E\" alt=\"Go to Example\" width=\"120\" height=\"80\" style=\"border:2px solid navy\">\n</a>\n<p>Click the picture to follow the link.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 31,
+    "title": "Figure and Figcaption",
+    "question": "Show an image with a caption using figure and figcaption.",
+    "solution": "<figure style=\"margin:10px; display:inline-block\">\n  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%2343a047'/%3E%3Cpolygon points='60,10 100,70 20,70' fill='%23c8e6c9'/%3E%3C/svg%3E\" alt=\"A green mountain\" width=\"160\" height=\"107\">\n  <figcaption>Fig 1: A green mountain.</figcaption>\n</figure>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 32,
+    "title": "Floating Image Beside Text",
+    "question": "Place an image on the left of a paragraph so the text wraps around it.",
+    "solution": "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%234a90d9'/%3E%3Ccircle cx='60' cy='40' r='22' fill='%23ffd54f'/%3E%3C/svg%3E\" alt=\"Sky\" width=\"120\" height=\"80\" style=\"float:left; margin:0 12px 6px 0\">\n<p>The image floats to the left and this paragraph wraps around it. Floating is an easy way to put pictures beside text. Keep writing more words here so that the text runs under the image and you can see the wrapping effect clearly on the page.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 33,
+    "title": "Picture Element",
+    "question": "Use the picture element with a source and a fallback img.",
+    "solution": "<picture>\n  <source media=\"(min-width:600px)\" srcset=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%234a90d9'/%3E%3Ccircle cx='60' cy='40' r='22' fill='%23ffd54f'/%3E%3C/svg%3E\">\n  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%2343a047'/%3E%3Cpolygon points='60,10 100,70 20,70' fill='%23c8e6c9'/%3E%3C/svg%3E\" alt=\"Responsive picture\" width=\"120\" height=\"80\">\n</picture>\n<p>Wide screens get the blue picture; narrow ones the green.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 34,
+    "title": "Favicon and Title in the Head",
+    "question": "Write a head that sets a title and an inline favicon.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n  <title>My Site - Home</title>\n  <!-- the favicon is an inline SVG data URI -->\n  <link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='8' cy='8' r='8' fill='orange'/%3E%3C/svg%3E\">\n</head>\n<body>\n  <h1>Check the browser tab</h1>\n  <p>The title and favicon appear in the tab.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 35,
+    "title": "Basic Table",
+    "question": "Create a table with a header row and three data rows.",
+    "solution": "<table border=\"1\">\n  <tr><th>Name</th><th>Age</th></tr>\n  <tr><td>Asha</td><td>20</td></tr>\n  <tr><td>Ravi</td><td>22</td></tr>\n  <tr><td>Meena</td><td>21</td></tr>\n</table>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 36,
+    "title": "Styled Table",
+    "question": "Style a table with collapsed borders, padding and a colored header.",
+    "solution": "<style>\n  table { border-collapse: collapse; width: 100%; }\n  th, td { border: 1px solid #999; padding: 8px; text-align: left; }\n  th { background: #2c5282; color: white; }\n</style>\n<table>\n  <tr><th>Item</th><th>Price</th></tr>\n  <tr><td>Pen</td><td>10</td></tr>\n  <tr><td>Notebook</td><td>45</td></tr>\n</table>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 37,
+    "title": "Striped Table Rows",
+    "question": "Give alternate table rows different colors and highlight a row on hover.",
+    "solution": "<style>\n  table { border-collapse: collapse; }\n  td, th { padding: 8px 16px; border: 1px solid #ccc; }\n  tr:nth-child(even) { background: #f2f2f2; }\n  tr:hover { background: #ffe9a8; }\n</style>\n<table>\n  <tr><th>Day</th><th>Task</th></tr>\n  <tr><td>Mon</td><td>HTML</td></tr>\n  <tr><td>Tue</td><td>CSS</td></tr>\n  <tr><td>Wed</td><td>Forms</td></tr>\n  <tr><td>Thu</td><td>Practice</td></tr>\n</table>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 38,
+    "title": "Colspan and Rowspan",
+    "question": "Merge table cells across columns and rows.",
+    "solution": "<table border=\"1\" cellpadding=\"8\" style=\"border-collapse:collapse\">\n  <tr><th colspan=\"3\">Weekly Timetable</th></tr>\n  <tr><td rowspan=\"2\">Morning</td><td>Math</td><td>Science</td></tr>\n  <tr><td>English</td><td>Art</td></tr>\n</table>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 39,
+    "title": "Table With Caption and Sections",
+    "question": "Build a table with caption, thead, tbody and tfoot.",
+    "solution": "<table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse\">\n  <caption>Monthly Expenses</caption>\n  <thead><tr><th>Item</th><th>Cost</th></tr></thead>\n  <tbody>\n    <tr><td>Rent</td><td>500</td></tr>\n    <tr><td>Food</td><td>200</td></tr>\n  </tbody>\n  <tfoot><tr><th>Total</th><th>700</th></tr></tfoot>\n</table>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 40,
+    "title": "Unordered List",
+    "question": "Create a bulleted shopping list.",
+    "solution": "<h3>Shopping List</h3>\n<ul>\n  <li>Milk</li>\n  <li>Bread</li>\n  <li>Eggs</li>\n  <li>Apples</li>\n</ul>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 41,
+    "title": "Ordered List",
+    "question": "Create a numbered list of steps.",
+    "solution": "<h3>Make Tea</h3>\n<ol>\n  <li>Boil water</li>\n  <li>Add tea leaves</li>\n  <li>Wait two minutes</li>\n  <li>Pour into a cup</li>\n</ol>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 42,
+    "title": "Ordered List Types",
+    "question": "Show lists numbered with letters, Roman numerals and a custom start.",
+    "solution": "<ol type=\"A\"><li>Capital letters</li><li>Second</li></ol>\n<ol type=\"i\"><li>Roman numerals</li><li>Second</li></ol>\n<ol start=\"5\"><li>Starts at five</li><li>Six</li></ol>\n<ol reversed><li>Counts down</li><li>Two</li><li>One</li></ol>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 43,
+    "title": "Unordered List Styles",
+    "question": "Show bullet styles of circle, square and none.",
+    "solution": "<ul style=\"list-style-type:circle\"><li>Circle</li><li>Bullets</li></ul>\n<ul style=\"list-style-type:square\"><li>Square</li><li>Bullets</li></ul>\n<ul style=\"list-style-type:none\"><li>No</li><li>Bullets</li></ul>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 44,
+    "title": "Nested Lists",
+    "question": "Create a list with a sub-list inside it.",
+    "solution": "<ul>\n  <li>Fruits\n    <ul>\n      <li>Apple</li>\n      <li>Mango</li>\n    </ul>\n  </li>\n  <li>Vegetables\n    <ol>\n      <li>Carrot</li>\n      <li>Spinach</li>\n    </ol>\n  </li>\n</ul>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 45,
+    "title": "Description List",
+    "question": "Make a glossary using dl, dt and dd.",
+    "solution": "<dl>\n  <dt>HTML</dt>\n  <dd>The language used to structure web pages.</dd>\n  <dt>CSS</dt>\n  <dd>The language used to style web pages.</dd>\n</dl>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 46,
+    "title": "Horizontal Navigation From a List",
+    "question": "Turn a list into a horizontal menu bar with CSS.",
+    "solution": "<style>\n  ul { list-style: none; margin: 0; padding: 0; background: #333; overflow: hidden; }\n  li { float: left; }\n  li a { display: block; color: white; padding: 12px 18px; text-decoration: none; }\n  li a:hover { background: #111; }\n</style>\n<ul>\n  <li><a href=\"#\">Home</a></li>\n  <li><a href=\"#\">Courses</a></li>\n  <li><a href=\"#\">About</a></li>\n  <li><a href=\"#\">Contact</a></li>\n</ul>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 47,
+    "title": "Block and Inline Elements",
+    "question": "Show how block elements fill the line while inline elements stay in the flow.",
+    "solution": "<style>\n  div { background: #cde; margin-bottom: 4px; }\n  span { background: #fdc; }\n</style>\n<div>Block one</div>\n<div>Block two</div>\n<p>Inline items: <span>span one</span> <span>span two</span> <b>bold</b></p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 48,
+    "title": "Div Container",
+    "question": "Group a heading and paragraph in a styled div.",
+    "solution": "<div style=\"background:lightgreen; border:2px solid green; padding:15px; width:300px\">\n  <h2>Welcome</h2>\n  <p>This heading and paragraph are grouped inside one div container.</p>\n</div>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 49,
+    "title": "Span for Inline Styling",
+    "question": "Color one word in a sentence using span.",
+    "solution": "<p>My mother has <span style=\"color:blue; font-weight:bold\">blue</span> eyes and my father has <span style=\"color:darkgreen; font-weight:bold\">green</span> eyes.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 50,
+    "title": "Display Inline Block",
+    "question": "Change div elements to display inline-block so they sit side by side.",
+    "solution": "<style>\n  .box { display: inline-block; width: 90px; height: 60px; background: #8ecae6; margin: 4px; text-align: center; line-height: 60px; }\n</style>\n<div class=\"box\">One</div>\n<div class=\"box\">Two</div>\n<div class=\"box\">Three</div>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 51,
+    "title": "Using Classes",
+    "question": "Style several elements with a shared class.",
+    "solution": "<style>\n  .note { background: #fff3cd; border-left: 5px solid #f0ad4e; padding: 8px; margin: 6px 0; }\n</style>\n<p class=\"note\">Remember to save your file.</p>\n<p>A normal paragraph without the class.</p>\n<div class=\"note\">Classes work on any element.</div>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 52,
+    "title": "Multiple Classes",
+    "question": "Give one element two classes at once.",
+    "solution": "<style>\n  .card { border: 2px solid #888; padding: 10px; width: 200px; margin: 6px; }\n  .red { background: #ffcdd2; }\n  .blue { background: #bbdefb; }\n</style>\n<div class=\"card red\">Card with red class</div>\n<div class=\"card blue\">Card with blue class</div>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 53,
+    "title": "Class on Inline Elements",
+    "question": "Use a class with span to highlight words.",
+    "solution": "<style>\n  .hl { background: yellow; font-weight: bold; }\n  .err { color: red; text-decoration: underline wavy; }\n</style>\n<p>This is <span class=\"hl\">important</span> and this is a <span class=\"err\">mistke</span>.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 54,
+    "title": "Using an Id",
+    "question": "Style one unique element with an id and link to it.",
+    "solution": "<style>\n  #banner { background: #6a1b9a; color: white; padding: 14px; text-align: center; }\n</style>\n<div id=\"banner\">Special Banner (id=banner)</div>\n<p>Only one element on a page should use this id.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 55,
+    "title": "Class vs Id",
+    "question": "Use a class for repeated items and an id for one unique item.",
+    "solution": "<style>\n  #title { color: darkred; }\n  .item { color: teal; }\n</style>\n<h2 id=\"title\">Menu</h2>\n<p class=\"item\">Tea</p>\n<p class=\"item\">Coffee</p>\n<p class=\"item\">Juice</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 56,
+    "title": "Data Attributes",
+    "question": "Store extra data on an element with data-* attributes.",
+    "solution": "<ul>\n  <li data-price=\"40\" data-type=\"drink\">Tea - 40 (drink)</li>\n  <li data-price=\"60\" data-type=\"snack\">Samosa - 60 (snack)</li>\n</ul>\n<p>data-* attributes hold custom data without showing it.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 57,
+    "title": "Global Attributes",
+    "question": "Use title, hidden and lang attributes together.",
+    "solution": "<p title=\"I am a tooltip\">Hover this paragraph.</p>\n<p hidden>This paragraph is hidden.</p>\n<p lang=\"fr\">Bonjour tout le monde</p>\n<p contenteditable=\"true\" style=\"border:1px dashed gray\">You can edit this text.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 58,
+    "title": "Simple Iframe",
+    "question": "Embed a small page inside another page using srcdoc.",
+    "solution": "<h3>Page with an iframe</h3>\n<iframe srcdoc=\"<h2 style='color:teal'>I am inside an iframe</h2><p>This is another page.</p>\"\n  width=\"300\" height=\"120\" title=\"Demo frame\"></iframe>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 59,
+    "title": "Iframe Without Border",
+    "question": "Remove the border of an iframe and set a custom size.",
+    "solution": "<iframe srcdoc=\"<body style='background:#e3f2fd'><p>No border here.</p></body>\"\n  width=\"260\" height=\"80\" style=\"border:none\" title=\"Borderless frame\"></iframe>\n<p>The frame has no visible border.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 60,
+    "title": "Iframe With a Colored Border",
+    "question": "Give an iframe a thick colored border.",
+    "solution": "<iframe srcdoc=\"<p>Framed content</p>\" width=\"260\" height=\"70\"\n  style=\"border:4px solid tomato\" title=\"Colored frame\"></iframe>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 61,
+    "title": "Link Targeting an Iframe",
+    "question": "Make a link load its content into a named iframe.",
+    "solution": "<p><a href=\"data:text/html,%3Ch2%3EPage%20One%3C/h2%3E\" target=\"myframe\">Open page one</a></p>\n<iframe name=\"myframe\" width=\"300\" height=\"90\" title=\"Target frame\"\n  srcdoc=\"<p>Click the link above.</p>\"></iframe>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 62,
+    "title": "A Simple Form",
+    "question": "Create a form with name and email fields and a submit button.",
+    "solution": "<form action=\"#\" method=\"get\">\n  <label for=\"name\">Name:</label><br>\n  <input type=\"text\" id=\"name\" name=\"name\"><br><br>\n  <label for=\"mail\">Email:</label><br>\n  <input type=\"email\" id=\"mail\" name=\"email\"><br><br>\n  <input type=\"submit\" value=\"Send\">\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 63,
+    "title": "Labels and Placeholders",
+    "question": "Show text fields with labels and placeholder hints.",
+    "solution": "<form>\n  <p><label for=\"u\">Username</label><br>\n  <input type=\"text\" id=\"u\" name=\"user\" placeholder=\"Enter your username\"></p>\n  <p><label for=\"p\">Password</label><br>\n  <input type=\"password\" id=\"p\" name=\"pass\" placeholder=\"Enter your password\"></p>\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 64,
+    "title": "Radio Buttons",
+    "question": "Let the user choose exactly one option.",
+    "solution": "<p>Choose your favourite language:</p>\n<form>\n  <input type=\"radio\" id=\"h\" name=\"lang\" value=\"html\" checked>\n  <label for=\"h\">HTML</label><br>\n  <input type=\"radio\" id=\"c\" name=\"lang\" value=\"css\">\n  <label for=\"c\">CSS</label><br>\n  <input type=\"radio\" id=\"j\" name=\"lang\" value=\"js\">\n  <label for=\"j\">JavaScript</label>\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 65,
+    "title": "Checkboxes",
+    "question": "Let the user choose many options.",
+    "solution": "<form>\n  <p>Select your hobbies:</p>\n  <input type=\"checkbox\" id=\"r\" name=\"hobby\" value=\"reading\" checked>\n  <label for=\"r\">Reading</label><br>\n  <input type=\"checkbox\" id=\"m\" name=\"hobby\" value=\"music\">\n  <label for=\"m\">Music</label><br>\n  <input type=\"checkbox\" id=\"s\" name=\"hobby\" value=\"sports\">\n  <label for=\"s\">Sports</label>\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 66,
+    "title": "Drop-down List",
+    "question": "Create a select element with options.",
+    "solution": "<form>\n  <label for=\"city\">Choose a city:</label>\n  <select id=\"city\" name=\"city\">\n    <option value=\"ahd\">Ahmedabad</option>\n    <option value=\"mum\" selected>Mumbai</option>\n    <option value=\"del\">Delhi</option>\n    <option value=\"che\">Chennai</option>\n  </select>\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 67,
+    "title": "Grouped Options and Multiple Select",
+    "question": "Group options with optgroup and allow selecting several.",
+    "solution": "<form>\n  <select name=\"food\" multiple size=\"5\">\n    <optgroup label=\"Fruits\">\n      <option>Apple</option>\n      <option selected>Banana</option>\n    </optgroup>\n    <optgroup label=\"Vegetables\">\n      <option>Carrot</option>\n      <option>Potato</option>\n    </optgroup>\n  </select>\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 68,
+    "title": "Textarea",
+    "question": "Add a multi-line text box for comments.",
+    "solution": "<form>\n  <label for=\"msg\">Your message:</label><br>\n  <textarea id=\"msg\" name=\"msg\" rows=\"5\" cols=\"35\" placeholder=\"Write here...\"></textarea>\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 69,
+    "title": "Buttons",
+    "question": "Show the three common button types.",
+    "solution": "<form>\n  <button type=\"submit\">Submit</button>\n  <button type=\"reset\">Reset</button>\n  <button type=\"button\">Plain Button</button>\n  <input type=\"submit\" value=\"Input Submit\">\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 70,
+    "title": "Fieldset and Legend",
+    "question": "Group related form fields in a box with a title.",
+    "solution": "<form>\n  <fieldset>\n    <legend>Personal Details</legend>\n    <label for=\"fn\">First name:</label>\n    <input type=\"text\" id=\"fn\" name=\"fn\"><br><br>\n    <label for=\"ln\">Last name:</label>\n    <input type=\"text\" id=\"ln\" name=\"ln\">\n  </fieldset>\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 71,
+    "title": "Required Fields",
+    "question": "Make fields required and limit the length of text.",
+    "solution": "<form action=\"#\">\n  <label for=\"n\">Name (required):</label>\n  <input type=\"text\" id=\"n\" name=\"n\" required minlength=\"3\" maxlength=\"20\"><br><br>\n  <input type=\"submit\" value=\"Submit\">\n</form>\n<p>Try to submit an empty form.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 72,
+    "title": "Pattern Validation",
+    "question": "Accept only a 4-digit PIN using the pattern attribute.",
+    "solution": "<form action=\"#\">\n  <label for=\"pin\">4-digit PIN:</label>\n  <input type=\"text\" id=\"pin\" name=\"pin\" pattern=\"[0-9]{4}\"\n    title=\"Enter exactly 4 digits\" required>\n  <input type=\"submit\">\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 73,
+    "title": "Readonly, Disabled and Autofocus",
+    "question": "Show readonly, disabled and autofocus attributes.",
+    "solution": "<form>\n  <input type=\"text\" value=\"Read only text\" readonly><br><br>\n  <input type=\"text\" value=\"Disabled text\" disabled><br><br>\n  <input type=\"text\" placeholder=\"I am focused\" autofocus>\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 74,
+    "title": "Datalist",
+    "question": "Give a text field a list of suggestions.",
+    "solution": "<form>\n  <label for=\"br\">Choose a browser:</label>\n  <input list=\"browsers\" id=\"br\" name=\"browser\">\n  <datalist id=\"browsers\">\n    <option value=\"Chrome\">\n    <option value=\"Firefox\">\n    <option value=\"Safari\">\n    <option value=\"Edge\">\n  </datalist>\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 75,
+    "title": "Form Action and Method",
+    "question": "Show a form that sends data with POST and has autocomplete turned off.",
+    "solution": "<form action=\"/submit-page\" method=\"post\" autocomplete=\"off\" target=\"_blank\">\n  <label for=\"q\">Search:</label>\n  <input type=\"text\" id=\"q\" name=\"q\">\n  <button type=\"submit\">Go</button>\n</form>\n<p>action = where to send, method = how to send.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 76,
+    "title": "Number and Range Inputs",
+    "question": "Show a number input with limits and a range slider.",
+    "solution": "<form>\n  <label for=\"age\">Age (1-100):</label>\n  <input type=\"number\" id=\"age\" name=\"age\" min=\"1\" max=\"100\" value=\"18\"><br><br>\n  <label for=\"vol\">Volume:</label>\n  <input type=\"range\" id=\"vol\" name=\"vol\" min=\"0\" max=\"10\" value=\"5\">\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 77,
+    "title": "Date and Time Inputs",
+    "question": "Show date, time and datetime-local pickers.",
+    "solution": "<form>\n  <p><label>Birthday: <input type=\"date\" name=\"bd\" value=\"2000-01-15\"></label></p>\n  <p><label>Time: <input type=\"time\" name=\"t\" value=\"09:30\"></label></p>\n  <p><label>Meeting: <input type=\"datetime-local\" name=\"m\"></label></p>\n  <p><label>Month: <input type=\"month\" name=\"mo\"></label></p>\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 78,
+    "title": "Color, Search and URL Inputs",
+    "question": "Show color picker, search box, URL and telephone inputs.",
+    "solution": "<form>\n  <p><label>Favourite color: <input type=\"color\" value=\"#ff6600\"></label></p>\n  <p><label>Search: <input type=\"search\" placeholder=\"Search...\"></label></p>\n  <p><label>Website: <input type=\"url\" placeholder=\"https://\"></label></p>\n  <p><label>Phone: <input type=\"tel\" placeholder=\"123-456-7890\"></label></p>\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 79,
+    "title": "File and Hidden Inputs",
+    "question": "Show a file chooser and a hidden field.",
+    "solution": "<form action=\"#\" method=\"post\" enctype=\"multipart/form-data\">\n  <label for=\"f\">Upload a file:</label>\n  <input type=\"file\" id=\"f\" name=\"file\"><br><br>\n  <input type=\"hidden\" name=\"userid\" value=\"42\">\n  <input type=\"submit\" value=\"Upload\">\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 80,
+    "title": "Progress, Meter and Output",
+    "question": "Show a progress bar, a meter and an output element.",
+    "solution": "<p>Download: <progress value=\"65\" max=\"100\">65%</progress></p>\n<p>Disk usage: <meter value=\"0.7\" min=\"0\" max=\"1\" low=\"0.3\" high=\"0.8\" optimum=\"0.2\">70%</meter></p>\n<form>\n  <input type=\"range\" id=\"a\" value=\"30\"> <output for=\"a\">30</output>\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 81,
+    "title": "Styled Registration Form",
+    "question": "Build a neat registration form with CSS.",
+    "solution": "<style>\n  form { width: 280px; padding: 16px; border: 1px solid #ccc; border-radius: 8px; background: #fafafa; }\n  input[type=text], input[type=email], input[type=password] { width: 100%; padding: 8px; margin: 4px 0 12px; box-sizing: border-box; }\n  input[type=submit] { background: #2e7d32; color: white; border: 0; padding: 10px 18px; border-radius: 4px; }\n</style>\n<form>\n  <label>Name</label><input type=\"text\" placeholder=\"Your name\">\n  <label>Email</label><input type=\"email\" placeholder=\"you@example.com\">\n  <label>Password</label><input type=\"password\">\n  <input type=\"submit\" value=\"Register\">\n</form>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 82,
+    "title": "Audio Syntax",
+    "question": "Write the audio element with controls and a source.",
+    "solution": "<p>An audio player (no real file is loaded in this demo):</p>\n<audio controls>\n  <source src=\"song.mp3\" type=\"audio/mpeg\">\n  <source src=\"song.ogg\" type=\"audio/ogg\">\n  Your browser does not support the audio element.\n</audio>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 83,
+    "title": "Video Syntax",
+    "question": "Write the video element with size, controls and a poster image.",
+    "solution": "<video width=\"240\" height=\"160\" controls poster=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%234a90d9'/%3E%3Ccircle cx='60' cy='40' r='22' fill='%23ffd54f'/%3E%3C/svg%3E\">\n  <source src=\"movie.mp4\" type=\"video/mp4\">\n  <source src=\"movie.webm\" type=\"video/webm\">\n  Your browser does not support the video tag.\n</video>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 84,
+    "title": "Video Attributes",
+    "question": "Use autoplay-related attributes: muted, loop and preload.",
+    "solution": "<video width=\"240\" height=\"120\" controls muted loop preload=\"none\">\n  <source src=\"clip.mp4\" type=\"video/mp4\">\n  Video not supported.\n</video>\n<p>muted + loop are used together with autoplay on real sites.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 85,
+    "title": "Semantic Page Layout",
+    "question": "Build a page with header, nav, main, article, aside and footer.",
+    "solution": "<style>\n  header, footer { background: #37474f; color: white; padding: 10px; text-align: center; }\n  nav { background: #cfd8dc; padding: 8px; }\n  aside { background: #fff9c4; padding: 8px; }\n  article { padding: 8px; }\n</style>\n<header><h2>My Blog</h2></header>\n<nav><a href=\"#\">Home</a> | <a href=\"#\">Posts</a> | <a href=\"#\">Contact</a></nav>\n<main>\n  <article><h3>First Post</h3><p>Semantic tags describe their purpose.</p></article>\n  <aside>Tip: use semantic elements.</aside>\n</main>\n<footer>&copy; 2025 My Blog</footer>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 86,
+    "title": "Section and Article",
+    "question": "Group content using section and article elements.",
+    "solution": "<section>\n  <h2>Latest News</h2>\n  <article>\n    <h3>HTML is fun</h3>\n    <p>Posted by Asha.</p>\n  </article>\n  <article>\n    <h3>CSS makes it pretty</h3>\n    <p>Posted by Ravi.</p>\n  </article>\n</section>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 87,
+    "title": "Details and Summary",
+    "question": "Create a collapsible section with details and summary.",
+    "solution": "<details>\n  <summary>What is HTML?</summary>\n  <p>HTML is the standard markup language for creating web pages.</p>\n</details>\n<details open>\n  <summary>Is it a programming language?</summary>\n  <p>No. It describes structure; it has no logic.</p>\n</details>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 88,
+    "title": "Time, Mark, Wbr and Bdo",
+    "question": "Show time, mark, wbr and bdo elements.",
+    "solution": "<p>The class starts at <time datetime=\"09:00\">9 AM</time> every day.</p>\n<p>Please <mark>remember</mark> to bring your notebook.</p>\n<p>Very long word: super<wbr>cali<wbr>fragilistic<wbr>expialidocious</p>\n<p><bdo dir=\"rtl\">This text is reversed</bdo></p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 89,
+    "title": "HTML Entities",
+    "question": "Display reserved characters using entities.",
+    "solution": "<p>Show a tag: &lt;p&gt;Hello&lt;/p&gt;</p>\n<p>Ampersand: Tom &amp; Jerry</p>\n<p>Quote marks: &quot;Hi&quot; and &apos;Hi&apos;</p>\n<p>Non&nbsp;&nbsp;&nbsp;breaking spaces</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 90,
+    "title": "Common Symbols",
+    "question": "Show copyright, trademark, euro, rupee and other symbols with entities.",
+    "solution": "<p>&copy; Copyright &nbsp; &reg; Registered &nbsp; &trade; Trademark</p>\n<p>&euro; Euro &nbsp; &pound; Pound &nbsp; &yen; Yen &nbsp; &#8377; Rupee</p>\n<p>&deg; Degree &nbsp; &plusmn; Plus-minus &nbsp; &times; Times &nbsp; &divide; Divide</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 91,
+    "title": "Arrows, Math and Hearts",
+    "question": "Show arrow, math and shape symbols using numeric codes.",
+    "solution": "<p style=\"font-size:24px\">\n  &#8592; &#8593; &#8594; &#8595; &nbsp; &#8734; &nbsp; &#8730; &nbsp; &#8800; &nbsp; &#8804; &#8805;\n</p>\n<p style=\"font-size:24px; color:crimson\">&#9829; &#9733; &#9728; &#9742; &#10004;</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 92,
+    "title": "Emoji With Entities",
+    "question": "Show emoji using decimal code points.",
+    "solution": "<p style=\"font-size:32px\">\n  &#128512; &#128640; &#127775; &#128170; &#127968;\n</p>\n<p>Emoji need the UTF-8 charset to display correctly.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 93,
+    "title": "Two-Column Layout With Float",
+    "question": "Create a left menu and a right content area using float.",
+    "solution": "<style>\n  .menu { float: left; width: 30%; background: #e1f5fe; padding: 10px; box-sizing: border-box; }\n  .content { float: left; width: 70%; background: #f1f8e9; padding: 10px; box-sizing: border-box; }\n  .clear { clear: both; }\n</style>\n<div class=\"menu\">Menu<br>Home<br>About</div>\n<div class=\"content\">Main content goes here.</div>\n<div class=\"clear\"></div>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 94,
+    "title": "Flexbox Layout",
+    "question": "Place three boxes in a row with equal space using flexbox.",
+    "solution": "<style>\n  .row { display: flex; gap: 10px; }\n  .row div { flex: 1; padding: 20px; color: white; text-align: center; }\n</style>\n<div class=\"row\">\n  <div style=\"background:#e53935\">One</div>\n  <div style=\"background:#43a047\">Two</div>\n  <div style=\"background:#1e88e5\">Three</div>\n</div>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 95,
+    "title": "CSS Grid Layout",
+    "question": "Create a header, sidebar, content and footer layout with grid.",
+    "solution": "<style>\n  .grid { display: grid; grid-template-columns: 1fr 3fr; gap: 6px; }\n  .grid div { background: #d1c4e9; padding: 14px; }\n  .full { grid-column: 1 / span 2; background: #9575cd !important; color: white; }\n</style>\n<div class=\"grid\">\n  <div class=\"full\">Header</div>\n  <div>Sidebar</div>\n  <div>Content</div>\n  <div class=\"full\">Footer</div>\n</div>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 96,
+    "title": "Viewport Meta Tag",
+    "question": "Write a mobile-friendly page head with the viewport meta tag.",
+    "solution": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Responsive Page</title>\n</head>\n<body>\n  <h1>Responsive basics</h1>\n  <p>The viewport tag makes the page fit phone screens.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 97,
+    "title": "Responsive Image",
+    "question": "Make an image shrink to fit its container.",
+    "solution": "<style>\n  img { max-width: 100%; height: auto; }\n  .wrap { width: 60%; border: 2px dashed gray; padding: 6px; }\n</style>\n<div class=\"wrap\">\n  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%234a90d9'/%3E%3Ccircle cx='60' cy='40' r='22' fill='%23ffd54f'/%3E%3C/svg%3E\" alt=\"Scaling picture\" width=\"400\" height=\"267\">\n</div>\n<p>The image never overflows its box.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 98,
+    "title": "Media Query",
+    "question": "Change the background color on narrow screens with a media query.",
+    "solution": "<style>\n  body { background: lightgreen; }\n  @media (max-width: 500px) {\n    body { background: lightcoral; }\n  }\n</style>\n<h2>Resize the window</h2>\n<p>Green on wide screens, coral when the width is 500px or less.</p>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 99,
+    "title": "Responsive Columns",
+    "question": "Make columns that stack on small screens.",
+    "solution": "<style>\n  .cols { display: flex; flex-wrap: wrap; gap: 8px; }\n  .cols div { flex: 1 1 150px; background: #ffe0b2; padding: 16px; }\n</style>\n<div class=\"cols\">\n  <div>Column 1</div>\n  <div>Column 2</div>\n  <div>Column 3</div>\n</div>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 100,
+    "title": "Meta Tags for SEO",
+    "question": "Write a head with description, keywords, author and viewport meta tags.",
+    "solution": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"description\" content=\"Learn HTML step by step with examples\">\n  <meta name=\"keywords\" content=\"HTML, tutorial, beginners\">\n  <meta name=\"author\" content=\"Cursor Computers Academy\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Learn HTML</title>\n</head>\n<body>\n  <h1>Learn HTML</h1>\n  <p>Meta tags are invisible but help search engines and browsers.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  }
+]

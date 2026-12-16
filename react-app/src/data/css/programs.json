@@ -1,0 +1,902 @@
+[
+  {
+    "num": 1,
+    "title": "Text Colour",
+    "question": "Write a page where a heading is blue and a paragraph is dark green using the color property.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* color changes the text colour */\nh1 { color: blue; }\np  { color: darkgreen; }\n</style>\n</head>\n<body>\n<h1>Hello CSS</h1>\n<p>This paragraph is dark green.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 2,
+    "title": "Hex Colours",
+    "question": "Write a page that shows three boxes coloured with hexadecimal colour codes.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* #RRGGBB: red, green and blue amounts in hex */\n.box { width: 100px; height: 60px; display: inline-block; margin: 4px; color: white; text-align: center; line-height: 60px; }\n.a { background-color: #e74c3c; }\n.b { background-color: #2ecc71; }\n.c { background-color: #3498db; }\n</style>\n</head>\n<body>\n<div class=\"box a\">#e74c3c</div>\n<div class=\"box b\">#2ecc71</div>\n<div class=\"box c\">#3498db</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 3,
+    "title": "RGB and HSL Colours",
+    "question": "Write a page that colours two boxes, one with rgb() and one with hsl().",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* rgb(red, green, blue) uses 0-255; hsl(hue, saturation, lightness) */\n.box { width: 160px; height: 80px; margin: 6px; padding-top: 30px; box-sizing: border-box; text-align: center; color: white; font-family: Arial, sans-serif; }\n.rgb { background: rgb(155, 89, 182); }\n.hsl { background: hsl(30, 90%, 50%); }\n</style>\n</head>\n<body>\n<div class=\"box rgb\">rgb(155, 89, 182)</div>\n<div class=\"box hsl\">hsl(30, 90%, 50%)</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 4,
+    "title": "Transparent Colours with RGBA",
+    "question": "Write a page that shows a box with a semi-transparent background over a coloured strip using rgba().",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* The 4th number in rgba() is the opacity (0 to 1) */\n.strip { background: linear-gradient(90deg, #f39c12, #8e44ad); padding: 30px; }\n.glass { background: rgba(255, 255, 255, 0.5); padding: 20px; font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<div class=\"strip\">\n  <div class=\"glass\">I am a see-through white box.</div>\n</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 5,
+    "title": "Page Background Colour",
+    "question": "Write a page with a light yellow page background, a dark title and a white content panel.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nbody { background-color: lightyellow; font-family: Arial, sans-serif; }\nh1 { color: #333; text-align: center; }\n.panel { background-color: white; padding: 15px; margin: 0 auto; width: 300px; }\n</style>\n</head>\n<body>\n<h1>My Page</h1>\n<div class=\"panel\">The page is light yellow and this panel is white.</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 6,
+    "title": "Linear Gradient",
+    "question": "Write a page with a box that has a linear-gradient background from pink to orange.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* linear-gradient(direction, colour1, colour2) */\n.grad {\n  height: 150px;\n  background: linear-gradient(to right, hotpink, orange);\n  color: white; font: bold 24px Arial; text-align: center; line-height: 150px;\n}\n</style>\n</head>\n<body>\n<div class=\"grad\">Linear gradient</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 7,
+    "title": "Radial Gradient",
+    "question": "Write a page with a circle-shaped glow made with radial-gradient.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* radial-gradient starts at the centre and spreads out */\n.glow {\n  width: 200px; height: 200px; border-radius: 50%;\n  background: radial-gradient(circle, yellow, orange, red);\n}\n</style>\n</head>\n<body>\n<div class=\"glow\"></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 8,
+    "title": "Background Image from SVG",
+    "question": "Write a page that uses a small inline SVG data URI as a background-image.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* The image is inside the CSS, so no file is needed */\n.pattern {\n  height: 160px;\n  background-color: #dff6ff;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%233498db'/%3E%3C/svg%3E\");\n}\n</style>\n</head>\n<body>\n<div class=\"pattern\"></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 9,
+    "title": "Background Repeat and Size",
+    "question": "Write a page that shows a background image repeated only horizontally and another one scaled with background-size.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.dots {\n  height: 60px; margin-bottom: 10px; border: 1px solid #999;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Crect width='30' height='30' fill='%23e67e22'/%3E%3C/svg%3E\");\n  background-repeat: repeat-x;      /* repeat only across */\n}\n.big { background-repeat: no-repeat; background-size: 100px 60px; background-position: center; }\n</style>\n</head>\n<body>\n<div class=\"dots\"></div>\n<div class=\"dots big\"></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 10,
+    "title": "Border Styles",
+    "question": "Write a page that shows boxes with solid, dashed, dotted and double borders.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ndiv { margin: 8px; padding: 10px; border-width: 3px; border-color: #2c3e50; font-family: Arial, sans-serif; }\n.s { border-style: solid; }\n.d { border-style: dashed; }\n.o { border-style: dotted; }\n.u { border-style: double; border-width: 6px; }\n</style>\n</head>\n<body>\n<div class=\"s\">solid</div>\n<div class=\"d\">dashed</div>\n<div class=\"o\">dotted</div>\n<div class=\"u\">double</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 11,
+    "title": "Rounded Borders",
+    "question": "Write a page with a button-like box that has rounded corners using border-radius.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.btn {\n  display: inline-block; padding: 12px 24px;\n  background: #27ae60; color: white; font-family: Arial, sans-serif;\n  border-radius: 12px;      /* rounded corners */\n}\n.pill { border-radius: 50px; background: #8e44ad; }\n</style>\n</head>\n<body>\n<span class=\"btn\">Rounded</span>\n<span class=\"btn pill\">Pill shape</span>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 12,
+    "title": "Individual Borders",
+    "question": "Write a page where a box has a different border on each side.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.box {\n  width: 200px; padding: 20px; font-family: Arial, sans-serif;\n  border-top: 5px solid red;\n  border-right: 5px dashed green;\n  border-bottom: 5px dotted blue;\n  border-left: 5px double orange;\n}\n</style>\n</head>\n<body>\n<div class=\"box\">Each side has its own border.</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 13,
+    "title": "Circle with Border Radius",
+    "question": "Write a page that makes a round avatar circle with a thick border.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* 50% radius on a square makes a circle */\n.avatar {\n  width: 100px; height: 100px; border-radius: 50%;\n  background: #f1c40f; border: 6px solid #e67e22;\n  text-align: center; line-height: 100px; font: bold 36px Arial;\n}\n</style>\n</head>\n<body>\n<div class=\"avatar\">A</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 14,
+    "title": "Outline",
+    "question": "Write a page that shows an outline around a box with an outline-offset.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* An outline is drawn outside the border and takes no space */\n.box {\n  width: 180px; padding: 15px; margin: 20px;\n  border: 2px solid #34495e; font-family: Arial, sans-serif;\n  outline: 3px dashed crimson;\n  outline-offset: 8px;\n}\n</style>\n</head>\n<body>\n<div class=\"box\">Outlined box</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 15,
+    "title": "Margins",
+    "question": "Write a page showing how margin adds space outside boxes.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ndiv { background: #3498db; color: white; font-family: Arial, sans-serif; padding: 10px; }\n.one { margin-bottom: 30px; }\n.two { margin: 0 0 0 60px; }   /* top right bottom left */\n</style>\n</head>\n<body>\n<div class=\"one\">Box one (margin-bottom 30px)</div>\n<div class=\"two\">Box two (margin-left 60px)</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 16,
+    "title": "Padding",
+    "question": "Write a page that compares two boxes, one without padding and one with padding.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ndiv { background: #1abc9c; color: white; margin-bottom: 10px; font-family: Arial, sans-serif; width: 220px; }\n.tight { padding: 0; }\n.roomy { padding: 25px 40px; }   /* 25px top/bottom, 40px left/right */\n</style>\n</head>\n<body>\n<div class=\"tight\">No padding</div>\n<div class=\"roomy\">Lots of padding</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 17,
+    "title": "Centre a Box with Auto Margins",
+    "question": "Write a page that centres a fixed-width box horizontally using margin: auto.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* auto left and right margins share the leftover space equally */\n.box {\n  width: 250px; margin: 20px auto; padding: 20px;\n  background: #9b59b6; color: white; text-align: center; font-family: Arial, sans-serif;\n}\n</style>\n</head>\n<body>\n<div class=\"box\">I am centred</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 18,
+    "title": "Width and Height",
+    "question": "Write a page that shows boxes with different widths and heights, including a percentage width.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ndiv { background: #e74c3c; margin-bottom: 8px; color: white; font-family: Arial, sans-serif; }\n.a { width: 100px; height: 40px; }\n.b { width: 300px; height: 70px; }\n.c { width: 50%; height: 40px; }   /* half of the parent */\n</style>\n</head>\n<body>\n<div class=\"a\">100 x 40</div>\n<div class=\"b\">300 x 70</div>\n<div class=\"c\">50% wide</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 19,
+    "title": "Box Sizing",
+    "question": "Write a page that shows the difference between content-box and border-box widths.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ndiv { width: 200px; padding: 20px; border: 5px solid #333; margin-bottom: 10px; background: #ecf0f1; font-family: Arial, sans-serif; }\n.content { box-sizing: content-box; }  /* total = 250px */\n.border  { box-sizing: border-box; }   /* total = 200px */\n</style>\n</head>\n<body>\n<div class=\"content\">content-box (wider)</div>\n<div class=\"border\">border-box (200px total)</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 20,
+    "title": "Text Alignment",
+    "question": "Write a page with three paragraphs aligned left, centre and right.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\np { border: 1px solid #bbb; padding: 8px; font-family: Arial, sans-serif; }\n.l { text-align: left; }\n.c { text-align: center; }\n.r { text-align: right; }\n</style>\n</head>\n<body>\n<p class=\"l\">Left aligned</p>\n<p class=\"c\">Centre aligned</p>\n<p class=\"r\">Right aligned</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 21,
+    "title": "Text Decoration and Transform",
+    "question": "Write a page that shows underline, line-through, uppercase and capitalize.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\np { font-family: Arial, sans-serif; font-size: 20px; }\n.u { text-decoration: underline; }\n.s { text-decoration: line-through; color: gray; }\n.up { text-transform: uppercase; }\n.cap { text-transform: capitalize; }\n</style>\n</head>\n<body>\n<p class=\"u\">Underlined text</p>\n<p class=\"s\">Crossed out text</p>\n<p class=\"up\">make me uppercase</p>\n<p class=\"cap\">make every word capital</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 22,
+    "title": "Spacing Between Letters and Lines",
+    "question": "Write a page that changes letter-spacing, word-spacing and line-height.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\np { font-family: Arial, sans-serif; width: 300px; }\n.wide { letter-spacing: 4px; word-spacing: 12px; }\n.tall { line-height: 2; }\n</style>\n</head>\n<body>\n<p class=\"wide\">Wide spacing here</p>\n<p class=\"tall\">This paragraph has a tall line height, so each line is further from the next one and is easier to read.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 23,
+    "title": "Fonts",
+    "question": "Write a page that uses font-family, font-size, font-weight and font-style.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* Always give a generic fallback such as serif or sans-serif */\n.a { font-family: Georgia, serif; font-size: 28px; }\n.b { font-family: \"Courier New\", monospace; font-weight: bold; }\n.c { font-family: Arial, sans-serif; font-style: italic; font-size: 20px; }\n</style>\n</head>\n<body>\n<p class=\"a\">Georgia serif, 28px</p>\n<p class=\"b\">Courier monospace, bold</p>\n<p class=\"c\">Arial italic, 20px</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 24,
+    "title": "Text Shadow",
+    "question": "Write a page with a heading that has a coloured text-shadow.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* text-shadow: x y blur colour */\nh1 {\n  font: bold 48px Arial, sans-serif; color: white;\n  background: #2c3e50; padding: 20px;\n  text-shadow: 3px 3px 6px #e74c3c;\n}\n</style>\n</head>\n<body>\n<h1>Shadow Text</h1>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 25,
+    "title": "Box Shadow",
+    "question": "Write a page with a white card that floats above a grey page using box-shadow.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nbody { background: #dfe6e9; font-family: Arial, sans-serif; }\n.card {\n  width: 220px; margin: 30px auto; padding: 20px; background: white;\n  border-radius: 8px;\n  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);  /* x y blur colour */\n}\n</style>\n</head>\n<body>\n<div class=\"card\">A card with a soft shadow.</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 26,
+    "title": "Max-width",
+    "question": "Write a page where a box is full width on small screens but never wider than 400px.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* width adapts, max-width sets the limit */\n.box { max-width: 400px; margin: 0 auto; padding: 15px; background: #81ecec; font-family: Arial, sans-serif; border: 2px solid #00b5b5; }\n</style>\n</head>\n<body>\n<div class=\"box\">I grow with the window but stop at 400px wide.</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 27,
+    "title": "Block and Inline Display",
+    "question": "Write a page that compares block elements (div) and inline elements (span).",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ndiv { background: #fab1a0; margin-bottom: 5px; font-family: Arial, sans-serif; }\nspan { background: #74b9ff; }\n/* a div takes the full row; a span only as much as it needs */\n</style>\n</head>\n<body>\n<div>Block 1</div>\n<div>Block 2</div>\n<span>Inline 1</span> <span>Inline 2</span> <span>Inline 3</span>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 28,
+    "title": "Display None",
+    "question": "Write a page where one of three boxes is hidden using display: none.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ndiv { padding: 12px; margin: 5px; color: white; font-family: Arial, sans-serif; }\n.a { background: #e17055; }\n.b { background: #00b894; display: none; }   /* removed from the page */\n.c { background: #0984e3; }\n</style>\n</head>\n<body>\n<div class=\"a\">Box A</div>\n<div class=\"b\">Box B (hidden)</div>\n<div class=\"c\">Box C</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 29,
+    "title": "Inline-block Boxes",
+    "question": "Write a page where three boxes with width and height sit side by side using inline-block.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* inline-block: sits in a line but accepts width and height */\n.tile { display: inline-block; width: 90px; height: 90px; margin: 5px; background: #6c5ce7; color: white; text-align: center; line-height: 90px; font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<div class=\"tile\">1</div>\n<div class=\"tile\">2</div>\n<div class=\"tile\">3</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 30,
+    "title": "Position Relative",
+    "question": "Write a page that moves a box from its normal place with position: relative.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ndiv { width: 120px; height: 50px; margin: 6px; color: white; font-family: Arial, sans-serif; }\n.normal { background: #636e72; }\n.moved { background: #d63031; position: relative; left: 60px; top: 10px; }\n</style>\n</head>\n<body>\n<div class=\"normal\">Normal</div>\n<div class=\"moved\">Moved</div>\n<div class=\"normal\">Normal</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 31,
+    "title": "Position Absolute",
+    "question": "Write a page that places a small badge in the top-right corner of a container using absolute positioning.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* absolute is positioned against the nearest relative parent */\n.box { position: relative; width: 250px; height: 120px; background: #dfe6e9; font-family: Arial, sans-serif; padding: 10px; box-sizing: border-box; }\n.badge { position: absolute; top: 8px; right: 8px; background: #d63031; color: white; padding: 4px 10px; border-radius: 12px; }\n</style>\n</head>\n<body>\n<div class=\"box\">Inbox\n  <span class=\"badge\">New</span>\n</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 32,
+    "title": "Position Fixed",
+    "question": "Write a page with a bar that stays fixed at the bottom of the window.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nbody { font-family: Arial, sans-serif; height: 600px; }\n.bar { position: fixed; bottom: 0; left: 0; right: 0; background: #2d3436; color: white; padding: 12px; text-align: center; }\n</style>\n</head>\n<body>\n<h2>Scroll the page</h2>\n<p>The dark bar stays at the bottom of the window.</p>\n<div class=\"bar\">Fixed footer bar</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 33,
+    "title": "Position Sticky",
+    "question": "Write a page where a heading sticks to the top while a long list scrolls inside a box.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.scroll { height: 140px; overflow: auto; width: 260px; border: 2px solid #636e72; font-family: Arial, sans-serif; }\nh3 { position: sticky; top: 0; margin: 0; background: #fdcb6e; padding: 8px; }\np { margin: 0; padding: 12px; }\n</style>\n</head>\n<body>\n<div class=\"scroll\">\n  <h3>Sticky title</h3>\n  <p>Line 1</p><p>Line 2</p><p>Line 3</p><p>Line 4</p><p>Line 5</p><p>Line 6</p>\n</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 34,
+    "title": "Z-index Layers",
+    "question": "Write a page with three overlapping boxes where z-index controls which one is on top.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ndiv { position: absolute; width: 100px; height: 100px; color: white; font-family: Arial, sans-serif; }\n.a { background: #e74c3c; left: 10px; top: 10px; z-index: 1; }\n.b { background: #2ecc71; left: 50px; top: 50px; z-index: 3; }  /* top */\n.c { background: #3498db; left: 90px; top: 20px; z-index: 2; }\n</style>\n</head>\n<body>\n<div class=\"a\">1</div>\n<div class=\"b\">3</div>\n<div class=\"c\">2</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 35,
+    "title": "Overflow Scroll",
+    "question": "Write a page where long text scrolls inside a small box using overflow.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.box { width: 220px; height: 80px; overflow: scroll; border: 2px solid #0984e3; padding: 5px; font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<div class=\"box\">This text is longer than the box, so scroll bars appear. Keep scrolling to read all of it. The overflow property decides what happens to content that does not fit.</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 36,
+    "title": "Overflow Hidden and Ellipsis",
+    "question": "Write a page that cuts long text on one line and shows three dots.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.title {\n  width: 200px; border: 1px solid #b2bec3; padding: 6px; font-family: Arial, sans-serif;\n  white-space: nowrap;        /* stay on one line */\n  overflow: hidden;           /* hide the extra */\n  text-overflow: ellipsis;    /* show ... */\n}\n</style>\n</head>\n<body>\n<div class=\"title\">A very long title that does not fit in the box</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 37,
+    "title": "Float an Image",
+    "question": "Write a page where a coloured picture floats to the left of a paragraph.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.pic { float: left; width: 100px; height: 100px; margin: 0 12px 6px 0; background: #fd79a8; border-radius: 8px; }\np { font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<div class=\"pic\"></div>\n<p>The pink square floats to the left, and this text wraps around it. Floats were first used for wrapping text around images. Keep writing so the text goes below the square as well.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 38,
+    "title": "Clear Floats",
+    "question": "Write a page where two floated boxes are followed by a footer that uses clear: both.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.col { float: left; width: 45%; margin: 1%; height: 60px; background: #55efc4; font-family: Arial, sans-serif; }\n.footer { clear: both; background: #2d3436; color: white; padding: 10px; font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<div class=\"col\">Column 1</div>\n<div class=\"col\">Column 2</div>\n<div class=\"footer\">Footer starts below the floats</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 39,
+    "title": "Two Column Layout with Float",
+    "question": "Write a page with a sidebar and a main area side by side using float.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ndiv { font-family: Arial, sans-serif; box-sizing: border-box; padding: 15px; }\n.side { float: left; width: 30%; background: #a29bfe; height: 150px; }\n.main { float: left; width: 70%; background: #dfe6e9; height: 150px; }\n</style>\n</head>\n<body>\n<div class=\"side\">Sidebar</div>\n<div class=\"main\">Main content</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 40,
+    "title": "Vertical Centring with Line-height",
+    "question": "Write a page that centres text vertically in a box using line-height.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.box { height: 100px; width: 250px; background: #ffeaa7; text-align: center; line-height: 100px; font: 20px Arial; }\n</style>\n</head>\n<body>\n<div class=\"box\">Centred text</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 41,
+    "title": "Element Selector",
+    "question": "Write a page that styles every h2 and every p element.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* an element selector targets all elements with that tag */\nh2 { color: #6c5ce7; border-bottom: 2px solid #6c5ce7; }\np { color: #2d3436; font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<h2>First</h2><p>Text one.</p>\n<h2>Second</h2><p>Text two.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 42,
+    "title": "Class Selector",
+    "question": "Write a page that uses a class to highlight only some paragraphs.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\np { font-family: Arial, sans-serif; }\n.important { background: yellow; font-weight: bold; }  /* .name selects by class */\n</style>\n</head>\n<body>\n<p>A normal paragraph.</p>\n<p class=\"important\">An important paragraph.</p>\n<p>Another normal paragraph.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 43,
+    "title": "ID Selector",
+    "question": "Write a page that styles a single element by its id.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* #name selects the one element with that id */\n#main-title { color: white; background: #e84393; padding: 15px; text-align: center; font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<h1 id=\"main-title\">Unique Title</h1>\n<h1>Normal Title</h1>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 44,
+    "title": "Universal Selector",
+    "question": "Write a page that uses * to reset margins and give every element a border-box size.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n* { margin: 0; padding: 0; box-sizing: border-box; }\nbody { font-family: Arial, sans-serif; }\np { background: #fab1a0; padding: 10px; width: 200px; }\n</style>\n</head>\n<body>\n<p>No default margins here.</p>\n<p>Both paragraphs touch.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 45,
+    "title": "Grouping Selectors",
+    "question": "Write a page that gives h1, h2 and h3 the same style with one rule.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nh1, h2, h3 { color: #d63031; font-family: Georgia, serif; text-align: center; }\n</style>\n</head>\n<body>\n<h1>Heading 1</h1>\n<h2>Heading 2</h2>\n<h3>Heading 3</h3>\n<p>Normal paragraph</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 46,
+    "title": "Descendant Selector",
+    "question": "Write a page that only colours links that are inside a nav element.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* a space means: any a inside nav */\nnav a { color: white; background: #0984e3; padding: 4px 8px; text-decoration: none; margin-right: 4px; }\nbody { font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<nav><a href=\"#\">Home</a> <a href=\"#\">About</a></nav>\n<p>This <a href=\"#\">link</a> is outside nav.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 47,
+    "title": "Child Selector",
+    "question": "Write a page where only direct children of a div are styled using >.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ndiv > p { color: red; font-weight: bold; }   /* only direct children */\nbody { font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<div>\n  <p>Direct child (red)</p>\n  <section><p>Nested paragraph (not red)</p></section>\n</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 48,
+    "title": "Adjacent Sibling Selector",
+    "question": "Write a page that styles only the paragraph right after an h2 using +.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nh2 + p { color: #00b894; font-size: 20px; }\nbody { font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<h2>Title</h2>\n<p>This paragraph comes right after the heading.</p>\n<p>This one does not get the style.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 49,
+    "title": "General Sibling Selector",
+    "question": "Write a page that styles all paragraphs after an h2 using ~.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nh2 ~ p { background: #ffeaa7; padding: 5px; }\nbody { font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<p>Before the heading.</p>\n<h2>Heading</h2>\n<p>After 1</p>\n<p>After 2</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 50,
+    "title": "Attribute Selector",
+    "question": "Write a page that styles links by attribute value, such as links that open in a new tab.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\na[target=\"_blank\"] { color: #e17055; font-weight: bold; }\ninput[type=\"text\"] { border: 2px solid #0984e3; padding: 4px; }\nbody { font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<p><a href=\"#\">Same tab</a> | <a href=\"#\" target=\"_blank\">New tab</a></p>\n<input type=\"text\" value=\"text input\"> <input type=\"number\" value=\"5\">\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 51,
+    "title": "Link States",
+    "question": "Write a page that styles links for link, visited, hover and active states.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* order matters: LoVe HAte */\na:link { color: #0984e3; }\na:visited { color: #6c5ce7; }\na:hover { color: #d63031; text-decoration: underline; }\na:active { color: #00b894; }\nbody { font-family: Arial, sans-serif; font-size: 20px; }\n</style>\n</head>\n<body>\n<a href=\"#top\">Hover over this link</a>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 52,
+    "title": "Link as Button",
+    "question": "Write a page that turns a link into a button.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\na.btn { display: inline-block; padding: 10px 22px; background: #00b894; color: white; text-decoration: none; border-radius: 6px; font-family: Arial, sans-serif; }\na.btn:hover { background: #00806a; }\n</style>\n</head>\n<body>\n<a class=\"btn\" href=\"#\">Click me</a>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 53,
+    "title": "Hover Effect",
+    "question": "Write a page where a box changes colour and grows slightly when the mouse is over it.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.box { width: 140px; height: 80px; background: #74b9ff; color: white; text-align: center; line-height: 80px; font-family: Arial, sans-serif; }\n.box:hover { background: #d63031; width: 180px; }\n</style>\n</head>\n<body>\n<div class=\"box\">Hover me</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 54,
+    "title": "First and Last Child",
+    "question": "Write a page that styles the first and last items of a list with :first-child and :last-child.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nli:first-child { color: green; font-weight: bold; }\nli:last-child  { color: red; font-weight: bold; }\nbody { font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<ul>\n  <li>First</li><li>Second</li><li>Third</li><li>Last</li>\n</ul>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 55,
+    "title": "Nth-child Odd and Even",
+    "question": "Write a page that gives odd and even rows different colours with :nth-child.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nli { padding: 8px; list-style: none; font-family: Arial, sans-serif; width: 200px; }\nli:nth-child(odd)  { background: #dfe6e9; }\nli:nth-child(even) { background: #b2bec3; }\nli:nth-child(3)    { background: #ffeaa7; }   /* only the third */\n</style>\n</head>\n<body>\n<ul>\n  <li>One</li><li>Two</li><li>Three</li><li>Four</li><li>Five</li>\n</ul>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 56,
+    "title": "The :not() Selector",
+    "question": "Write a page that styles every paragraph except one that has the class skip.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\np:not(.skip) { color: white; background: #6c5ce7; padding: 6px; }\np { font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<p>Styled</p>\n<p class=\"skip\">Skipped</p>\n<p>Styled</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 57,
+    "title": "Focus State on Inputs",
+    "question": "Write a page where a text input gets a coloured border and glow when it is focused.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ninput { padding: 8px; border: 2px solid #b2bec3; border-radius: 6px; outline: none; font-size: 16px; }\ninput:focus { border-color: #0984e3; box-shadow: 0 0 6px #74b9ff; }\n</style>\n</head>\n<body>\n<input type=\"text\" placeholder=\"Click inside me\">\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 58,
+    "title": "Checked Checkbox Label",
+    "question": "Write a page where text next to a checkbox turns green when the box is checked.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n/* + selects the label right after the checkbox */\ninput:checked + label { color: green; font-weight: bold; }\nbody { font-family: Arial, sans-serif; font-size: 18px; }\n</style>\n</head>\n<body>\n<input type=\"checkbox\" id=\"c1\" checked>\n<label for=\"c1\">I agree (checked)</label><br>\n<input type=\"checkbox\" id=\"c2\">\n<label for=\"c2\">Newsletter (unchecked)</label>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 59,
+    "title": "Pseudo-element Before and After",
+    "question": "Write a page that adds decoration before and after a heading using ::before and ::after.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nh2::before { content: \"★ \"; color: gold; }\nh2::after  { content: \" ★\"; color: gold; }\nh2 { font-family: Arial, sans-serif; text-align: center; }\n</style>\n</head>\n<body>\n<h2>Top Rated</h2>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 60,
+    "title": "First Letter",
+    "question": "Write a page that makes the first letter of a paragraph a big drop-cap using ::first-letter.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\np::first-letter { font-size: 48px; color: #d63031; float: left; margin-right: 6px; line-height: 1; }\np { font-family: Georgia, serif; width: 300px; }\n</style>\n</head>\n<body>\n<p>Once upon a time there was a small page that wanted to look like a book. A big first letter helped a lot.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 61,
+    "title": "First Line",
+    "question": "Write a page that styles only the first line of a paragraph with ::first-line.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\np::first-line { font-weight: bold; color: #0984e3; text-transform: uppercase; }\np { width: 280px; font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<p>The first line of this paragraph looks different, but the rest of the lines stay normal when the text wraps.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 62,
+    "title": "Text Selection Colour",
+    "question": "Write a page that changes the highlight colour when the user selects text using ::selection.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n::selection { background: #fdcb6e; color: #2d3436; }\np { font: 20px Arial, sans-serif; }\n</style>\n</head>\n<body>\n<p>Select this text with the mouse to see the custom highlight colour.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 63,
+    "title": "Placeholder Style",
+    "question": "Write a page that styles the placeholder text of an input using ::placeholder.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ninput { padding: 10px; width: 220px; border: 2px solid #636e72; border-radius: 4px; }\ninput::placeholder { color: #e17055; font-style: italic; }\n</style>\n</head>\n<body>\n<input type=\"text\" placeholder=\"Type your name\">\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 64,
+    "title": "Styling Lists",
+    "question": "Write a page that changes list markers: square bullets, roman numerals, and a list without markers.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nul.sq  { list-style-type: square; color: #d63031; }\nol.rom { list-style-type: upper-roman; color: #0984e3; }\nul.none { list-style: none; padding: 0; }\nbody { font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<ul class=\"sq\"><li>Square</li><li>Bullets</li></ul>\n<ol class=\"rom\"><li>Roman</li><li>Numbers</li></ol>\n<ul class=\"none\"><li>No marker</li><li>No indent</li></ul>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 65,
+    "title": "Styled Table",
+    "question": "Write a page that styles a table with collapsed borders, padded cells and a coloured header.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ntable { border-collapse: collapse; width: 300px; font-family: Arial, sans-serif; }\nth, td { border: 1px solid #636e72; padding: 8px; text-align: left; }\nth { background: #0984e3; color: white; }\n</style>\n</head>\n<body>\n<table>\n  <tr><th>Name</th><th>Marks</th></tr>\n  <tr><td>Asha</td><td>88</td></tr>\n  <tr><td>Ravi</td><td>92</td></tr>\n</table>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 66,
+    "title": "Zebra Table with Hover",
+    "question": "Write a page that makes a striped table where the row under the mouse is highlighted.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\ntable { border-collapse: collapse; width: 280px; font-family: Arial, sans-serif; }\ntd, th { padding: 8px; }\nth { background: #2d3436; color: white; }\ntr:nth-child(even) { background: #dfe6e9; }\ntbody tr:hover { background: #ffeaa7; }\n</style>\n</head>\n<body>\n<table>\n  <thead><tr><th>Item</th><th>Price</th></tr></thead>\n  <tbody>\n    <tr><td>Pen</td><td>10</td></tr>\n    <tr><td>Book</td><td>50</td></tr>\n    <tr><td>Bag</td><td>400</td></tr>\n    <tr><td>Ruler</td><td>15</td></tr>\n  </tbody>\n</table>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 67,
+    "title": "Opacity",
+    "question": "Write a page that shows the same box at different opacity values.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.box { display: inline-block; width: 90px; height: 90px; background: #d63031; margin: 4px; color: white; text-align: center; line-height: 90px; font-family: Arial, sans-serif; }\n.o1 { opacity: 1; }\n.o5 { opacity: 0.5; }\n.o2 { opacity: 0.2; }\n</style>\n</head>\n<body>\n<div class=\"box o1\">1</div>\n<div class=\"box o5\">0.5</div>\n<div class=\"box o2\">0.2</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 68,
+    "title": "Flexbox Row",
+    "question": "Write a page that places three boxes in a row using display: flex.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.row { display: flex; }\n.item { width: 80px; height: 80px; margin: 4px; background: #00b894; color: white; text-align: center; line-height: 80px; font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"item\">1</div><div class=\"item\">2</div><div class=\"item\">3</div>\n</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 69,
+    "title": "Flex Justify Content",
+    "question": "Write a page that spreads flex items with justify-content: space-between.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.row { display: flex; justify-content: space-between; background: #dfe6e9; padding: 8px; }\n.item { width: 60px; height: 60px; background: #6c5ce7; color: white; text-align: center; line-height: 60px; font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"item\">A</div><div class=\"item\">B</div><div class=\"item\">C</div>\n</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 70,
+    "title": "Flex Align Items",
+    "question": "Write a page that centres flex items vertically with align-items.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.row { display: flex; align-items: center; height: 150px; background: #ffeaa7; }\n.item { width: 60px; margin: 5px; background: #e17055; color: white; text-align: center; font-family: Arial, sans-serif; }\n.s { height: 40px; } .m { height: 70px; } .l { height: 100px; }\n</style>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"item s\">S</div><div class=\"item m\">M</div><div class=\"item l\">L</div>\n</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 71,
+    "title": "Flex Wrap",
+    "question": "Write a page where flex items wrap onto a new line when there is no room.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.row { display: flex; flex-wrap: wrap; width: 260px; background: #dfe6e9; }\n.item { width: 70px; height: 50px; margin: 5px; background: #0984e3; color: white; text-align: center; line-height: 50px; font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"item\">1</div><div class=\"item\">2</div><div class=\"item\">3</div>\n  <div class=\"item\">4</div><div class=\"item\">5</div>\n</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 72,
+    "title": "Flex Direction Column",
+    "question": "Write a page that stacks flex items in a column and reverses a second container.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.col { display: flex; flex-direction: column; width: 120px; float: left; margin-right: 20px; }\n.rev { flex-direction: column-reverse; }\n.col div { background: #fd79a8; margin: 3px; padding: 8px; color: white; font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<div class=\"col\"><div>1</div><div>2</div><div>3</div></div>\n<div class=\"col rev\"><div>1</div><div>2</div><div>3</div></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 73,
+    "title": "Flex Grow",
+    "question": "Write a page where one flex item takes all the remaining space using flex-grow.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.row { display: flex; background: #dfe6e9; }\n.row div { padding: 15px; color: white; font-family: Arial, sans-serif; }\n.fixed { background: #636e72; }\n.grow { background: #00b894; flex-grow: 1; }   /* takes the free space */\n</style>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"fixed\">Fixed</div>\n  <div class=\"grow\">Grows</div>\n  <div class=\"fixed\">Fixed</div>\n</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 74,
+    "title": "Flex Gap and Order",
+    "question": "Write a page that uses gap between flex items and changes the order of one item.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.row { display: flex; gap: 15px; }\n.row div { width: 70px; height: 70px; background: #e84393; color: white; text-align: center; line-height: 70px; font: 20px Arial; }\n.first { order: -1; }   /* jumps to the front */\n</style>\n</head>\n<body>\n<div class=\"row\">\n  <div>1</div><div>2</div><div class=\"first\">3</div>\n</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 75,
+    "title": "Perfect Centring with Flexbox",
+    "question": "Write a page that centres a box both horizontally and vertically inside a container.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.stage { display: flex; justify-content: center; align-items: center; height: 220px; background: #2d3436; }\n.box { background: #fdcb6e; padding: 20px 30px; font-family: Arial, sans-serif; border-radius: 8px; }\n</style>\n</head>\n<body>\n<div class=\"stage\"><div class=\"box\">Dead centre</div></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 76,
+    "title": "Grid Columns",
+    "question": "Write a page that makes a grid with three equal columns and a gap.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.g div { background: #0984e3; color: white; padding: 20px; text-align: center; font-family: Arial, sans-serif; }\n.g { display: grid; grid-template-columns: 100px 100px 100px; gap: 10px; }\n</style>\n</head>\n<body>\n<div class=\"g\"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 77,
+    "title": "Grid with fr Units",
+    "question": "Write a page with a grid where the middle column is twice as wide as the others using fr.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.g div { background: #0984e3; color: white; padding: 20px; text-align: center; font-family: Arial, sans-serif; }\n.g { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 8px; }\n</style>\n</head>\n<body>\n<div class=\"g\"><div>1fr</div><div>2fr</div><div>1fr</div></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 78,
+    "title": "Grid Template Areas",
+    "question": "Write a page layout with header, sidebar, main and footer using grid-template-areas.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.page { display: grid; gap: 6px; height: 240px;\n  grid-template-columns: 1fr 3fr; grid-template-rows: 50px 1fr 40px;\n  grid-template-areas: \"head head\" \"side main\" \"foot foot\"; }\n.page div { color: white; padding: 8px; font-family: Arial, sans-serif; }\n.h { grid-area: head; background: #6c5ce7; }\n.s { grid-area: side; background: #00b894; }\n.m { grid-area: main; background: #0984e3; }\n.f { grid-area: foot; background: #2d3436; }\n</style>\n</head>\n<body>\n<div class=\"page\">\n  <div class=\"h\">Header</div><div class=\"s\">Side</div><div class=\"m\">Main</div><div class=\"f\">Footer</div>\n</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 79,
+    "title": "Grid Column Span",
+    "question": "Write a page where one grid item spans two columns using grid-column.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.g div { background: #0984e3; color: white; padding: 20px; text-align: center; font-family: Arial, sans-serif; }\n.g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.wide { grid-column: span 2; background: #d63031 !important; }\n</style>\n</head>\n<body>\n<div class=\"g\"><div class=\"wide\">Spans 2</div><div>2</div><div>3</div><div>4</div><div class=\"wide\">Spans 2</div></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 80,
+    "title": "Transition on Hover",
+    "question": "Write a page where a button changes colour smoothly using transition.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.btn { padding: 12px 28px; background: #0984e3; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer;\n  transition: background-color 0.5s; }\n.btn:hover { background: #d63031; }\n</style>\n</head>\n<body>\n<button class=\"btn\">Hover me slowly</button>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 81,
+    "title": "Transform and Transition",
+    "question": "Write a page where a box rotates and scales on hover with a smooth transition.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.box { width: 100px; height: 100px; margin: 40px; background: #e17055; color: white; text-align: center; line-height: 100px; font-family: Arial, sans-serif;\n  transition: transform 0.6s; }\n.box:hover { transform: rotate(45deg) scale(1.3); }\n</style>\n</head>\n<body>\n<div class=\"box\">Hover</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 82,
+    "title": "Keyframe Animation Move",
+    "question": "Write a page where a ball moves left and right forever using @keyframes.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.track { background: #dfe6e9; width: 300px; height: 60px; position: relative; }\n.ball { position: absolute; top: 10px; left: 0; width: 40px; height: 40px; border-radius: 50%; background: #d63031;\n  animation: slide 2s ease-in-out infinite alternate; }\n@keyframes slide { from { left: 0; } to { left: 260px; } }\n</style>\n</head>\n<body>\n<div class=\"track\"><div class=\"ball\"></div></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 83,
+    "title": "Loading Spinner",
+    "question": "Write a page with a spinning loader circle made with an animation.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.spinner { width: 50px; height: 50px; border: 6px solid #dfe6e9; border-top-color: #0984e3; border-radius: 50%;\n  animation: spin 1s linear infinite; }\n@keyframes spin { to { transform: rotate(360deg); } }\n</style>\n</head>\n<body>\n<div class=\"spinner\"></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 84,
+    "title": "Pulse Animation",
+    "question": "Write a page with a heart-like circle that grows and shrinks repeatedly.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.pulse { width: 80px; height: 80px; margin: 30px; border-radius: 50%; background: #e84393; animation: pulse 1.2s ease-in-out infinite; }\n@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.3); opacity: 0.6; } 100% { transform: scale(1); } }\n</style>\n</head>\n<body>\n<div class=\"pulse\"></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 85,
+    "title": "Fade and Slide In",
+    "question": "Write a page where a card fades in while sliding up when the page loads.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.card { width: 220px; padding: 20px; background: #00b894; color: white; font-family: Arial, sans-serif; border-radius: 8px;\n  animation: appear 1.5s ease-out both; }\n@keyframes appear { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }\n</style>\n</head>\n<body>\n<div class=\"card\">I fade in and slide up.</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 86,
+    "title": "Colour Changing Animation",
+    "question": "Write a page with a box that cycles through three colours using several keyframe steps.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.box { width: 150px; height: 100px; animation: colors 4s infinite; }\n@keyframes colors { 0% { background: red; } 33% { background: gold; } 66% { background: limegreen; } 100% { background: red; } }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 87,
+    "title": "CSS Variables",
+    "question": "Write a page that stores colours and spacing in CSS custom properties on :root.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n:root { --main: #6c5ce7; --light: #a29bfe; --space: 14px; }\nh1 { color: var(--main); }\n.box { background: var(--light); padding: var(--space); border-left: 6px solid var(--main); font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<h1>Variables</h1>\n<div class=\"box\">Colours come from variables.</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 88,
+    "title": "Variable Theme Override",
+    "question": "Write a page where a variable is redefined inside .dark so the same card gets dark colours.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n:root { --bg: white; --text: #2d3436; }\n.dark { --bg: #2d3436; --text: white; }   /* new values for this part */\n.card { background: var(--bg); color: var(--text); padding: 15px; margin: 8px; border: 1px solid #999; font-family: Arial, sans-serif; width: 200px; }\n</style>\n</head>\n<body>\n<div class=\"card\">Light card</div>\n<div class=\"dark\"><div class=\"card\">Dark card</div></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 89,
+    "title": "Media Query Colour",
+    "question": "Write a page whose background changes when the window is narrower than 600px.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nbody { background: lightgreen; font-family: Arial, sans-serif; padding: 20px; }\n@media (max-width: 600px) {\n  body { background: lightsalmon; }   /* narrow screens */\n}\n</style>\n</head>\n<body>\n<h2>Resize the window</h2>\n<p>Green on wide screens, salmon under 600px.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 90,
+    "title": "Responsive Grid with auto-fit",
+    "question": "Write a page where cards fill the row and wrap automatically using repeat(auto-fit, minmax()).",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }\n.cards div { background: #fd79a8; color: white; height: 70px; text-align: center; line-height: 70px; font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<div class=\"cards\"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 91,
+    "title": "Responsive Flex Columns",
+    "question": "Write a page with three columns that become one column on small screens.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.cols { display: flex; gap: 10px; }\n.cols div { flex: 1; padding: 20px; background: #74b9ff; font-family: Arial, sans-serif; }\n@media (max-width: 500px) { .cols { flex-direction: column; } }\n</style>\n</head>\n<body>\n<div class=\"cols\"><div>One</div><div>Two</div><div>Three</div></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 92,
+    "title": "Horizontal Navbar",
+    "question": "Write a page with a dark horizontal navigation bar with hover colours.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nul { list-style: none; margin: 0; padding: 0; background: #2d3436; display: flex; }\nli a { display: block; padding: 14px 20px; color: white; text-decoration: none; font-family: Arial, sans-serif; }\nli a:hover { background: #0984e3; }\n.right { margin-left: auto; }\n</style>\n</head>\n<body>\n<ul>\n  <li><a href=\"#\">Home</a></li><li><a href=\"#\">Courses</a></li><li><a href=\"#\">About</a></li>\n  <li class=\"right\"><a href=\"#\">Login</a></li>\n</ul>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 93,
+    "title": "Dropdown Menu",
+    "question": "Write a page with a dropdown menu that appears on hover using only CSS.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.dd { position: relative; display: inline-block; font-family: Arial, sans-serif; }\n.dd button { padding: 10px 20px; background: #6c5ce7; color: white; border: none; }\n.menu { display: none; position: absolute; background: white; min-width: 140px; box-shadow: 0 4px 10px rgba(0,0,0,.3); }\n.menu a { display: block; padding: 10px; color: #2d3436; text-decoration: none; }\n.menu a:hover { background: #dfe6e9; }\n.dd:hover .menu { display: block; }\n</style>\n</head>\n<body>\n<div class=\"dd\">\n  <button>Menu</button>\n  <div class=\"menu\"><a href=\"#\">Profile</a><a href=\"#\">Settings</a><a href=\"#\">Logout</a></div>\n</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 94,
+    "title": "Profile Card",
+    "question": "Write a page with a profile card that has a round SVG avatar, a name and a role.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.card { width: 220px; margin: 20px auto; padding: 20px; text-align: center; background: white; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.25); font-family: Arial, sans-serif; }\n.card img { width: 80px; height: 80px; border-radius: 50%; border: 3px solid #0984e3; }\n.card h3 { margin: 10px 0 2px; }\n.card p { margin: 0; color: #636e72; }\n</style>\n</head>\n<body>\n<div class=\"card\">\n  <img alt=\"avatar\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%2374b9ff'/%3E%3Ccircle cx='40' cy='30' r='14' fill='white'/%3E%3Ccircle cx='40' cy='80' r='28' fill='white'/%3E%3C/svg%3E\">\n  <h3>Asha Patel</h3><p>Web Designer</p>\n</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 95,
+    "title": "Button Styles",
+    "question": "Write a page that shows primary, outline and rounded button styles.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nbutton { padding: 10px 22px; font-size: 16px; margin: 5px; cursor: pointer; border-radius: 6px; }\n.primary { background: #0984e3; color: white; border: 2px solid #0984e3; }\n.outline { background: transparent; color: #0984e3; border: 2px solid #0984e3; }\n.outline:hover { background: #0984e3; color: white; }\n.pill { background: #e84393; color: white; border: none; border-radius: 30px; }\n</style>\n</head>\n<body>\n<button class=\"primary\">Primary</button>\n<button class=\"outline\">Outline</button>\n<button class=\"pill\">Pill</button>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 96,
+    "title": "Styled Form",
+    "question": "Write a page with a login form that has full-width inputs and a submit button styled with CSS.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\nform { width: 260px; margin: 10px auto; padding: 20px; background: #f1f2f6; border-radius: 10px; font-family: Arial, sans-serif; }\nlabel { display: block; margin-bottom: 4px; font-weight: bold; }\ninput { width: 100%; box-sizing: border-box; padding: 9px; margin-bottom: 12px; border: 1px solid #b2bec3; border-radius: 5px; }\ninput[type=\"submit\"] { background: #00b894; color: white; border: none; cursor: pointer; }\n</style>\n</head>\n<body>\n<form>\n  <label>Email</label><input type=\"text\" placeholder=\"you@example.com\">\n  <label>Password</label><input type=\"password\">\n  <input type=\"submit\" value=\"Log in\">\n</form>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 97,
+    "title": "Alert Boxes",
+    "question": "Write a page with success, warning and error message boxes using a coloured left border.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.alert { padding: 12px 16px; margin: 8px 0; border-left: 6px solid; font-family: Arial, sans-serif; }\n.ok { background: #d5f5e3; border-color: #27ae60; }\n.warn { background: #fcf3cf; border-color: #f39c12; }\n.err { background: #fadbd8; border-color: #e74c3c; }\n</style>\n</head>\n<body>\n<div class=\"alert ok\">Saved successfully.</div>\n<div class=\"alert warn\">Your password will expire soon.</div>\n<div class=\"alert err\">Something went wrong.</div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 98,
+    "title": "Badges and Tags",
+    "question": "Write a page with small coloured pill-shaped badges next to headings.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.badge { display: inline-block; padding: 2px 10px; border-radius: 12px; color: white; font-size: 13px; vertical-align: middle; }\n.new { background: #e84393; } .hot { background: #e17055; } .free { background: #00b894; }\nh3 { font-family: Arial, sans-serif; }\n</style>\n</head>\n<body>\n<h3>HTML Course <span class=\"badge new\">New</span></h3>\n<h3>CSS Course <span class=\"badge hot\">Hot</span></h3>\n<h3>Intro Class <span class=\"badge free\">Free</span></h3>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 99,
+    "title": "Progress Bar",
+    "question": "Write a page with a progress bar made of two divs showing 70 percent.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.bar { width: 300px; height: 24px; background: #dfe6e9; border-radius: 12px; overflow: hidden; }\n.fill { width: 70%; height: 100%; background: linear-gradient(90deg, #00b894, #55efc4); color: white; text-align: center; font: 14px/24px Arial; }\n</style>\n</head>\n<body>\n<div class=\"bar\"><div class=\"fill\">70%</div></div>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  },
+  {
+    "num": 100,
+    "title": "CSS Tooltip",
+    "question": "Write a page that shows a tooltip above a word when the mouse hovers over it.",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.tip { position: relative; border-bottom: 1px dotted #2d3436; cursor: help; font-family: Arial, sans-serif; }\n.tip::after { content: attr(data-tip); position: absolute; bottom: 130%; left: 0; white-space: nowrap; background: #2d3436; color: white; padding: 5px 10px; border-radius: 4px; font-size: 13px; opacity: 0; transition: opacity 0.3s; }\n.tip:hover::after { opacity: 1; }\nbody { padding-top: 50px; }\n</style>\n</head>\n<body>\n<p>Learn <span class=\"tip\" data-tip=\"Cascading Style Sheets\">CSS</span> step by step.</p>\n</body>\n</html>",
+    "output": {
+      "type": "preview"
+    }
+  }
+]

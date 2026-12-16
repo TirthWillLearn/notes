@@ -1,0 +1,2447 @@
+{
+  "sidebarTitle": "JavaScript Topics",
+  "topics": [
+    {
+      "id": "intro",
+      "label": "Introduction",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Introduction</h1>\n<div class=\"subtitle\">Learn what JavaScript is, what it can do and how to run your first lines of code.</div>\n<div class=\"divider\"></div>\n<h2>What is JavaScript?</h2>\n<p><b>JavaScript</b> is the programming language of the web. Every modern browser can run it, so it is used to make web pages <b>interactive</b>: menus that open, forms that check your input, games, maps, live charts and much more.</p>\n<p>A web page is built from three layers. <b>HTML</b> gives the content, <b>CSS</b> gives the style, and <b>JavaScript</b> gives the behaviour. JavaScript can also run outside the browser, for example on servers with <b>Node.js</b>, so one language can be used for a whole project.</p>\n<p>JavaScript is not the same as Java. The names look alike for historical reasons, but they are two different languages. The official standard of JavaScript is called <b>ECMAScript</b> (ES). Modern versions such as ES6 (2015) added <code>let</code>, <code>const</code>, arrow functions, classes and promises, and this tutorial uses them.</p>\n<h2>What can JavaScript do?</h2>\n<ul>\n<li>Change HTML content and attributes.</li>\n<li>Change CSS styles.</li>\n<li>Show or hide elements.</li>\n<li>React to clicks, key presses and other events.</li>\n<li>Validate data before it is sent to a server.</li>\n<li>Load data from a server without reloading the page.</li>\n<li>Do calculations and work with text, lists and dates.</li>\n</ul>\n<h2>Your first program</h2>\n<p>The easiest way to start is the <code>console.log()</code> function. It prints a value so that you can see what your program is doing. In the browser it writes to the developer console, and in Node.js it writes to the terminal.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(\"Hello, JavaScript!\");\nconsole.log(2 + 3);\nconsole.log(\"Sum is\", 2 + 3);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nHello, JavaScript!<br>\n5<br>\nSum is 5\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>JavaScript in a web page</h2>\n<p>In a web page, JavaScript lives inside a <code>&lt;script&gt;</code> tag. The next example finds an element by its id and changes its text. Press the Try it button to see it work.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h2 id=\"demo\">Old text</h2>\n<script>\n  document.getElementById(\"demo\").innerHTML = \"JavaScript changed this text!\";\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Why learn JavaScript?</h2>\n<p>JavaScript is one of the most used languages in the world. It is easy to start (you only need a browser), it has a huge community, and it is the base for popular tools such as React, Vue and Node.js.</p>\n<div class=\"info\"><b>Note:</b> JavaScript is <b>case sensitive</b>. <code>myName</code> and <code>myname</code> are two different names.</div>"
+        }
+      ]
+    },
+    {
+      "id": "where-to",
+      "label": "Where To",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Where To</h1>\n<div class=\"subtitle\">Learn how to put JavaScript inside an HTML page: in the page, in the head, or in an external file.</div>\n<div class=\"divider\"></div>\n<h2>The script tag</h2>\n<p>In HTML, JavaScript code is placed between <code>&lt;script&gt;</code> and <code>&lt;/script&gt;</code> tags. You can put any number of scripts in a page, in the <code>&lt;head&gt;</code> or in the <code>&lt;body&gt;</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p id=\"msg\">Waiting...</p>\n<script>\n  document.getElementById(\"msg\").innerHTML = \"Script inside the body ran.\";\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Scripts in head and body</h2>\n<p>A script in the <code>&lt;head&gt;</code> runs before the body exists, so it cannot touch page elements straight away. A common pattern is to put the code in a <b>function</b> in the head and call it later, for example when a button is clicked. Many developers put scripts at the <b>end of the body</b>, so the HTML is already loaded when the script runs.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<html>\n<head>\n<script>\n  function sayHi() {\n    document.getElementById(\"out\").innerHTML = \"Hello from a head function!\";\n  }\n</script>\n</head>\n<body>\n  <button onclick=\"sayHi()\">Click me</button>\n  <p id=\"out\"></p>\n</body>\n</html>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>External JavaScript</h2>\n<p>Larger programs are kept in a separate file with the extension <code>.js</code>. You link it with the <code>src</code> attribute. The file contains only JavaScript, with no <code>&lt;script&gt;</code> tags.</p>\n<p>Benefits of external files: the HTML stays clean, one file can be used by many pages, and the browser can cache the file so pages load faster. You can use a file from the same site (<code>src=\"app.js\"</code>), from a folder (<code>src=\"/js/app.js\"</code>) or from another site by a full URL.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<!-- index.html -->\n<script src=\"app.js\"></script>\n\n<!-- app.js contains only JavaScript, for example: -->\n<!-- console.log(\"loaded\"); -->"
+        },
+        {
+          "t": "html",
+          "v": "<h2>async and defer</h2>\n<p>Normally the browser stops reading the HTML while it downloads and runs a script. Two attributes help:</p>\n<ul>\n<li><code>defer</code>: download in the background, run after the whole HTML is parsed, in order. Best choice for most scripts.</li>\n<li><code>async</code>: download in the background and run as soon as ready, in any order. Good for independent scripts such as analytics.</li>\n</ul>\n<table><thead><tr><th>Way</th><th>When the code runs</th></tr></thead><tbody>\n<tr><td>Normal script</td><td>Immediately, blocks the page</td></tr>\n<tr><td><code>defer</code></td><td>After the HTML is parsed</td></tr>\n<tr><td><code>async</code></td><td>As soon as the file is downloaded</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> Put scripts at the end of the body or use <code>defer</code> so that your code can find the HTML elements.</div>"
+        }
+      ]
+    },
+    {
+      "id": "output",
+      "label": "Output",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Output</h1>\n<div class=\"subtitle\">Learn the different ways JavaScript can show data: in the page, in the console and in a dialog.</div>\n<div class=\"divider\"></div>\n<h2>Ways to display data</h2>\n<p>JavaScript has no built-in print command. Instead you choose one of these ways:</p>\n<ul>\n<li><code>innerHTML</code>: write into an HTML element.</li>\n<li><code>document.write()</code>: write straight into the page while it loads (only for tests).</li>\n<li><code>window.alert()</code>: show a pop-up box.</li>\n<li><code>console.log()</code>: write to the browser console, useful for debugging.</li>\n</ul>\n<h2>Using innerHTML</h2>\n<p>Find an element with <code>document.getElementById(\"id\")</code>, then set its <code>innerHTML</code> property. This is the most common way and it keeps the rest of the page intact. If you only want plain text and no HTML tags, use <code>textContent</code>, which is safer for user input.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p id=\"demo\">Before</p>\n<p id=\"plain\">Before</p>\n<script>\n  let x = 5, y = 6;\n  document.getElementById(\"demo\").innerHTML = \"<b>\" + (x + y) + \"</b> is the sum\";\n  document.getElementById(\"plain\").textContent = \"<b>not bold</b>\";\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Using document.write()</h2>\n<p><code>document.write()</code> adds text where the script is placed. It is handy for quick tests, but if you call it <b>after</b> the page has finished loading, it erases the whole page. Do not use it in real projects.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>Text before the script.</p>\n<script>\n  document.write(\"Written by JavaScript: \", 3 * 4);\n</script>\n<p>Text after the script.</p>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Using console.log()</h2>\n<p>The console is a tool of the browser (open it with F12) and of Node.js. <code>console.log()</code> prints one or more values separated by spaces. Other methods are <code>console.warn()</code>, <code>console.error()</code> and <code>console.table()</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let name = \"Asha\";\nlet marks = [80, 90];\nconsole.log(\"Name:\", name);\nconsole.log(marks);\nconsole.log(`Total = ${marks[0] + marks[1]}`);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nName: Asha<br>\n[ 80, 90 ]<br>\nTotal = 170\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Using alert() and print()</h2>\n<p><code>window.alert(\"text\")</code> opens a box with a message and an OK button. It stops the page until the user clicks OK, so use it rarely. <code>window.print()</code> opens the print dialog of the browser. Neither works in our live previews, so they are shown here only as syntax.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "// Browser only (not run here)\nwindow.alert(\"Hello!\");\nwindow.print();"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> For beginners, <code>console.log()</code> is the best friend: it shows values without changing the page.</div>"
+        }
+      ]
+    },
+    {
+      "id": "statements",
+      "label": "Statements",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Statements</h1>\n<div class=\"subtitle\">A program is a list of statements. Learn how to write them, separate them and group them.</div>\n<div class=\"divider\"></div>\n<h2>What is a statement?</h2>\n<p>A JavaScript program is a list of <b>statements</b>. Each statement is an instruction for the computer, such as creating a variable, printing a value or calling a function. The browser runs the statements one by one, from top to bottom.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let a = 5;\nlet b = 6;\nlet c = a + b;\nconsole.log(c);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n11\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Semicolons</h2>\n<p>Statements are separated by a semicolon <code>;</code>. You can write several statements on one line, although one per line is easier to read. JavaScript can add missing semicolons automatically (called automatic semicolon insertion), but this can cause surprises, so beginners should always write them.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let x = 1; let y = 2; let z = x + y;\nconsole.log(z);\n\n// A classic trap: a line that starts with return\nfunction bad() {\n  return\n    42;\n}\nconsole.log(bad());"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n3<br>\nundefined\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<p>In the trap above, JavaScript puts a semicolon right after <code>return</code>, so the function returns <code>undefined</code> and the <code>42</code> is never used.</p>\n<h2>Code blocks</h2>\n<p>Statements can be grouped inside curly braces <code>{ ... }</code>. A group is called a <b>block</b>. Blocks are used with functions, loops and conditions so that many statements run together.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let age = 20;\nif (age >= 18) {\n  console.log(\"Adult\");\n  console.log(\"Can vote\");\n}"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nAdult<br>\nCan vote\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Keywords and comments</h2>\n<p>JavaScript statements often start with a <b>keyword</b>, a reserved word with a special job. You cannot use keywords as variable names.</p>\n<table><thead><tr><th>Keyword</th><th>Description</th></tr></thead><tbody>\n<tr><td><code>let</code>, <code>const</code>, <code>var</code></td><td>Declare variables</td></tr>\n<tr><td><code>if ... else</code></td><td>Run code on a condition</td></tr>\n<tr><td><code>for</code>, <code>while</code></td><td>Repeat code</td></tr>\n<tr><td><code>function</code></td><td>Create a function</td></tr>\n<tr><td><code>return</code></td><td>Send a value back from a function</td></tr>\n<tr><td><code>try ... catch</code></td><td>Handle errors</td></tr>\n</tbody></table>\n<p>Comments are ignored by the computer. Use <code>//</code> for one line and <code>/* ... */</code> for many lines.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "// This is a single-line comment\nlet price = 100; /* inline comment */\n/*\n  A multi-line comment\n  can explain longer ideas.\n*/\nconsole.log(price);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n100\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Write one statement per line and end it with a semicolon. Your code will be easier to read and to debug.</div>"
+        }
+      ]
+    },
+    {
+      "id": "syntax",
+      "label": "Syntax",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Syntax</h1>\n<div class=\"subtitle\">Learn the rules for writing JavaScript: values, literals, identifiers, case and naming styles.</div>\n<div class=\"divider\"></div>\n<h2>Values</h2>\n<p>The <b>syntax</b> of a language is its set of rules. JavaScript programs work with two kinds of values: <b>fixed values</b> called <b>literals</b> (such as <code>10</code>, <code>\"Hello\"</code> and <code>true</code>) and <b>variable values</b>, which are stored in names.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(10.5);        // number literal\nconsole.log(\"Hello\");     // string literal\nconsole.log(true);        // boolean literal\nconsole.log([1, 2, 3]);   // array literal\nconsole.log({ id: 7 });   // object literal"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n10.5<br>\nHello<br>\ntrue<br>\n[ 1, 2, 3 ]<br>\n{ id: 7 }\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Identifiers and case</h2>\n<p>An <b>identifier</b> is a name for a variable, function or property. Rules: it may contain letters, digits, underscores and dollar signs; it must <b>not start with a digit</b>; and it must not be a reserved keyword. Names are <b>case sensitive</b>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let firstName = \"Ravi\";\nlet FirstName = \"Mina\";\nlet _count = 1;\nlet $price = 99;\nconsole.log(firstName, FirstName);\nconsole.log(_count, $price);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nRavi Mina<br>\n1 99\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Naming styles</h2>\n<p>Programmers follow naming conventions. In JavaScript the most common one is <b>camelCase</b>: the first word is lower case and every next word starts with a capital letter. Class names use <b>PascalCase</b>, and constants are often written in <b>UPPER_CASE</b>.</p>\n<table><thead><tr><th>Style</th><th>Example</th><th>Used for</th></tr></thead><tbody>\n<tr><td>camelCase</td><td><code>userName</code></td><td>variables, functions</td></tr>\n<tr><td>PascalCase</td><td><code>UserAccount</code></td><td>classes</td></tr>\n<tr><td>UPPER_CASE</td><td><code>MAX_SIZE</code></td><td>constants</td></tr>\n</tbody></table>\n<h2>Operators, spaces and line breaks</h2>\n<p>The equal sign <code>=</code> assigns a value; <code>+ - * /</code> do arithmetic. Spaces around operators make the code readable and are ignored by JavaScript. Long lines can be broken after an operator or a comma.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const MAX_SIZE = 3;\nlet totalMarks = 40 +\n                 50 +\n                 60;\nconsole.log(totalMarks / MAX_SIZE);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n50\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>JavaScript ignores extra spaces and blank lines.</li>\n<li>Use quotes (<code>\"</code> or <code>'</code>) for text.</li>\n<li>Use <code>//</code> for comments.</li>\n<li>Never start a name with a number: <code>1name</code> is an error.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Hyphens are not allowed in names because <code>first-name</code> would mean \"first minus name\". Use <code>firstName</code> or <code>first_name</code>.</div>"
+        }
+      ]
+    },
+    {
+      "id": "variables",
+      "label": "Variables (var, let, const)",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Variables</h1>\n<div class=\"subtitle\">Store data in named boxes with let, const and var.</div>\n<div class=\"divider\"></div>\n<h2>What is a variable?</h2>\n<p>A <b>variable</b> is a named container for a value. You <b>declare</b> it with a keyword and give it a value with <code>=</code>. There are three keywords: <code>let</code>, <code>const</code> and <code>var</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let city = \"Surat\";\nlet year = 2025;\ncity = \"Mumbai\";      // change the value\nconsole.log(city, year);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nMumbai 2025\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>let and const</h2>\n<p>Use <code>let</code> for values that will change and <code>const</code> for values that must not be reassigned. A <code>const</code> variable must be given a value when it is declared, and trying to assign again gives a <b>TypeError</b>. Both are <b>block scoped</b> and cannot be declared twice in the same scope.</p>\n<p>Important: <code>const</code> does not make an object or array unchangeable. It only stops you from pointing the name to a different value. You can still change the items inside.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const PI = 3.14159;\ntry {\n  PI = 3;\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\nconst list = [1, 2];\nlist.push(3);          // allowed\nconsole.log(list);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nTypeError: Assignment to constant variable.<br>\n[ 1, 2, 3 ]\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>var</h2>\n<p><code>var</code> is the old way (before 2015). It is <b>function scoped</b>, ignores blocks, allows re-declaration and is hoisted. Because of these surprises, modern code prefers <code>let</code> and <code>const</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "if (true) {\n  var a = \"visible outside\";\n  let b = \"only inside\";\n}\nconsole.log(a);\nconsole.log(typeof b);   // b does not exist here"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nvisible outside<br>\nundefined\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<table><thead><tr><th></th><th>var</th><th>let</th><th>const</th></tr></thead><tbody>\n<tr><td>Scope</td><td>function</td><td>block</td><td>block</td></tr>\n<tr><td>Re-declare</td><td>yes</td><td>no</td><td>no</td></tr>\n<tr><td>Re-assign</td><td>yes</td><td>yes</td><td>no</td></tr>\n<tr><td>Hoisted usable</td><td>yes (undefined)</td><td>no</td><td>no</td></tr>\n</tbody></table>\n<h2>Declaring several variables and undefined</h2>\n<p>You can declare many variables in one statement, separated by commas. A variable declared without a value holds <code>undefined</code>. Variable names (identifiers) must be unique within their scope.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let x = 1, y = 2, z;\nconsole.log(x + y, z);\nlet total = 10;\ntotal += 5;    // same as total = total + 5\nconsole.log(total);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n3 undefined<br>\n15\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Best practice:</b> Always use <code>const</code> by default, use <code>let</code> when the value must change, and avoid <code>var</code>.</div>"
+        }
+      ]
+    },
+    {
+      "id": "operators",
+      "label": "Operators",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Operators</h1>\n<div class=\"subtitle\">Use arithmetic, assignment, comparison, logical and other operators to work with values.</div>\n<div class=\"divider\"></div>\n<h2>Arithmetic operators</h2>\n<p>Operators perform actions on values (called <b>operands</b>). Arithmetic operators do maths.</p>\n<table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead><tbody>\n<tr><td><code>+</code></td><td>Add</td><td><code>5 + 2</code> = 7</td></tr>\n<tr><td><code>-</code></td><td>Subtract</td><td><code>5 - 2</code> = 3</td></tr>\n<tr><td><code>*</code></td><td>Multiply</td><td><code>5 * 2</code> = 10</td></tr>\n<tr><td><code>/</code></td><td>Divide</td><td><code>5 / 2</code> = 2.5</td></tr>\n<tr><td><code>%</code></td><td>Remainder</td><td><code>5 % 2</code> = 1</td></tr>\n<tr><td><code>**</code></td><td>Power</td><td><code>5 ** 2</code> = 25</td></tr>\n<tr><td><code>++</code> <code>--</code></td><td>Increase / decrease by 1</td><td><code>x++</code></td></tr>\n</tbody></table>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let a = 17, b = 5;\nconsole.log(a + b, a - b, a * b);\nconsole.log(a / b, a % b, a ** 2);\nlet n = 1;\nn++;\nconsole.log(n);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n22 12 85<br>\n3.4 2 289<br>\n2\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Assignment operators</h2>\n<p>The basic assignment operator is <code>=</code>. Shorter forms combine an operation with assignment: <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code> and <code>**=</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let score = 10;\nscore += 5;   console.log(score);\nscore *= 2;   console.log(score);\nscore %= 7;   console.log(score);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n15<br>\n30<br>\n2\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Comparison and logical operators</h2>\n<p>Comparison operators (<code>==</code>, <code>===</code>, <code>!=</code>, <code>!==</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>) give <code>true</code> or <code>false</code>. Logical operators combine conditions: <code>&amp;&amp;</code> (and), <code>||</code> (or) and <code>!</code> (not). The <b>ternary operator</b> <code>cond ? a : b</code> picks one of two values.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let age = 20, hasId = true;\nconsole.log(age >= 18 && hasId);\nconsole.log(age < 18 || hasId);\nconsole.log(!hasId);\nconsole.log(age >= 18 ? \"Adult\" : \"Minor\");"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\ntrue<br>\ntrue<br>\nfalse<br>\nAdult\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>String operator and others</h2>\n<p>The <code>+</code> operator also joins strings (concatenation). If one side is a string, the other side becomes a string too. The <code>typeof</code> operator tells the type of a value. The nullish operator <code>??</code> gives the right side only if the left is <code>null</code> or <code>undefined</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(\"Java\" + \"Script\");\nconsole.log(\"5\" + 2);\nconsole.log(\"5\" - 2);\nconsole.log(typeof 42, typeof \"hi\");\nconsole.log(null ?? \"default\", 0 ?? \"default\");"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nJavaScript<br>\n52<br>\n3<br>\nnumber string<br>\ndefault 0\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Operator precedence</h2>\n<p>When an expression has many operators, some run first. Multiplication and division come before addition and subtraction; <code>**</code> comes before them. Parentheses <code>( )</code> always win, so use them to make your intention clear.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(2 + 3 * 4);\nconsole.log((2 + 3) * 4);\nconsole.log(2 ** 3 ** 2);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n14<br>\n20<br>\n512\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Prefer <code>===</code> over <code>==</code>. It compares value and type, so there are no surprises.</div>"
+        }
+      ]
+    },
+    {
+      "id": "data-types",
+      "label": "Data Types",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Data Types</h1>\n<div class=\"subtitle\">Learn the kinds of values JavaScript can hold and how to check them with typeof.</div>\n<div class=\"divider\"></div>\n<h2>Primitive and object types</h2>\n<p>Every value in JavaScript has a <b>type</b>. There are seven <b>primitive</b> types: <code>string</code>, <code>number</code>, <code>bigint</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code> and <code>symbol</code>. Everything else is an <b>object</b>: arrays, functions, dates, maps and plain objects. A primitive holds a single simple value and cannot be changed in place.</p>\n<p>JavaScript is <b>dynamically typed</b>: a variable has no fixed type, only its current value has one. You can put a number in a variable and later put text in it.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let x = 16;\nconsole.log(typeof x);\nx = \"sixteen\";\nconsole.log(typeof x);\nx = true;\nconsole.log(typeof x);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nnumber<br>\nstring<br>\nboolean\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The typeof operator</h2>\n<p><code>typeof</code> returns the type of a value as a string.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(typeof \"text\");        // string\nconsole.log(typeof 3.14);          // number\nconsole.log(typeof 12345678901234567890n); // bigint\nconsole.log(typeof false);         // boolean\nconsole.log(typeof undefined);     // undefined\nconsole.log(typeof Symbol(\"id\"));  // symbol\nconsole.log(typeof {a: 1});        // object\nconsole.log(typeof [1, 2]);        // object\nconsole.log(typeof function () {}); // function\nconsole.log(typeof null);          // object (a famous old bug)"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nstring<br>\nnumber<br>\nbigint<br>\nboolean<br>\nundefined<br>\nsymbol<br>\nobject<br>\nobject<br>\nfunction<br>\nobject\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Numbers, strings and booleans</h2>\n<p>JavaScript has only one normal number type: floating point, used for both integers and decimals. Very big integers use <code>BigInt</code> (write <code>n</code> after the digits). A string is text inside quotes. A boolean is <code>true</code> or <code>false</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let big = 9007199254740991n + 2n;\nconsole.log(big);\nconsole.log(0.1 + 0.2);\nconsole.log(10 / 3);\nconsole.log(\"It's \" + 'fine');\nconsole.log(Number.MAX_SAFE_INTEGER);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n9007199254740993n<br>\n0.30000000000000004<br>\n3.3333333333333335<br>\nIt's fine<br>\n9007199254740991\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>undefined, null and arrays</h2>\n<p><code>undefined</code> means \"no value has been given\". <code>null</code> means \"intentionally empty\". Arrays are objects, so <code>typeof</code> says <code>object</code>; use <code>Array.isArray()</code> to test for an array.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let a;\nlet b = null;\nconsole.log(a, b);\nconsole.log(a == b, a === b);\nconsole.log(Array.isArray([1, 2]), Array.isArray({}));\nconst person = { name: \"Ria\", age: 21 };\nconsole.log(person.name, typeof person);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nundefined null<br>\ntrue false<br>\ntrue false<br>\nRia object\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Primitives are copied by value; objects and arrays are copied by <b>reference</b>. Two variables can point to the same object.</div>"
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "label": "Functions",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Functions</h1>\n<div class=\"subtitle\">Write reusable blocks of code with parameters, return values and different function styles.</div>\n<div class=\"divider\"></div>\n<h2>Defining and calling a function</h2>\n<p>A <b>function</b> is a block of code that does one job and can be run many times. You define it with the <code>function</code> keyword, a name, parentheses with <b>parameters</b>, and a body in braces. You run it by <b>calling</b> it with <b>arguments</b>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "function greet(name) {\n  console.log(\"Hello, \" + name + \"!\");\n}\ngreet(\"Asha\");\ngreet(\"Ravi\");"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nHello, Asha!<br>\nHello, Ravi!\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Return values</h2>\n<p>The <code>return</code> statement sends a value back to the caller and stops the function. A function without <code>return</code> gives back <code>undefined</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "function multiply(a, b) {\n  return a * b;\n}\nlet result = multiply(4, 5);\nconsole.log(result);\nconsole.log(multiply(2, 3) + 1);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n20<br>\n7\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Default, rest and arguments</h2>\n<p>A parameter can have a <b>default value</b> used when no argument is passed. A <b>rest parameter</b> (<code>...nums</code>) collects any number of extra arguments into an array.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "function power(base, exp = 2) {\n  return base ** exp;\n}\nconsole.log(power(5), power(2, 10));\n\nfunction sum(...nums) {\n  let total = 0;\n  for (const n of nums) total += n;\n  return total;\n}\nconsole.log(sum(1, 2, 3, 4));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n25 1024<br>\n10\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Function expressions and callbacks</h2>\n<p>A function is a value, so it can be stored in a variable, passed to another function (a <b>callback</b>) or returned. A function stored in a variable is a <b>function expression</b>. Unlike declarations, expressions are not available before the line where they are created.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const square = function (n) { return n * n; };\nconsole.log(square(6));\n\nfunction repeat(times, action) {\n  for (let i = 1; i <= times; i++) action(i);\n}\nrepeat(3, function (i) { console.log(\"Run\", i); });"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n36<br>\nRun 1<br>\nRun 2<br>\nRun 3\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Closures and recursion</h2>\n<p>A function remembers the variables around the place where it was created. This is a <b>closure</b>. A function can also call itself, which is called <b>recursion</b>; it needs a stopping condition.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "function counter() {\n  let count = 0;\n  return function () { return ++count; };\n}\nconst next = counter();\nconsole.log(next(), next(), next());\n\nfunction factorial(n) {\n  return n <= 1 ? 1 : n * factorial(n - 1);\n}\nconsole.log(factorial(5));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n1 2 3<br>\n120\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Function names follow the same rules as variable names.</li>\n<li>Variables declared inside a function are <b>local</b> to it.</li>\n<li>Arrow functions give a shorter syntax (see the Arrow Functions topic).</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Writing <code>greet</code> without parentheses refers to the function itself; <code>greet()</code> calls it.</div>"
+        }
+      ]
+    },
+    {
+      "id": "objects",
+      "label": "Objects",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Objects</h1>\n<div class=\"subtitle\">Group related data and actions together with properties and methods.</div>\n<div class=\"divider\"></div>\n<h2>Creating an object</h2>\n<p>An <b>object</b> stores data as <b>key: value</b> pairs, called <b>properties</b>. Real things such as a car or a student have many properties, so an object is a natural fit. The easiest way to create one is an <b>object literal</b> with curly braces.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const student = {\n  name: \"Mira\",\n  age: 19,\n  course: \"BCA\"\n};\nconsole.log(student);\nconsole.log(student.name);\nconsole.log(student[\"age\"]);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n{ name: 'Mira', age: 19, course: 'BCA' }<br>\nMira<br>\n19\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Changing properties</h2>\n<p>Use dot notation (<code>obj.key</code>) or bracket notation (<code>obj[\"key\"]</code>). Brackets are needed when the key is stored in a variable or has spaces. You can add, change and <code>delete</code> properties at any time, even if the object is declared with <code>const</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const car = { brand: \"Tata\", year: 2020 };\ncar.year = 2024;\ncar.color = \"blue\";\ndelete car.brand;\nconst key = \"color\";\nconsole.log(car[key]);\nconsole.log(car);\nconsole.log(\"year\" in car, \"brand\" in car);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nblue<br>\n{ year: 2024, color: 'blue' }<br>\ntrue false\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Methods and this</h2>\n<p>A property that holds a function is called a <b>method</b>. Inside a method, <code>this</code> refers to the object that owns it.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const user = {\n  first: \"Ann\",\n  last: \"Lee\",\n  fullName() {\n    return this.first + \" \" + this.last;\n  }\n};\nconsole.log(user.fullName());"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nAnn Lee\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Looping over objects</h2>\n<p><code>for...in</code> visits the keys. <code>Object.keys()</code>, <code>Object.values()</code> and <code>Object.entries()</code> return arrays you can loop over. <code>Object.assign()</code> and the spread operator copy objects; <code>Object.freeze()</code> stops changes.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const p = { a: 1, b: 2, c: 3 };\nfor (const k in p) console.log(k, p[k]);\nconsole.log(Object.keys(p));\nconsole.log(Object.values(p));\nconsole.log(Object.entries(p));\nconst copy = { ...p, d: 4 };\nconsole.log(copy);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\na 1<br>\nb 2<br>\nc 3<br>\n[ 'a', 'b', 'c' ]<br>\n[ 1, 2, 3 ]<br>\n[ [ 'a', 1 ], [ 'b', 2 ], [ 'c', 3 ] ]<br>\n{ a: 1, b: 2, c: 3, d: 4 }\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Nested objects, references and constructors</h2>\n<p>An object can hold other objects and arrays. Objects are copied by <b>reference</b>: two names can point to one object. A <b>constructor function</b> or a class builds many similar objects.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const a = { n: 1, tags: [\"x\", \"y\"], info: { city: \"Pune\" } };\nconst b = a;           // same object\nb.n = 99;\nconsole.log(a.n);\nconsole.log(a.info.city, a.tags[1]);\n\nfunction Point(x, y) {\n  this.x = x;\n  this.y = y;\n}\nconsole.log(new Point(2, 3));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n99<br>\nPune y<br>\nPoint { x: 2, y: 3 }\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Use optional chaining <code>obj?.a?.b</code> to read deep properties without an error when something is missing.</div>"
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "label": "Events",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Events</h1>\n<div class=\"subtitle\">Run code when the user clicks, types, moves the mouse or loads the page.</div>\n<div class=\"divider\"></div>\n<h2>What is an event?</h2>\n<p>An <b>HTML event</b> is something that happens to an element: a click, a key press, a change in an input, a page load. JavaScript can <b>listen</b> for events and run a function (an <b>event handler</b>) in response. This is how web pages become interactive.</p>\n<h2>Inline event attributes</h2>\n<p>The simplest way is an attribute such as <code>onclick</code> on the HTML element. The value is JavaScript code. Here <code>this</code> is the element itself.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<button onclick=\"this.innerHTML = 'Clicked!'\">Click me</button>\n<p id=\"demo\"></p>\n<button onclick=\"document.getElementById('demo').innerHTML = 'You pressed the button'\">Show message</button>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>addEventListener</h2>\n<p>Inline attributes mix JavaScript into the HTML. A cleaner way is <code>element.addEventListener(\"event\", function)</code>. You can add many listeners to the same element, and the function receives an <b>event object</b> with details (for example the key that was pressed).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<button id=\"btn\">Count clicks</button>\n<p id=\"out\">Clicks: 0</p>\n<script>\n  let count = 0;\n  document.getElementById(\"btn\").addEventListener(\"click\", function () {\n    count++;\n    document.getElementById(\"out\").textContent = \"Clicks: \" + count;\n  });\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Common events</h2>\n<table><thead><tr><th>Event</th><th>Happens when</th></tr></thead><tbody>\n<tr><td><code>click</code></td><td>the element is clicked</td></tr>\n<tr><td><code>dblclick</code></td><td>double click</td></tr>\n<tr><td><code>mouseover</code> / <code>mouseout</code></td><td>the pointer enters / leaves</td></tr>\n<tr><td><code>keydown</code> / <code>keyup</code></td><td>a key is pressed / released</td></tr>\n<tr><td><code>input</code> / <code>change</code></td><td>the value of a field changes</td></tr>\n<tr><td><code>submit</code></td><td>a form is submitted</td></tr>\n<tr><td><code>load</code></td><td>the page or an image has loaded</td></tr>\n</tbody></table>\n<h2>The event object</h2>\n<p>The handler receives an object, usually named <code>e</code> or <code>event</code>. Useful parts: <code>e.target</code> (the element that fired it), <code>e.type</code>, <code>e.key</code> for keyboard events, and <code>e.preventDefault()</code> to stop the default action such as following a link.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<input id=\"box\" placeholder=\"Type here\">\n<p id=\"show\">Nothing typed yet</p>\n<div id=\"hover\" style=\"padding:10px;background:#cde\">Move the mouse over me</div>\n<script>\n  const box = document.getElementById(\"box\");\n  box.addEventListener(\"input\", function (e) {\n    document.getElementById(\"show\").textContent = \"You typed: \" + e.target.value;\n  });\n  const h = document.getElementById(\"hover\");\n  h.addEventListener(\"mouseover\", () => h.style.background = \"#fc9\");\n  h.addEventListener(\"mouseout\", () => h.style.background = \"#cde\");\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Use <code>removeEventListener</code> with the same function to stop listening. Prefer <code>addEventListener</code> over inline attributes in real projects.</div>"
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "label": "Strings",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Strings</h1>\n<div class=\"subtitle\">Work with text: quotes, escape characters, template literals and string properties.</div>\n<div class=\"divider\"></div>\n<h2>Creating strings</h2>\n<p>A <b>string</b> is a sequence of characters. Write it inside single quotes, double quotes or backticks. All three are valid; just end with the same quote you started with. Strings are <b>immutable</b>: methods never change the original, they return a new string.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let a = \"Hello\";\nlet b = 'World';\nlet c = `Hello World`;\nconsole.log(a, b, c);\nconsole.log(a.length);\nconsole.log(a[0], a[a.length - 1]);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nHello World Hello World<br>\n5<br>\nH o\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Escape characters</h2>\n<p>To put a quote of the same kind inside a string, or to write special characters, use a backslash.</p>\n<table><thead><tr><th>Code</th><th>Result</th></tr></thead><tbody>\n<tr><td><code>\\'</code> <code>\\\"</code></td><td>a quote</td></tr>\n<tr><td><code>\\\\</code></td><td>a backslash</td></tr>\n<tr><td><code>\\n</code></td><td>new line</td></tr>\n<tr><td><code>\\t</code></td><td>tab</td></tr>\n</tbody></table>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(\"She said \\\"Hi\\\"\");\nconsole.log('It\\'s fine');\nconsole.log(\"Line1\\nLine2\");\nconsole.log(\"C:\\\\folder\\\\file\");"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nShe said \"Hi\"<br>\nIt's fine<br>\nLine1<br>\nLine2<br>\nC:\\folder\\file\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Template literals</h2>\n<p>Backticks create <b>template literals</b>. They allow <code>${expression}</code> inside the text and can span many lines. This is the easiest way to build messages.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const name = \"Rhea\", qty = 3, price = 25;\nconsole.log(`Hello ${name}, total = ${qty * price}`);\nconst poem = `Line one\nLine two`;\nconsole.log(poem);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nHello Rhea, total = 75<br>\nLine one<br>\nLine two\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Joining and comparing strings</h2>\n<p>Join strings with <code>+</code> or <code>concat()</code>. Comparison with <code>===</code> is case sensitive. Strings can also be looped over because they are iterable.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let first = \"Java\", second = \"Script\";\nconsole.log(first + second);\nconsole.log(first.concat(\"-\", second));\nconsole.log(\"a\" === \"A\", \"a\" < \"b\");\nfor (const ch of \"abc\") console.log(ch);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nJavaScript<br>\nJava-Script<br>\nfalse true<br>\na<br>\nb<br>\nc\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Strings as objects</h2>\n<p>Normal strings are primitives, but JavaScript lets you use methods and properties on them (such as <code>.length</code>) by wrapping them briefly. Avoid creating string objects with <code>new String()</code>: they are slower and compare strangely.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let x = \"John\";\nlet y = new String(\"John\");\nconsole.log(typeof x, typeof y);\nconsole.log(x == y, x === y);\nconsole.log(\"a,b,c\".split(\",\"));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nstring object<br>\ntrue false<br>\n[ 'a', 'b', 'c' ]\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li><code>length</code> gives the number of characters.</li>\n<li>Index starts at 0: the first character is <code>str[0]</code>.</li>\n<li>Strings cannot be changed in place; <code>str[0] = \"X\"</code> does nothing.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Use template literals instead of long chains of <code>+</code>. They are easier to read.</div>"
+        }
+      ]
+    },
+    {
+      "id": "string-methods",
+      "label": "String Methods",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript String Methods</h1>\n<div class=\"subtitle\">Extract, search, replace, trim and transform text with built-in methods.</div>\n<div class=\"divider\"></div>\n<h2>Extracting parts</h2>\n<p>String methods return new strings and never change the original. To take a part of a string use <code>slice(start, end)</code>, <code>substring(start, end)</code> or <code>substr</code> (old; avoid). The end index is not included. <code>slice</code> accepts negative numbers that count from the end. Also useful: <code>charAt(i)</code> and <code>at(i)</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const s = \"Hello, World\";\nconsole.log(s.slice(0, 5));\nconsole.log(s.slice(-5));\nconsole.log(s.substring(7));\nconsole.log(s.charAt(1), s.at(-1));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nHello<br>\nWorld<br>\nWorld<br>\ne d\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Changing case, trimming and padding</h2>\n<p><code>toUpperCase()</code> and <code>toLowerCase()</code> change case. <code>trim()</code> removes spaces at both ends (<code>trimStart</code>, <code>trimEnd</code> for one side). <code>padStart()</code> and <code>padEnd()</code> fill a string to a given length, handy for numbers. <code>repeat(n)</code> repeats text.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const t = \"   JavaScript  \";\nconsole.log(\"[\" + t.trim() + \"]\");\nconsole.log(\"abc\".toUpperCase(), \"ABC\".toLowerCase());\nconsole.log(\"7\".padStart(3, \"0\"));\nconsole.log(\"ab\".repeat(3));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n[JavaScript]<br>\nABC abc<br>\n007<br>\nababab\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Searching</h2>\n<p><code>indexOf()</code> and <code>lastIndexOf()</code> return the position, or <code>-1</code> if not found. <code>includes()</code>, <code>startsWith()</code> and <code>endsWith()</code> return true or false. <code>search()</code> and <code>match()</code> work with regular expressions.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const text = \"I love JavaScript and JavaScript loves me\";\nconsole.log(text.indexOf(\"JavaScript\"));\nconsole.log(text.lastIndexOf(\"JavaScript\"));\nconsole.log(text.indexOf(\"Python\"));\nconsole.log(text.includes(\"love\"), text.startsWith(\"I\"), text.endsWith(\"me\"));\nconsole.log(text.match(/love/g));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n7<br>\n22<br>\n-1<br>\ntrue true true<br>\n[ 'love', 'love' ]\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Replacing, splitting and joining</h2>\n<p><code>replace()</code> changes only the first match (when given a string). <code>replaceAll()</code> changes every match. <code>split(separator)</code> turns a string into an array, and the array method <code>join()</code> turns it back.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let msg = \"red, green, red\";\nconsole.log(msg.replace(\"red\", \"blue\"));\nconsole.log(msg.replaceAll(\"red\", \"blue\"));\nconst parts = msg.split(\", \");\nconsole.log(parts);\nconsole.log(parts.join(\" | \"));\nconsole.log(\"hello\".split(\"\").reverse().join(\"\"));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nblue, green, red<br>\nblue, green, blue<br>\n[ 'red', 'green', 'red' ]<br>\nred | green | red<br>\nolleh\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Useful methods at a glance</h2>\n<table><thead><tr><th>Method</th><th>Purpose</th></tr></thead><tbody>\n<tr><td><code>length</code></td><td>number of characters (property)</td></tr>\n<tr><td><code>slice()</code></td><td>extract a part</td></tr>\n<tr><td><code>indexOf()</code></td><td>position of text</td></tr>\n<tr><td><code>replace()</code>, <code>replaceAll()</code></td><td>replace text</td></tr>\n<tr><td><code>split()</code></td><td>string to array</td></tr>\n<tr><td><code>trim()</code></td><td>remove outer spaces</td></tr>\n<tr><td><code>localeCompare()</code></td><td>compare for sorting</td></tr>\n</tbody></table>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(\"a\".localeCompare(\"b\"));\nconsole.log(\"A\".charCodeAt(0), String.fromCharCode(66));\nconsole.log(\"hello world\".split(\" \").map(w => w[0].toUpperCase() + w.slice(1)).join(\" \"));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n-1<br>\n65 B<br>\nHello World\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Because strings are immutable, always store the result: <code>s = s.trim();</code></div>"
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "label": "Numbers",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Numbers</h1>\n<div class=\"subtitle\">Understand integers, decimals, special values and the methods used to format numbers.</div>\n<div class=\"divider\"></div>\n<h2>Number basics</h2>\n<p>JavaScript has one type for numbers, stored as 64-bit floating point. You can write integers, decimals and exponent (scientific) notation. Hexadecimal numbers start with <code>0x</code>, binary with <code>0b</code>, and underscores can make big numbers readable.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(42, 3.14, 5e3, 2e-3);\nconsole.log(0xFF, 0b101, 1_000_000);\nconsole.log(typeof 42, typeof 3.14);\nconsole.log(Number.MAX_SAFE_INTEGER);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n42 3.14 5000 0.002<br>\n255 5 1000000<br>\nnumber number<br>\n9007199254740991\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Precision</h2>\n<p>Because numbers are stored in binary, some decimals are not exact. For example <code>0.1 + 0.2</code> is not exactly <code>0.3</code>. For money, work in the smallest unit (such as paise) or round the result. Integers are exact up to <code>Number.MAX_SAFE_INTEGER</code> (9007199254740991).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(0.1 + 0.2);\nconsole.log(0.1 + 0.2 === 0.3);\nconsole.log((0.1 + 0.2).toFixed(2));\nconsole.log(Math.abs(0.3 - (0.1 + 0.2)) < Number.EPSILON);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n0.30000000000000004<br>\nfalse<br>\n0.30<br>\ntrue\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>NaN and Infinity</h2>\n<p><code>NaN</code> means \"Not a Number\". It is the result of a failed maths operation, such as <code>\"abc\" * 2</code>. <code>NaN</code> is not equal to anything, even itself, so use <code>Number.isNaN()</code>. Dividing by zero gives <code>Infinity</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let r = \"abc\" * 2;\nconsole.log(r, r === NaN, Number.isNaN(r));\nconsole.log(1 / 0, -1 / 0);\nconsole.log(typeof NaN);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nNaN false true<br>\nInfinity -Infinity<br>\nnumber\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Number methods</h2>\n<table><thead><tr><th>Method</th><th>Purpose</th></tr></thead><tbody>\n<tr><td><code>toFixed(n)</code></td><td>string with n decimals</td></tr>\n<tr><td><code>toPrecision(n)</code></td><td>string with n significant digits</td></tr>\n<tr><td><code>toString(base)</code></td><td>text in a base such as 2 or 16</td></tr>\n<tr><td><code>Number(x)</code></td><td>convert to number</td></tr>\n<tr><td><code>parseInt(s)</code> / <code>parseFloat(s)</code></td><td>read a number from text</td></tr>\n<tr><td><code>Number.isInteger(x)</code></td><td>is it a whole number?</td></tr>\n</tbody></table>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let n = 255.5678;\nconsole.log(n.toFixed(2));\nconsole.log(n.toPrecision(4));\nconsole.log((255).toString(16), (5).toString(2));\nconsole.log(parseInt(\"42px\"), parseFloat(\"3.5kg\"), Number(\"12\"));\nconsole.log(Number.isInteger(5), Number.isInteger(5.5));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n255.57<br>\n255.6<br>\nff 101<br>\n42 3.5 12<br>\ntrue false\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Formatting numbers</h2>\n<p><code>toLocaleString()</code> formats a number the way people read it in a region, with thousands separators and currency.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const amount = 1234567.891;\nconsole.log(amount.toLocaleString(\"en-US\"));\nconsole.log(amount.toLocaleString(\"en-IN\"));\nconsole.log((1234.5).toLocaleString(\"en-US\", { style: \"currency\", currency: \"USD\" }));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n1,234,567.891<br>\n12,34,567.891<br>\n$1,234.50\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> <code>+</code> adds numbers but joins strings. <code>\"10\" + 5</code> is <code>\"105\"</code>, while <code>\"10\" - 5</code> is <code>5</code>.</div>"
+        }
+      ]
+    },
+    {
+      "id": "arrays",
+      "label": "Arrays",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Arrays</h1>\n<div class=\"subtitle\">Store many values in one ordered list and learn to read, change and loop over it.</div>\n<div class=\"divider\"></div>\n<h2>Creating arrays</h2>\n<p>An <b>array</b> holds many values in one variable. Items are separated by commas inside square brackets. Each item has an <b>index</b> that starts at 0. Items can be of any type, even mixed. The <code>length</code> property tells how many items there are.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const fruits = [\"Apple\", \"Banana\", \"Mango\"];\nconsole.log(fruits);\nconsole.log(fruits[0]);\nconsole.log(fruits[fruits.length - 1]);\nconsole.log(fruits.length);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n[ 'Apple', 'Banana', 'Mango' ]<br>\nApple<br>\nMango<br>\n3\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Changing arrays</h2>\n<p>You can change an item by its index. Arrays declared with <code>const</code> can still be changed, because <code>const</code> only protects the variable name. Assigning beyond the end makes empty slots, so use <code>push()</code> to add.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const colors = [\"red\", \"green\"];\ncolors[1] = \"blue\";\ncolors.push(\"yellow\");\nconsole.log(colors);\nconsole.log(colors.at(-1));\nconsole.log(Array.isArray(colors));\nconsole.log(colors.toString());"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n[ 'red', 'blue', 'yellow' ]<br>\nyellow<br>\ntrue<br>\nred,blue,yellow\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Looping over an array</h2>\n<p>Use a classic <code>for</code> loop when you need the index, <code>for...of</code> for the values, and <code>forEach()</code> to run a function for every item.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const nums = [10, 20, 30];\nfor (let i = 0; i < nums.length; i++) console.log(i, nums[i]);\nfor (const n of nums) console.log(\"value\", n);\nnums.forEach((n, i) => console.log(`#${i + 1}: ${n}`));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n0 10<br>\n1 20<br>\n2 30<br>\nvalue 10<br>\nvalue 20<br>\nvalue 30<br>\n#1: 10<br>\n#2: 20<br>\n#3: 30\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Spread, destructuring and 2D arrays</h2>\n<p>The <b>spread</b> operator <code>...</code> copies or joins arrays. <b>Destructuring</b> unpacks items into variables. An array can hold other arrays, which gives a table (a 2D array).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const a = [1, 2], b = [3, 4];\nconst all = [...a, ...b, 5];\nconsole.log(all);\nconst [first, second, ...rest] = all;\nconsole.log(first, second, rest);\nconst grid = [[1, 2], [3, 4]];\nconsole.log(grid[1][0]);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n[ 1, 2, 3, 4, 5 ]<br>\n1 2 [ 3, 4, 5 ]<br>\n3\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Arrays are objects</h2>\n<p><code>typeof []</code> is <code>\"object\"</code>. Two arrays with the same items are not equal with <code>===</code>, because arrays are compared by reference. Do not write <code>new Array(5)</code> when you mean one item: it makes five empty slots.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log([1, 2] === [1, 2]);\nconsole.log(JSON.stringify([1, 2]) === JSON.stringify([1, 2]));\nconsole.log(new Array(3).length);\nconsole.log(Array.of(3));\nconsole.log(Array.from(\"abc\"));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nfalse<br>\ntrue<br>\n3<br>\n[ 3 ]<br>\n[ 'a', 'b', 'c' ]\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Use arrays when the order matters and you access items by position. Use objects when you want named keys.</div>"
+        }
+      ]
+    },
+    {
+      "id": "array-methods",
+      "label": "Array Methods",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Array Methods</h1>\n<div class=\"subtitle\">Add, remove, search, transform and sort array items with powerful built-in methods.</div>\n<div class=\"divider\"></div>\n<h2>Adding and removing items</h2>\n<p><code>push()</code> adds at the end and <code>pop()</code> removes from the end. <code>unshift()</code> adds at the start and <code>shift()</code> removes from the start. <code>splice(start, deleteCount, ...items)</code> can remove or insert anywhere, and <code>slice(start, end)</code> copies a part without changing the array.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const a = [\"b\", \"c\"];\na.push(\"d\");        // b c d\na.unshift(\"a\");     // a b c d\nconsole.log(a);\nconsole.log(a.pop(), a.shift());\nconsole.log(a);\na.splice(1, 0, \"x\", \"y\");  // insert at index 1\nconsole.log(a);\nconsole.log(a.slice(1, 3));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n[ 'a', 'b', 'c', 'd' ]<br>\nd a<br>\n[ 'b', 'c' ]<br>\n[ 'b', 'x', 'y', 'c' ]<br>\n[ 'x', 'y' ]\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Searching</h2>\n<p><code>indexOf()</code> and <code>includes()</code> look for a value. <code>find()</code> returns the first item for which a test function is true, <code>findIndex()</code> its position, and <code>filter()</code> returns all matching items in a new array. <code>some()</code> and <code>every()</code> return true or false.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const n = [5, 12, 8, 130, 44];\nconsole.log(n.indexOf(8), n.includes(99));\nconsole.log(n.find(x => x > 10));\nconsole.log(n.findIndex(x => x > 10));\nconsole.log(n.filter(x => x > 10));\nconsole.log(n.some(x => x > 100), n.every(x => x > 5));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n2 false<br>\n12<br>\n1<br>\n[ 12, 130, 44 ]<br>\ntrue false\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>map, reduce and forEach</h2>\n<p><code>map()</code> builds a new array by changing every item. <code>reduce()</code> boils the array down to one value using an accumulator. These methods do not change the original array.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const prices = [10, 20, 30];\nconst withTax = prices.map(p => p * 1.1);\nconsole.log(withTax.map(p => Math.round(p)));\nconst total = prices.reduce((sum, p) => sum + p, 0);\nconsole.log(total);\nconst max = prices.reduce((m, p) => p > m ? p : m);\nconsole.log(max);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n[ 11, 22, 33 ]<br>\n60<br>\n30\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Sorting and reversing</h2>\n<p><code>sort()</code> changes the array and sorts as <b>text</b> by default, so numbers need a compare function: <code>(a, b) =&gt; a - b</code> for ascending order. <code>reverse()</code> flips the order. The newer <code>toSorted()</code> and <code>toReversed()</code> return copies.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const nums = [40, 100, 1, 5, 25];\nconsole.log([...nums].sort());\nconsole.log([...nums].sort((a, b) => a - b));\nconsole.log([...nums].sort((a, b) => b - a));\nconst names = [\"Zoya\", \"amit\", \"Bina\"];\nconsole.log(names.sort((a, b) => a.localeCompare(b)));\nconsole.log(nums.toSorted((a, b) => a - b), nums);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n[ 1, 100, 25, 40, 5 ]<br>\n[ 1, 5, 25, 40, 100 ]<br>\n[ 100, 40, 25, 5, 1 ]<br>\n[ 'amit', 'Bina', 'Zoya' ]<br>\n[ 1, 5, 25, 40, 100 ] [ 40, 100, 1, 5, 25 ]\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Joining and flattening</h2>\n<p><code>concat()</code> joins arrays, <code>join()</code> makes a string, <code>flat()</code> flattens nested arrays and <code>fill()</code> fills items. <code>Array.from()</code> creates an array from anything iterable.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log([1, 2].concat([3], 4));\nconsole.log([\"a\", \"b\"].join(\"-\"));\nconsole.log([1, [2, [3]]].flat(2));\nconsole.log(new Array(3).fill(0));\nconsole.log(Array.from({ length: 4 }, (_, i) => i * i));\nconsole.log([...\"hello\"].reverse().join(\"\"));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n[ 1, 2, 3, 4 ]<br>\na-b<br>\n[ 1, 2, 3 ]<br>\n[ 0, 0, 0 ]<br>\n[ 0, 1, 4, 9 ]<br>\nolleh\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Methods that change the array: <code>push pop shift unshift splice sort reverse fill</code>. Methods that return a new array: <code>map filter slice concat flat</code>.</div>"
+        }
+      ]
+    },
+    {
+      "id": "dates",
+      "label": "Dates",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Dates</h1>\n<div class=\"subtitle\">Create dates, read their parts, change them and format them as text.</div>\n<div class=\"divider\"></div>\n<h2>Creating dates</h2>\n<p>The <code>Date</code> object stores a moment in time as the number of milliseconds since 1 January 1970 UTC. <code>new Date()</code> with no arguments gives the current date and time (it changes every time, so our examples use fixed dates). You can pass a date string, numbers or a millisecond value.</p>\n<p>With numbers the order is <code>year, month, day, hour, minute, second, ms</code>, and <b>months start at 0</b> (January = 0, December = 11).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const d1 = new Date(2024, 0, 15, 10, 30);    // 15 Jan 2024, local time\nconst d2 = new Date(\"2024-03-15T08:00:00Z\"); // ISO string, UTC\nconst d3 = new Date(0);                       // the start of 1970 UTC\nconsole.log(d1.getFullYear(), d1.getMonth(), d1.getDate());\nconsole.log(d2.toISOString());\nconsole.log(d3.toISOString());"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n2024 0 15<br>\n2024-03-15T08:00:00.000Z<br>\n1970-01-01T00:00:00.000Z\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Getting date parts</h2>\n<p>Getter methods return one part: <code>getFullYear()</code>, <code>getMonth()</code>, <code>getDate()</code> (day of month), <code>getDay()</code> (weekday, Sunday = 0), <code>getHours()</code>, <code>getMinutes()</code>, <code>getSeconds()</code> and <code>getTime()</code> (milliseconds). The <code>getUTC...</code> versions use UTC instead of the local time zone.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const d = new Date(Date.UTC(2025, 11, 25, 18, 45, 30)); // 25 Dec 2025 UTC\nconsole.log(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());\nconsole.log(d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds());\nconst days = [\"Sun\", \"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\"];\nconsole.log(days[d.getUTCDay()]);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n2025 12 25<br>\n18 45 30<br>\nThu\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Setting and calculating</h2>\n<p>Setter methods such as <code>setFullYear()</code>, <code>setMonth()</code> and <code>setDate()</code> change a date. JavaScript fixes overflow for you: setting the day to 40 moves into the next month. Subtracting two dates gives milliseconds, which you can convert to days.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const start = new Date(Date.UTC(2024, 0, 31));\nstart.setUTCDate(start.getUTCDate() + 30);   // add 30 days\nconsole.log(start.toISOString().slice(0, 10));\n\nconst a = new Date(\"2024-01-01\");\nconst b = new Date(\"2024-12-25\");\nconst diffDays = (b - a) / (1000 * 60 * 60 * 24);\nconsole.log(diffDays);\nconsole.log(a < b);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n2024-03-01<br>\n359<br>\ntrue\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Formatting dates</h2>\n<p><code>toISOString()</code> gives a standard text such as <code>2024-03-15T08:00:00.000Z</code>. <code>toLocaleDateString()</code> formats for a language and time zone. <code>Date.parse()</code> returns milliseconds from a string, and <code>JSON.stringify</code> turns dates into ISO text.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const d = new Date(\"2024-03-15T08:00:00Z\");\nconsole.log(d.toISOString());\nconsole.log(d.toLocaleDateString(\"en-US\", { timeZone: \"UTC\", year: \"numeric\", month: \"long\", day: \"numeric\" }));\nconsole.log(d.toLocaleDateString(\"en-GB\", { timeZone: \"UTC\" }));\nconsole.log(Date.parse(\"2024-03-15T08:00:00Z\"));\nconsole.log(JSON.stringify({ when: d }));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n2024-03-15T08:00:00.000Z<br>\nMarch 15, 2024<br>\n15/03/2024<br>\n1710489600000<br>\n{\"when\":\"2024-03-15T08:00:00.000Z\"}\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Month numbers start at 0, day-of-month starts at 1.</li>\n<li>Date-only ISO strings (<code>\"2024-03-15\"</code>) are read as UTC; other formats as local time.</li>\n<li>For serious date work, store dates in UTC.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> In a real page, <code>new Date()</code> gives the current time. It is not used in our examples so that the output is always the same.</div>"
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "label": "Math",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Math</h1>\n<div class=\"subtitle\">Use the Math object for rounding, powers, roots, minimum, maximum and random numbers.</div>\n<div class=\"divider\"></div>\n<h2>The Math object</h2>\n<p><code>Math</code> is a built-in object with constants and functions for numbers. You never create it with <code>new</code>; you just write <code>Math.something</code>. It works with the number type, not with BigInt.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(Math.PI);\nconsole.log(Math.E);\nconsole.log(Math.SQRT2);\nconsole.log(Math.sqrt(49), Math.cbrt(27));\nconsole.log(Math.pow(2, 8), 2 ** 8);\nconsole.log(Math.abs(-7.5));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n3.141592653589793<br>\n2.718281828459045<br>\n1.4142135623730951<br>\n7 3<br>\n256 256<br>\n7.5\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Rounding</h2>\n<p>There are four ways to round: <code>Math.round()</code> to the nearest integer, <code>Math.ceil()</code> up, <code>Math.floor()</code> down and <code>Math.trunc()</code> to remove the decimals. Negative numbers behave differently for floor and trunc.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const x = 4.6, y = -4.6;\nconsole.log(Math.round(x), Math.ceil(x), Math.floor(x), Math.trunc(x));\nconsole.log(Math.round(y), Math.ceil(y), Math.floor(y), Math.trunc(y));\nconsole.log(Math.round(2.5), Math.round(-2.5));\nconsole.log(Math.sign(-9), Math.sign(0), Math.sign(9));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n5 5 4 4<br>\n-5 -4 -5 -4<br>\n3 -2<br>\n-1 0 1\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>min, max and trigonometry</h2>\n<p><code>Math.min()</code> and <code>Math.max()</code> take any number of values. For an array, use the spread operator. Trigonometric functions use <b>radians</b>, not degrees. To convert, multiply degrees by <code>Math.PI / 180</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(Math.min(4, 9, 2), Math.max(4, 9, 2));\nconst list = [7, 3, 15, 8];\nconsole.log(Math.max(...list));\nconsole.log(Math.sin(Math.PI / 2));\nconsole.log(Math.cos(0));\nconsole.log(Math.round(Math.sin(30 * Math.PI / 180) * 100) / 100);\nconsole.log(Math.log(Math.E), Math.log10(1000), Math.log2(8));\nconsole.log(Math.hypot(3, 4));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n2 9<br>\n15<br>\n1<br>\n1<br>\n0.5<br>\n1 3 3<br>\n5\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Random numbers</h2>\n<p><code>Math.random()</code> returns a decimal number from 0 up to (but not including) 1. Multiply and round it to get a whole number in a range. The result is different each time you press Try it.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p>Random 0 to 9: <b id=\"r1\"></b></p>\n<p>Dice roll (1 to 6): <b id=\"r2\"></b></p>\n<script>\n  function randomInt(min, max) {\n    return Math.floor(Math.random() * (max - min + 1)) + min;\n  }\n  document.getElementById(\"r1\").textContent = Math.floor(Math.random() * 10);\n  document.getElementById(\"r2\").textContent = randomInt(1, 6);\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<table><thead><tr><th>Method</th><th>Result</th></tr></thead><tbody>\n<tr><td><code>Math.round(x)</code></td><td>nearest integer</td></tr>\n<tr><td><code>Math.floor(x)</code> / <code>Math.ceil(x)</code></td><td>down / up</td></tr>\n<tr><td><code>Math.sqrt(x)</code></td><td>square root</td></tr>\n<tr><td><code>Math.pow(x, y)</code></td><td>x to the power y</td></tr>\n<tr><td><code>Math.min(...)</code> / <code>Math.max(...)</code></td><td>smallest / largest</td></tr>\n<tr><td><code>Math.random()</code></td><td>random number from 0 to under 1</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> <code>Math.random()</code> is not safe for passwords or security. Use the Web Crypto API for that.</div>"
+        }
+      ]
+    },
+    {
+      "id": "comparisons",
+      "label": "Comparisons",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Comparisons</h1>\n<div class=\"subtitle\">Compare values correctly with == and ===, and understand truthy and falsy values.</div>\n<div class=\"divider\"></div>\n<h2>Comparison operators</h2>\n<p>A comparison gives a <b>boolean</b> result: <code>true</code> or <code>false</code>. It is the base of every decision in a program.</p>\n<table><thead><tr><th>Operator</th><th>Meaning</th></tr></thead><tbody>\n<tr><td><code>==</code></td><td>equal value (with type conversion)</td></tr>\n<tr><td><code>===</code></td><td>equal value and equal type (strict)</td></tr>\n<tr><td><code>!=</code></td><td>not equal (loose)</td></tr>\n<tr><td><code>!==</code></td><td>not equal (strict)</td></tr>\n<tr><td><code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td><td>greater, less, and with equality</td></tr>\n</tbody></table>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let x = 5;\nconsole.log(x == 5, x == \"5\");\nconsole.log(x === 5, x === \"5\");\nconsole.log(x != 8, x !== \"5\");\nconsole.log(x > 3, x <= 4);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\ntrue true<br>\ntrue false<br>\ntrue true<br>\ntrue false\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Loose versus strict equality</h2>\n<p>The loose operator <code>==</code> converts types before it compares, which gives odd results. The strict operator <code>===</code> never converts, so it is predictable. <b>Always prefer <code>===</code></b>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(0 == \"\");\nconsole.log(0 == \"0\");\nconsole.log(\"\" == \"0\");\nconsole.log(null == undefined, null === undefined);\nconsole.log(NaN == NaN, Object.is(NaN, NaN));\nconsole.log([1] == 1);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\ntrue<br>\ntrue<br>\nfalse<br>\ntrue false<br>\nfalse true<br>\ntrue\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Comparing strings and objects</h2>\n<p>Strings are compared letter by letter using character codes, so capital letters come before small ones and <code>\"10\" &lt; \"9\"</code> is true as text. Comparing a string with a number converts the string to a number. Objects and arrays are compared by <b>reference</b>, not by content.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(\"apple\" < \"banana\", \"Z\" < \"a\");\nconsole.log(\"10\" < \"9\", 10 < \"9\");\nconst o1 = { a: 1 }, o2 = { a: 1 }, o3 = o1;\nconsole.log(o1 === o2, o1 === o3);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\ntrue true<br>\ntrue false<br>\nfalse true\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Truthy and falsy</h2>\n<p>In a condition, every value is treated as true or false. The <b>falsy</b> values are <code>false</code>, <code>0</code>, <code>\"\"</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code> and <code>0n</code>. Everything else is <b>truthy</b>, including <code>\"0\"</code>, <code>[]</code> and <code>{}</code>. Use <code>Boolean(value)</code> or <code>!!value</code> to see it.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const values = [0, \"\", null, undefined, NaN, \"0\", [], {}, \"false\"];\nfor (const v of values) {\n  console.log(JSON.stringify(v), Boolean(v));\n}"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n0 false<br>\n\"\" false<br>\nnull false<br>\nundefined false<br>\nnull false<br>\n\"0\" true<br>\n[] true<br>\n{} true<br>\n\"false\" true\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> <code>||</code> returns the first truthy value, <code>&amp;&amp;</code> returns the first falsy value and <code>??</code> only skips <code>null</code> and <code>undefined</code>.</div>"
+        }
+      ]
+    },
+    {
+      "id": "conditions",
+      "label": "Conditions (if & switch)",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Conditions</h1>\n<div class=\"subtitle\">Make decisions in code with if, else if, else, switch and the ternary operator.</div>\n<div class=\"divider\"></div>\n<h2>if, else if and else</h2>\n<p>Conditional statements run different code depending on a condition. Use <code>if</code> for the first test, <code>else if</code> for more tests and <code>else</code> for everything left. Only the first matching block runs.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const marks = 72;\nif (marks >= 90) {\n  console.log(\"Grade A\");\n} else if (marks >= 60) {\n  console.log(\"Grade B\");\n} else if (marks >= 40) {\n  console.log(\"Grade C\");\n} else {\n  console.log(\"Fail\");\n}"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nGrade B\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The switch statement</h2>\n<p><code>switch</code> compares one value with many <code>case</code> labels using strict equality. Each case normally ends with <code>break</code>; without it, execution <b>falls through</b> to the next case. The <code>default</code> case runs when nothing matches.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "function dayName(n) {\n  switch (n) {\n    case 0: return \"Sunday\";\n    case 6: return \"Saturday\";\n    case 1:\n    case 2:\n    case 3:\n    case 4:\n    case 5:\n      return \"Weekday\";\n    default:\n      return \"Unknown\";\n  }\n}\nconsole.log(dayName(0), dayName(3), dayName(9));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nSunday Weekday Unknown\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The ternary operator</h2>\n<p>For a simple choice between two values, the ternary operator <code>condition ? valueIfTrue : valueIfFalse</code> is shorter than a full if statement.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const age = 16;\nconst type = age >= 18 ? \"adult\" : \"minor\";\nconsole.log(type);\nconst n = 0;\nconsole.log(n > 0 ? \"positive\" : n < 0 ? \"negative\" : \"zero\");"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nminor<br>\nzero\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Combining conditions</h2>\n<p>Use <code>&amp;&amp;</code> (both must be true), <code>||</code> (at least one) and <code>!</code> (reverse). Short-circuit evaluation stops as soon as the result is known, so <code>a &amp;&amp; a.b</code> is a common guard. Optional chaining <code>?.</code> and the default operator <code>??</code> make safe code shorter.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const year = 2024;\nconst leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;\nconsole.log(year, leap ? \"is a leap year\" : \"is not a leap year\");\n\nconst user = { profile: null };\nconsole.log(user.profile?.name ?? \"Guest\");"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n2024 is a leap year<br>\nGuest\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Switch with true</h2>\n<p>You can write <code>switch (true)</code> and use full conditions in each case. It is a tidy alternative to a long if-else chain.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const temp = 31;\nswitch (true) {\n  case temp > 35: console.log(\"Very hot\"); break;\n  case temp > 25: console.log(\"Warm\"); break;\n  default: console.log(\"Cool\");\n}"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nWarm\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Always use braces <code>{ }</code> with <code>if</code>, even for one statement. It prevents mistakes when you add more lines later.</div>"
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "label": "Loops",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Loops</h1>\n<div class=\"subtitle\">Repeat code with for, while, do...while, for...of and for...in.</div>\n<div class=\"divider\"></div>\n<h2>The for loop</h2>\n<p>A <b>loop</b> runs the same code many times. The <code>for</code> loop has three parts: an <b>initialiser</b> (runs once), a <b>condition</b> (checked before every round) and an <b>update</b> (runs after every round).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "for (let i = 1; i <= 5; i++) {\n  console.log(\"Number \" + i);\n}\nlet sum = 0;\nfor (let i = 1; i <= 100; i++) sum += i;\nconsole.log(\"Sum 1..100 =\", sum);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nNumber 1<br>\nNumber 2<br>\nNumber 3<br>\nNumber 4<br>\nNumber 5<br>\nSum 1..100 = 5050\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>while and do...while</h2>\n<p><code>while</code> repeats as long as the condition is true; the test is done first, so it may run zero times. <code>do...while</code> runs the body first and then tests, so it always runs at least once. Be sure the condition eventually becomes false, or you will get an infinite loop.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let n = 3;\nwhile (n > 0) {\n  console.log(\"countdown\", n);\n  n--;\n}\nlet k = 10;\ndo {\n  console.log(\"runs once, k =\", k);\n  k++;\n} while (k < 5);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\ncountdown 3<br>\ncountdown 2<br>\ncountdown 1<br>\nruns once, k = 10\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>for...of and for...in</h2>\n<p><code>for...of</code> loops over the <b>values</b> of arrays, strings, Maps and Sets. <code>for...in</code> loops over the <b>keys</b> (property names) of an object. Do not use <code>for...in</code> for arrays.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "for (const ch of \"Hi!\") console.log(ch);\nfor (const x of [10, 20]) console.log(x);\nconst car = { brand: \"Kia\", year: 2022 };\nfor (const key in car) console.log(key + \" = \" + car[key]);\nfor (const [i, v] of [\"a\", \"b\"].entries()) console.log(i, v);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nH<br>\ni<br>\n!<br>\n10<br>\n20<br>\nbrand = Kia<br>\nyear = 2022<br>\n0 a<br>\n1 b\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>break and continue</h2>\n<p><code>break</code> leaves the loop completely. <code>continue</code> skips the rest of the current round and goes to the next. A <b>label</b> lets you break out of an outer loop from an inner one.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "for (let i = 1; i <= 10; i++) {\n  if (i % 2 === 0) continue;   // skip even numbers\n  if (i > 7) break;            // stop after 7\n  console.log(i);\n}\nouter: for (let i = 1; i <= 3; i++) {\n  for (let j = 1; j <= 3; j++) {\n    if (i * j === 4) break outer;\n    console.log(i, j);\n  }\n}"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n1<br>\n3<br>\n5<br>\n7<br>\n1 1<br>\n1 2<br>\n1 3<br>\n2 1\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Nested loops</h2>\n<p>A loop inside another loop is a <b>nested loop</b>. The inner loop runs fully for every round of the outer one. Nested loops are used for tables and patterns.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "for (let row = 1; row <= 4; row++) {\n  let line = \"\";\n  for (let col = 1; col <= row; col++) line += \"* \";\n  console.log(line.trim());\n}"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n*<br>\n* *<br>\n* * *<br>\n* * * *\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Use <code>for</code> when you know how many times to repeat.</li>\n<li>Use <code>while</code> when you repeat until something happens.</li>\n<li>Array methods like <code>forEach</code>, <code>map</code> and <code>filter</code> are often neater than loops.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Declare the counter with <code>let</code> inside the <code>for</code> so it exists only in the loop.</div>"
+        }
+      ]
+    },
+    {
+      "id": "sets",
+      "label": "Sets",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Sets</h1>\n<div class=\"subtitle\">Store a collection of unique values with the Set object.</div>\n<div class=\"divider\"></div>\n<h2>What is a Set?</h2>\n<p>A <b>Set</b> is a collection of <b>unique</b> values. If you add the same value twice, the Set keeps only one copy. A Set can hold values of any type, and it remembers the order in which the values were added. You create it with <code>new Set()</code>, optionally from an array.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const letters = new Set([\"a\", \"b\", \"c\", \"a\", \"b\"]);\nconsole.log(letters);\nconsole.log(letters.size);\nconst empty = new Set();\nempty.add(1).add(2).add(2);\nconsole.log(empty);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nSet(3) { 'a', 'b', 'c' }<br>\n3<br>\nSet(2) { 1, 2 }\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Set methods</h2>\n<table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody>\n<tr><td><code>add(value)</code></td><td>adds a value (returns the Set)</td></tr>\n<tr><td><code>delete(value)</code></td><td>removes a value (true if it existed)</td></tr>\n<tr><td><code>has(value)</code></td><td>true if the value is present</td></tr>\n<tr><td><code>clear()</code></td><td>removes everything</td></tr>\n<tr><td><code>size</code></td><td>number of values (property)</td></tr>\n<tr><td><code>forEach()</code>, <code>values()</code></td><td>loop over values</td></tr>\n</tbody></table>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const s = new Set([1, 2, 3]);\nconsole.log(s.has(2), s.has(9));\nconsole.log(s.delete(2), s.delete(2));\nconsole.log(s);\ns.forEach(v => console.log(\"value\", v));\nfor (const v of s) console.log(\"of\", v);\ns.clear();\nconsole.log(s.size);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\ntrue false<br>\ntrue false<br>\nSet(2) { 1, 3 }<br>\nvalue 1<br>\nvalue 3<br>\nof 1<br>\nof 3<br>\n0\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Removing duplicates</h2>\n<p>The most popular use of a Set is to remove duplicates from an array. Convert the array to a Set and back again with the spread operator or <code>Array.from()</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const nums = [1, 2, 2, 3, 3, 3, 4];\nconst unique = [...new Set(nums)];\nconsole.log(unique);\nconst word = \"mississippi\";\nconsole.log([...new Set(word)].join(\"\"));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n[ 1, 2, 3, 4 ]<br>\nmisp\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Set operations</h2>\n<p>Union, intersection and difference are easy to build with arrays and <code>filter</code>. Newer JavaScript versions also have built-in methods such as <code>union()</code> and <code>intersection()</code>, but the examples below work everywhere.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const a = new Set([1, 2, 3, 4]);\nconst b = new Set([3, 4, 5]);\nconst union = new Set([...a, ...b]);\nconst both = new Set([...a].filter(x => b.has(x)));\nconst onlyA = new Set([...a].filter(x => !b.has(x)));\nconsole.log([...union]);\nconsole.log([...both]);\nconsole.log([...onlyA]);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n[ 1, 2, 3, 4, 5 ]<br>\n[ 3, 4 ]<br>\n[ 1, 2 ]\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Objects and equality</h2>\n<p>A Set compares values with the \"same value\" rule: <code>NaN</code> equals <code>NaN</code>, but two different objects are always different, even with the same content.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const s = new Set();\ns.add(NaN).add(NaN);\ns.add({ x: 1 }).add({ x: 1 });\nconsole.log(s.size);\nconsole.log(typeof s, s instanceof Set);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n3<br>\nobject true\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Checking <code>set.has(x)</code> is much faster than <code>array.includes(x)</code> for large collections.</div>"
+        }
+      ]
+    },
+    {
+      "id": "maps",
+      "label": "Maps",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Maps</h1>\n<div class=\"subtitle\">Store key-value pairs with any type of key using the Map object.</div>\n<div class=\"divider\"></div>\n<h2>What is a Map?</h2>\n<p>A <b>Map</b> holds <b>key-value pairs</b> and remembers the insertion order. Unlike a plain object, a Map key can be any value: a string, a number, an object or even a function. A Map also knows its own size and is made for adding and removing pairs often.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const ages = new Map();\nages.set(\"Asha\", 21);\nages.set(\"Ravi\", 25);\nconsole.log(ages.get(\"Asha\"));\nconsole.log(ages.size);\nconsole.log(ages);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n21<br>\n2<br>\nMap(2) { 'Asha' =&gt; 21, 'Ravi' =&gt; 25 }\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Map methods</h2>\n<table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody>\n<tr><td><code>set(key, value)</code></td><td>add or update a pair</td></tr>\n<tr><td><code>get(key)</code></td><td>read a value (undefined if missing)</td></tr>\n<tr><td><code>has(key)</code></td><td>does the key exist?</td></tr>\n<tr><td><code>delete(key)</code></td><td>remove a pair</td></tr>\n<tr><td><code>clear()</code></td><td>remove all pairs</td></tr>\n<tr><td><code>keys()</code>, <code>values()</code>, <code>entries()</code></td><td>iterators</td></tr>\n</tbody></table>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const m = new Map([[\"a\", 1], [\"b\", 2]]);\nm.set(\"c\", 3).set(\"a\", 10);\nconsole.log(m.has(\"b\"), m.has(\"z\"));\nm.delete(\"b\");\nconsole.log([...m.keys()]);\nconsole.log([...m.values()]);\nconsole.log([...m.entries()]);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\ntrue false<br>\n[ 'a', 'c' ]<br>\n[ 10, 3 ]<br>\n[ [ 'a', 10 ], [ 'c', 3 ] ]\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Looping over a Map</h2>\n<p>Use <code>for...of</code> with destructuring to get the key and the value, or use <code>forEach((value, key) =&gt; ...)</code>. Notice that <code>forEach</code> gives the value first.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const stock = new Map([[\"apple\", 5], [\"pear\", 0], [\"kiwi\", 12]]);\nfor (const [name, qty] of stock) {\n  console.log(`${name}: ${qty}`);\n}\nstock.forEach((value, key) => console.log(key, \"->\", value));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\napple: 5<br>\npear: 0<br>\nkiwi: 12<br>\napple -&gt; 5<br>\npear -&gt; 0<br>\nkiwi -&gt; 12\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Objects as keys, and conversions</h2>\n<p>Because any value can be a key, you can attach extra data to an object without changing it. Convert a Map to an object with <code>Object.fromEntries()</code> and an object to a Map with <code>new Map(Object.entries(obj))</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const user = { name: \"Mina\" };\nconst visits = new Map();\nvisits.set(user, 3);\nconsole.log(visits.get(user));\n\nconst obj = { x: 1, y: 2 };\nconst map = new Map(Object.entries(obj));\nconsole.log(map);\nconsole.log(Object.fromEntries(map));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n3<br>\nMap(2) { 'x' =&gt; 1, 'y' =&gt; 2 }<br>\n{ x: 1, y: 2 }\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Counting with a Map</h2>\n<p>A common job is counting how often something appears.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const text = \"to be or not to be\";\nconst count = new Map();\nfor (const w of text.split(\" \")) {\n  count.set(w, (count.get(w) || 0) + 1);\n}\nconsole.log(count);\nconsole.log([...count].sort((a, b) => b[1] - a[1])[0]);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nMap(4) { 'to' =&gt; 2, 'be' =&gt; 2, 'or' =&gt; 1, 'not' =&gt; 1 }<br>\n[ 'to', 2 ]\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<table><thead><tr><th></th><th>Object</th><th>Map</th></tr></thead><tbody>\n<tr><td>Key types</td><td>strings and symbols</td><td>any value</td></tr>\n<tr><td>Order</td><td>mostly insertion order</td><td>always insertion order</td></tr>\n<tr><td>Size</td><td>count manually</td><td><code>map.size</code></td></tr>\n<tr><td>JSON</td><td>works directly</td><td>needs conversion</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> Use an object for fixed records (like a user) and a Map for a changing dictionary of keys and values.</div>"
+        }
+      ]
+    },
+    {
+      "id": "type-conversion",
+      "label": "Type Conversion",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Type Conversion</h1>\n<div class=\"subtitle\">Change values between strings, numbers and booleans, and understand automatic conversion.</div>\n<div class=\"divider\"></div>\n<h2>Explicit conversion</h2>\n<p>JavaScript variables can change type. You can convert on purpose with functions: <code>Number()</code>, <code>String()</code> and <code>Boolean()</code>. Methods such as <code>toString()</code>, <code>parseInt()</code> and <code>parseFloat()</code> help too. A failed number conversion gives <code>NaN</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(Number(\"42\"), Number(\"3.5\"), Number(\"\"), Number(\"abc\"));\nconsole.log(Number(true), Number(false), Number(null), Number(undefined));\nconsole.log(String(123), (45).toString(), String(false));\nconsole.log(parseInt(\"100px\"), parseFloat(\"2.5abc\"), parseInt(\"abc\"));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n42 3.5 0 NaN<br>\n1 0 0 NaN<br>\n123 45 false<br>\n100 2.5 NaN\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Converting to boolean</h2>\n<p><code>Boolean(x)</code> is <code>false</code> only for the falsy values (<code>0</code>, <code>\"\"</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>, <code>false</code>). Everything else gives <code>true</code>. The double not <code>!!x</code> does the same.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(Boolean(0), Boolean(\"\"), Boolean(null));\nconsole.log(Boolean(\"hello\"), Boolean(1), Boolean([]), Boolean(\"0\"));\nconsole.log(!!\"text\", !!0);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nfalse false false<br>\ntrue true true true<br>\ntrue false\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Automatic (implicit) conversion</h2>\n<p>When you mix types in an operation, JavaScript converts them for you. With <code>+</code>, if either side is a string the result is a string. The other maths operators (<code>-</code>, <code>*</code>, <code>/</code>) convert both sides to numbers. These rules are a common source of bugs.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(\"5\" + 2);\nconsole.log(\"5\" - 2);\nconsole.log(\"5\" * \"2\");\nconsole.log(5 + true);\nconsole.log(\"3\" + 4 + 5);\nconsole.log(3 + 4 + \"5\");\nconsole.log([] + [], [] + {});\nconsole.log(\"10\" / 2, \"abc\" - 1);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n52<br>\n3<br>\n10<br>\n6<br>\n345<br>\n75<br>\n [object Object]<br>\n5 NaN\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Objects, arrays and dates</h2>\n<p>Objects turn into text with <code>toString()</code> or <code>JSON.stringify()</code>. Arrays become comma separated text. A date becomes a number (milliseconds) when used in maths.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(String([1, 2, 3]));\nconsole.log(String({}));\nconsole.log(JSON.stringify({ a: 1, b: [2, 3] }));\nconsole.log(Number([5]), Number([1, 2]));\nconst d = new Date(Date.UTC(1970, 0, 1, 0, 0, 1));\nconsole.log(Number(d));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n1,2,3<br>\n[object Object]<br>\n{\"a\":1,\"b\":[2,3]}<br>\n5 NaN<br>\n1000\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Conversion table</h2>\n<table><thead><tr><th>Value</th><th>To Number</th><th>To String</th><th>To Boolean</th></tr></thead><tbody>\n<tr><td><code>false</code></td><td>0</td><td>\"false\"</td><td>false</td></tr>\n<tr><td><code>true</code></td><td>1</td><td>\"true\"</td><td>true</td></tr>\n<tr><td><code>\"20\"</code></td><td>20</td><td>\"20\"</td><td>true</td></tr>\n<tr><td><code>\"\"</code></td><td>0</td><td>\"\"</td><td>false</td></tr>\n<tr><td><code>null</code></td><td>0</td><td>\"null\"</td><td>false</td></tr>\n<tr><td><code>undefined</code></td><td>NaN</td><td>\"undefined\"</td><td>false</td></tr>\n<tr><td><code>[]</code></td><td>0</td><td>\"\"</td><td>true</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> Convert explicitly with <code>Number()</code> and <code>String()</code> and compare with <code>===</code>. It keeps your code clear and safe.</div>"
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "label": "Errors",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Errors</h1>\n<div class=\"subtitle\">Catch problems with try, catch, finally and create your own errors with throw.</div>\n<div class=\"divider\"></div>\n<h2>try and catch</h2>\n<p>When something goes wrong, JavaScript <b>throws</b> an error and the program stops. To keep the program alive, put risky code in a <code>try</code> block. If an error happens, the <code>catch</code> block runs and receives the error object, which has a <code>name</code> and a <code>message</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "try {\n  let x = undefinedVariable + 1;\n} catch (err) {\n  console.log(\"Caught:\", err.name);\n  console.log(err.message);\n}\nconsole.log(\"The program continues\");"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nCaught: ReferenceError<br>\nundefinedVariable is not defined<br>\nThe program continues\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>finally</h2>\n<p>The <code>finally</code> block runs <b>always</b>, whether there was an error or not. It is good for cleanup work such as closing a file or hiding a loading message.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "function test(value) {\n  try {\n    if (value < 0) throw new Error(\"negative\");\n    console.log(\"ok\", value);\n  } catch (e) {\n    console.log(\"error:\", e.message);\n  } finally {\n    console.log(\"finished\", value);\n  }\n}\ntest(5);\ntest(-1);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nok 5<br>\nfinished 5<br>\nerror: negative<br>\nfinished -1\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>throw and custom errors</h2>\n<p>You can create your own error with <code>throw</code>. It is best to throw an <code>Error</code> object (not just a string), because it carries a name, message and stack. You can also make your own error class by extending <code>Error</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "class ValidationError extends Error {\n  constructor(message) {\n    super(message);\n    this.name = \"ValidationError\";\n  }\n}\nfunction setAge(age) {\n  if (typeof age !== \"number\") throw new ValidationError(\"Age must be a number\");\n  if (age < 0) throw new RangeError(\"Age cannot be negative\");\n  return age;\n}\nfor (const v of [\"x\", -5, 30]) {\n  try {\n    console.log(\"age set to\", setAge(v));\n  } catch (e) {\n    console.log(e.name + \": \" + e.message);\n  }\n}"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nValidationError: Age must be a number<br>\nRangeError: Age cannot be negative<br>\nage set to 30\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Error types</h2>\n<table><thead><tr><th>Name</th><th>Cause</th></tr></thead><tbody>\n<tr><td><code>ReferenceError</code></td><td>a variable that does not exist</td></tr>\n<tr><td><code>TypeError</code></td><td>a value of the wrong type, e.g. calling a non-function</td></tr>\n<tr><td><code>SyntaxError</code></td><td>code or JSON with wrong syntax</td></tr>\n<tr><td><code>RangeError</code></td><td>a number outside its allowed range</td></tr>\n<tr><td><code>URIError</code></td><td>wrong use of URI functions</td></tr>\n</tbody></table>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const tests = [\n  () => nothing.value,\n  () => null.name,\n  () => JSON.parse(\"{bad json}\"),\n  () => (5).toFixed(200),\n  () => decodeURIComponent(\"%\")\n];\nfor (const t of tests) {\n  try { t(); } catch (e) { console.log(e.name); }\n}"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nReferenceError<br>\nTypeError<br>\nSyntaxError<br>\nRangeError<br>\nURIError\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Use <code>try...catch</code> for errors you can handle, not to hide bugs.</li>\n<li>Always give a clear message to <code>new Error(\"...\")</code>.</li>\n<li>In async code, use <code>.catch()</code> or <code>try/catch</code> with <code>await</code>.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Syntax errors in your code are found before it runs and cannot be caught by <code>try...catch</code> in the same script.</div>"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "label": "Scope",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Scope</h1>\n<div class=\"subtitle\">Learn where variables can be used: global, function and block scope.</div>\n<div class=\"divider\"></div>\n<h2>What is scope?</h2>\n<p><b>Scope</b> decides which parts of the code can see a variable. JavaScript has three kinds: <b>global</b> scope (visible everywhere), <b>function</b> scope (visible inside a function) and <b>block</b> scope (visible inside <code>{ }</code>, for <code>let</code> and <code>const</code>). Inner scopes can read variables of outer scopes, but not the other way round.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const global = \"I am global\";\nfunction show() {\n  const local = \"I am local\";\n  console.log(global);\n  console.log(local);\n}\nshow();\nconsole.log(typeof local);   // not visible outside"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nI am global<br>\nI am local<br>\nundefined\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Block scope</h2>\n<p>Variables made with <code>let</code> and <code>const</code> live only inside the nearest pair of braces. Variables made with <code>var</code> ignore blocks and are only limited by functions.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "{\n  let a = 1;\n  const b = 2;\n  var c = 3;\n}\nconsole.log(typeof a, typeof b, c);\n\nfor (var i = 0; i < 3; i++) {}\nconsole.log(i);            // var leaks out of the loop\nfor (let j = 0; j < 3; j++) {}\nconsole.log(typeof j);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nundefined undefined 3<br>\n3<br>\nundefined\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Shadowing</h2>\n<p>If an inner scope declares a variable with the same name as an outer one, the inner one <b>shadows</b> it. They are two separate variables.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "let x = \"outer\";\nfunction test() {\n  let x = \"inner\";\n  console.log(x);\n}\ntest();\nconsole.log(x);\nif (true) {\n  let x = \"block\";\n  console.log(x);\n}\nconsole.log(x);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\ninner<br>\nouter<br>\nblock<br>\nouter\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Scope chain and closures</h2>\n<p>When JavaScript looks for a variable it starts in the current scope and moves outwards one level at a time: this is the <b>scope chain</b>. An inner function keeps access to the outer variables even after the outer function has finished, which is a <b>closure</b>. Closures give private variables.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "function makeBank() {\n  let balance = 100;               // private\n  return {\n    deposit(n) { balance += n; return balance; },\n    get() { return balance; }\n  };\n}\nconst acct = makeBank();\nacct.deposit(50);\nconsole.log(acct.get());\nconsole.log(acct.balance);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n150<br>\nundefined\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Accidental globals</h2>\n<p>Assigning to a name that was never declared creates a global variable in normal (sloppy) mode, which is a classic bug. In strict mode it is an error. Always declare your variables.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "function bad() {\n  oops = 5;           // no let/const: becomes global (sloppy mode)\n}\nbad();\nconsole.log(oops);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n5\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Keep variables in the smallest scope that works. Fewer globals mean fewer name clashes and fewer bugs.</div>"
+        }
+      ]
+    },
+    {
+      "id": "hoisting",
+      "label": "Hoisting",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Hoisting</h1>\n<div class=\"subtitle\">See how declarations are moved to the top of their scope before the code runs.</div>\n<div class=\"divider\"></div>\n<h2>What is hoisting?</h2>\n<p><b>Hoisting</b> is JavaScript's behaviour of processing declarations before running the code. It is as if declarations were moved to the top of their scope. This is why you can sometimes use a variable or function before the line where it is written.</p>\n<p>Only the <b>declaration</b> is hoisted, never the assigned value.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(a);   // undefined, not an error\nvar a = 5;\nconsole.log(a);   // 5"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nundefined<br>\n5\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>let and const: the temporal dead zone</h2>\n<p><code>let</code> and <code>const</code> are hoisted too, but they stay unusable from the start of the block until the line of declaration. This period is the <b>temporal dead zone</b> (TDZ). Using the name there throws a <code>ReferenceError</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "try {\n  console.log(x);\n  let x = 10;\n} catch (e) {\n  console.log(e.name);\n  console.log(e.message);\n}"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nReferenceError<br>\nCannot access 'x' before initialization\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Function hoisting</h2>\n<p>A <b>function declaration</b> is hoisted completely, with its body, so you can call it before it is written. A <b>function expression</b> stored in a variable is not: only the variable name is hoisted (as <code>undefined</code> for <code>var</code>).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(add(2, 3));      // works\nfunction add(a, b) { return a + b; }\n\ntry {\n  console.log(mul(2, 3));\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\nvar mul = function (a, b) { return a * b; };\nconsole.log(mul(2, 3));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n5<br>\nTypeError: mul is not a function<br>\n6\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Classes and good habits</h2>\n<p>Class declarations behave like <code>let</code>: they are in the TDZ before their line. To avoid confusion, declare variables at the top of their scope and define functions before they are called.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "try {\n  new Animal();\n} catch (e) {\n  console.log(e.name);\n}\nclass Animal {}\nconsole.log(new Animal() instanceof Animal);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nReferenceError<br>\ntrue\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<table><thead><tr><th>Declaration</th><th>Hoisted?</th><th>Usable before its line?</th></tr></thead><tbody>\n<tr><td><code>var</code></td><td>yes</td><td>yes, value is <code>undefined</code></td></tr>\n<tr><td><code>let</code> / <code>const</code></td><td>yes</td><td>no (TDZ error)</td></tr>\n<tr><td>function declaration</td><td>yes, fully</td><td>yes</td></tr>\n<tr><td>function expression</td><td>variable only</td><td>no</td></tr>\n<tr><td><code>class</code></td><td>yes</td><td>no (TDZ error)</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> Initialisations like <code>var x = 5</code> are not hoisted, only the declaration part <code>var x</code>.</div>"
+        }
+      ]
+    },
+    {
+      "id": "strict-mode",
+      "label": "Strict Mode",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Strict Mode</h1>\n<div class=\"subtitle\">Opt in to a safer version of JavaScript that turns silent mistakes into errors.</div>\n<div class=\"divider\"></div>\n<h2>What is strict mode?</h2>\n<p><b>Strict mode</b> (added in ES5) makes JavaScript stricter. Mistakes that were silently ignored now throw errors, and some confusing features are removed. You turn it on by writing the string <code>\"use strict\";</code> at the <b>top</b> of a script or at the top of a function. Older browsers ignore it as a plain string.</p>\n<p>Code inside <b>classes</b> and <b>ES modules</b> is always in strict mode automatically.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "\"use strict\";\ntry {\n  undeclared = 10;       // no let/const/var\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\nlet ok = 5;\nconsole.log(ok);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nReferenceError: undeclared is not defined<br>\n5\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>What strict mode forbids</h2>\n<ul>\n<li>Using a variable that was not declared.</li>\n<li>Deleting a variable, a function or a non-deletable property.</li>\n<li>Duplicate parameter names, such as <code>function f(a, a)</code>.</li>\n<li>Octal numbers like <code>010</code> and octal escapes.</li>\n<li>Writing to read-only or getter-only properties.</li>\n<li>Using words reserved for the future (<code>let</code>, <code>static</code>, <code>interface</code>, <code>package</code> ...) as names.</li>\n<li><code>with</code> statements.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "\"use strict\";\nconst obj = Object.freeze({ a: 1 });\ntry { obj.a = 2; } catch (e) { console.log(e.name); }\ntry { delete Object.prototype; } catch (e) { console.log(e.name); }\nconst o = { get v() { return 1; } };\ntry { o.v = 5; } catch (e) { console.log(e.name); }"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nTypeError<br>\nTypeError<br>\nTypeError\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Function level strict mode and this</h2>\n<p>You can apply strict mode to one function only. In strict mode, a normal function call has <code>this</code> equal to <code>undefined</code> instead of the global object, which avoids accidental changes to global data.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "function strictFn() {\n  \"use strict\";\n  return this;\n}\nconsole.log(strictFn());\n\nfunction sloppyFn() {\n  return this === undefined;   // in sloppy mode this is the global object\n}\nconsole.log(sloppyFn());"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nundefined<br>\nfalse\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Where to put it</h2>\n<p>The directive must be the <b>first statement</b> of the script or function. If it comes after other code, it has no effect. Putting it at the top of a whole file is the usual choice; many tools and modern code already run in strict mode, but knowing it helps you read older code.</p>\n<table><thead><tr><th>Situation</th><th>Strict?</th></tr></thead><tbody>\n<tr><td>Plain script with no directive</td><td>no</td></tr>\n<tr><td><code>\"use strict\";</code> at top of file</td><td>whole file</td></tr>\n<tr><td>Directive at top of a function</td><td>that function</td></tr>\n<tr><td>Inside a class body</td><td>yes</td></tr>\n<tr><td>ES module</td><td>yes</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> Use strict mode (or modules) for every new project. It finds bugs early.</div>"
+        }
+      ]
+    },
+    {
+      "id": "this",
+      "label": "The this Keyword",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript this Keyword</h1>\n<div class=\"subtitle\">Understand what this refers to in methods, functions, events and with call, apply and bind.</div>\n<div class=\"divider\"></div>\n<h2>What is this?</h2>\n<p>In JavaScript, <code>this</code> is a special keyword that refers to <b>the object that is running the current code</b>. Its value is not fixed when you write the function; it depends on <b>how the function is called</b>. This is the biggest difference from many other languages.</p>\n<table><thead><tr><th>Where</th><th><code>this</code> refers to</th></tr></thead><tbody>\n<tr><td>Method of an object</td><td>that object</td></tr>\n<tr><td>Plain function (sloppy mode)</td><td>the global object</td></tr>\n<tr><td>Plain function (strict mode)</td><td><code>undefined</code></td></tr>\n<tr><td>Event handler</td><td>the element that got the event</td></tr>\n<tr><td>Constructor with <code>new</code></td><td>the new object</td></tr>\n<tr><td>Arrow function</td><td>the <code>this</code> of the surrounding code</td></tr>\n</tbody></table>\n<h2>this in methods</h2>\n<p>When a function is called as <code>object.method()</code>, <code>this</code> is the object before the dot.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const person = {\n  name: \"Anil\",\n  greet() {\n    return \"Hi, I am \" + this.name;\n  }\n};\nconsole.log(person.greet());\n\nconst other = { name: \"Beena\", greet: person.greet };\nconsole.log(other.greet());"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nHi, I am Anil<br>\nHi, I am Beena\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Losing this</h2>\n<p>If you take a method out of its object and call it alone, <code>this</code> is lost. In strict mode it becomes <code>undefined</code>, so reading a property throws a <code>TypeError</code>. This often happens when passing a method as a callback.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "\"use strict\";\nconst counter = {\n  count: 0,\n  inc() { this.count++; return this.count; }\n};\nconst f = counter.inc;      // detached\ntry {\n  f();\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log(counter.inc());"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nTypeError<br>\n1\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>call, apply and bind</h2>\n<p>You can set <code>this</code> yourself. <code>call(thisArg, a, b)</code> and <code>apply(thisArg, [a, b])</code> run the function at once. <code>bind(thisArg)</code> returns a new function with <code>this</code> fixed for ever.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "function intro(city, country) {\n  return this.name + \" from \" + city + \", \" + country;\n}\nconst p = { name: \"Chen\" };\nconsole.log(intro.call(p, \"Pune\", \"India\"));\nconsole.log(intro.apply(p, [\"Surat\", \"India\"]));\nconst bound = intro.bind(p, \"Delhi\");\nconsole.log(bound(\"India\"));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nChen from Pune, India<br>\nChen from Surat, India<br>\nChen from Delhi, India\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>this with new and arrow functions</h2>\n<p>With <code>new</code>, <code>this</code> is the fresh object being built. An <b>arrow function</b> has no <code>this</code> of its own: it uses the one from the place where it was written. That makes arrows good for callbacks inside methods.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "function Box(w) { this.w = w; }\nconsole.log(new Box(5));\n\nconst timer = {\n  label: \"T1\",\n  start() {\n    return [1, 2].map(n => this.label + \"-\" + n);   // arrow keeps this\n  }\n};\nconsole.log(timer.start());"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nBox { w: 5 }<br>\n[ 'T1-1', 'T1-2' ]\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>this in the browser</h2>\n<p>In an event handler written as an attribute or with <code>addEventListener</code> and a normal function, <code>this</code> is the element. In the next example it is used to change the clicked button.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<button id=\"b\">Click me</button>\n<script>\n  document.getElementById(\"b\").addEventListener(\"click\", function () {\n    this.textContent = \"I am this element!\";\n    this.style.background = \"#fc9\";\n  });\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Ask \"who is on the left of the dot when the function is called?\" That object is usually <code>this</code>.</div>"
+        }
+      ]
+    },
+    {
+      "id": "arrow-functions",
+      "label": "Arrow Functions",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Arrow Functions</h1>\n<div class=\"subtitle\">Write shorter functions with the arrow syntax and learn how they treat this.</div>\n<div class=\"divider\"></div>\n<h2>Arrow syntax</h2>\n<p>Arrow functions (ES6) are a short way to write function expressions. You write the parameters, then <code>=&gt;</code>, then the body. If the body is a single expression, the braces and the <code>return</code> keyword can be left out and the value is returned automatically.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "// normal function\nconst add1 = function (a, b) { return a + b; };\n// arrow with block body\nconst add2 = (a, b) => { return a + b; };\n// arrow with expression body\nconst add3 = (a, b) => a + b;\nconsole.log(add1(2, 3), add2(2, 3), add3(2, 3));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n5 5 5\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Parameter rules</h2>\n<ul>\n<li>One parameter: the parentheses are optional: <code>x =&gt; x * 2</code>.</li>\n<li>No parameters or more than one: parentheses are required: <code>() =&gt; 5</code>.</li>\n<li>Returning an object literal: wrap it in parentheses: <code>() =&gt; ({ a: 1 })</code>.</li>\n<li>Default values, rest and destructuring all work as in normal functions.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const double = x => x * 2;\nconst hello = () => \"Hello\";\nconst makeUser = (name, age = 18) => ({ name, age });\nconst sumAll = (...n) => n.reduce((a, b) => a + b, 0);\nconst fullName = ({ first, last }) => first + \" \" + last;\nconsole.log(double(4), hello());\nconsole.log(makeUser(\"Sia\"));\nconsole.log(sumAll(1, 2, 3));\nconsole.log(fullName({ first: \"Ada\", last: \"Lovelace\" }));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n8 Hello<br>\n{ name: 'Sia', age: 18 }<br>\n6<br>\nAda Lovelace\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Arrows with array methods</h2>\n<p>Arrow functions shine as short callbacks for <code>map</code>, <code>filter</code>, <code>reduce</code> and <code>sort</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const nums = [1, 2, 3, 4, 5, 6];\nconst evens = nums.filter(n => n % 2 === 0);\nconst squares = evens.map(n => n * n);\nconst total = squares.reduce((a, b) => a + b, 0);\nconsole.log(evens, squares, total);\nconsole.log([\"pear\", \"fig\", \"apple\"].sort((a, b) => a.length - b.length));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n[ 2, 4, 6 ] [ 4, 16, 36 ] 56<br>\n[ 'fig', 'pear', 'apple' ]\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Arrow functions and this</h2>\n<p>Arrow functions do <b>not</b> have their own <code>this</code>, <code>arguments</code> or <code>super</code>. They take <code>this</code> from the surrounding code. This solves the \"lost this\" problem inside callbacks, but it also means arrow functions are a bad choice for object methods and constructors.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const team = {\n  name: \"Reds\",\n  players: [\"A\", \"B\"],\n  list() {\n    // arrow: this is still team\n    return this.players.map(p => this.name + \":\" + p);\n  },\n  wrong: () => this === team   // this is not the object here\n};\nconsole.log(team.list());\nconsole.log(team.wrong());"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n[ 'Reds:A', 'Reds:B' ]<br>\nfalse\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>When not to use arrows</h2>\n<ul>\n<li>As object methods that need <code>this</code> to be the object.</li>\n<li>As constructors: <code>new</code> does not work with arrows.</li>\n<li>When you need the <code>arguments</code> object (use rest parameters instead).</li>\n<li>As event handlers when you want <code>this</code> to be the element.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const Arrow = () => {};\ntry {\n  new Arrow();\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\nconst f = (...args) => args.length;\nconsole.log(f(1, 2, 3));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nTypeError: Arrow is not a constructor<br>\n3\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Arrow functions are always anonymous, but they get a name when stored in a variable: <code>const sum = (a, b) =&gt; a + b;</code></div>"
+        }
+      ]
+    },
+    {
+      "id": "classes",
+      "label": "Classes",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Classes</h1>\n<div class=\"subtitle\">Create blueprints for objects with class, constructor, methods, inheritance and static members.</div>\n<div class=\"divider\"></div>\n<h2>Class basics</h2>\n<p>A <b>class</b> (ES6) is a template for creating objects. It is written with the <code>class</code> keyword. The special method <code>constructor()</code> runs automatically when you create an object with <code>new</code>, and sets up its properties. Other functions inside the class are <b>methods</b> shared by all objects of the class.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "class Car {\n  constructor(brand, year) {\n    this.brand = brand;\n    this.year = year;\n  }\n  age(currentYear) {\n    return currentYear - this.year;\n  }\n}\nconst c = new Car(\"Honda\", 2018);\nconsole.log(c);\nconsole.log(c.age(2025));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nCar { brand: 'Honda', year: 2018 }<br>\n7\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Getters, setters and static methods</h2>\n<p>A <code>get</code> method lets you read a computed value like a property. A <code>set</code> method runs when you assign to it, which is a good place for checks. A <code>static</code> method belongs to the class itself, not to its objects. Prefix a name with <code>#</code> to make a <b>private</b> field that cannot be used outside the class.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "class Account {\n  #balance = 0;\n  constructor(owner) { this.owner = owner; }\n  get balance() { return this.#balance; }\n  deposit(n) {\n    if (n <= 0) throw new Error(\"Invalid amount\");\n    this.#balance += n;\n  }\n  static bank() { return \"Cursor Bank\"; }\n}\nconst a = new Account(\"Tara\");\na.deposit(500);\nconsole.log(a.balance);\nconsole.log(Account.bank());\nconsole.log(a.owner, a.balance);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n500<br>\nCursor Bank<br>\nTara 500\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Inheritance</h2>\n<p>A class can <b>extend</b> another class to reuse and improve it. The child class gets all methods of the parent. Call <code>super(...)</code> in the child constructor before using <code>this</code>, and call <code>super.method()</code> to use the parent's version of a method.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "class Animal {\n  constructor(name) { this.name = name; }\n  speak() { return this.name + \" makes a sound.\"; }\n}\nclass Dog extends Animal {\n  constructor(name, breed) {\n    super(name);\n    this.breed = breed;\n  }\n  speak() {\n    return super.speak() + \" Woof!\";\n  }\n}\nconst d = new Dog(\"Rex\", \"Lab\");\nconsole.log(d.speak());\nconsole.log(d instanceof Dog, d instanceof Animal);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nRex makes a sound. Woof!<br>\ntrue true\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Classes are special functions</h2>\n<p>Behind the scenes a class is a function, and methods live on its <code>prototype</code>. Class bodies always run in strict mode, and, unlike function declarations, classes are not usable before their definition (see Hoisting).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "class Shape {\n  area() { return 0; }\n  toString() { return `Shape with area ${this.area()}`; }\n}\nclass Square extends Shape {\n  constructor(s) { super(); this.s = s; }\n  area() { return this.s ** 2; }\n}\nconsole.log(typeof Shape);\nconsole.log(String(new Square(4)));\nconsole.log(Object.getPrototypeOf(Square) === Shape);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nfunction<br>\nShape with area 16<br>\ntrue\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Name classes with a capital first letter.</li>\n<li>A class can have only one <code>constructor</code>.</li>\n<li>Use <code>static</code> for helpers that do not need an object.</li>\n<li>Use <code>#private</code> fields to hide internal data.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> Forgetting <code>new</code> when calling a class gives a TypeError.</div>"
+        }
+      ]
+    },
+    {
+      "id": "modules",
+      "label": "Modules",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Modules</h1>\n<div class=\"subtitle\">Split a program into files with export and import, and keep your code organised.</div>\n<div class=\"divider\"></div>\n<h2>Why modules?</h2>\n<p>A <b>module</b> is a JavaScript file that keeps its own variables private and shares only what it chooses to <b>export</b>. Other files bring those parts in with <b>import</b>. Modules help to organise big programs, reuse code and avoid name clashes between files.</p>\n<p>To use modules in a browser, load the script with <code>type=\"module\"</code>. Modules are always in strict mode, and they load once, even if imported many times. In Node.js use the <code>.mjs</code> extension or set <code>\"type\": \"module\"</code> in package.json. These examples are shown for reading; they need separate files, so they are not run here.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<!-- index.html -->\n<script type=\"module\" src=\"main.js\"></script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Named exports</h2>\n<p>A file can export many named things. Put <code>export</code> before a declaration, or list the names in one <code>export { ... }</code> statement. When importing, use the same names inside braces. You can rename with <code>as</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "// math.js\nexport const PI = 3.14159;\nexport function add(a, b) {\n  return a + b;\n}\nfunction secret() { return \"not exported\"; }\nexport { secret as reveal };\n\n// main.js\nimport { PI, add, reveal as show } from \"./math.js\";\nconsole.log(add(2, 3), PI);"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Default export</h2>\n<p>A module can have one <b>default export</b>. When importing it, you may choose any name and do not use braces. You can mix a default export with named exports.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "// user.js\nexport default class User {\n  constructor(name) { this.name = name; }\n}\nexport const ROLE = \"student\";\n\n// main.js\nimport User, { ROLE } from \"./user.js\";\nconst u = new User(\"Dev\");\nconsole.log(u.name, ROLE);"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Import everything and dynamic import</h2>\n<p><code>import * as name</code> collects all exports into one object. <code>import()</code> is a function that loads a module later, when needed, and returns a promise. A module can also re-export from another one.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "// import all exports as an object\nimport * as utils from \"./utils.js\";\nconsole.log(utils.add(1, 2));\n\n// load only when needed\nasync function loadChart() {\n  const mod = await import(\"./chart.js\");\n  mod.draw();\n}\n\n// re-export\nexport { add } from \"./utils.js\";"
+        },
+        {
+          "t": "html",
+          "v": "<table><thead><tr><th>Feature</th><th>Syntax</th></tr></thead><tbody>\n<tr><td>Named export</td><td><code>export const x = 1;</code></td></tr>\n<tr><td>Default export</td><td><code>export default value;</code></td></tr>\n<tr><td>Named import</td><td><code>import { x } from \"./a.js\";</code></td></tr>\n<tr><td>Default import</td><td><code>import x from \"./a.js\";</code></td></tr>\n<tr><td>Namespace import</td><td><code>import * as a from \"./a.js\";</code></td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> Module files must be served over HTTP (or a server). Opening the page directly from disk with <code>file://</code> is usually blocked by the browser.</div>"
+        }
+      ]
+    },
+    {
+      "id": "json",
+      "label": "JSON",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript JSON</h1>\n<div class=\"subtitle\">Exchange data as text with JSON.parse() and JSON.stringify().</div>\n<div class=\"divider\"></div>\n<h2>What is JSON?</h2>\n<p><b>JSON</b> (JavaScript Object Notation) is a lightweight text format for storing and sending data. It looks like a JavaScript object but is only text, so it can travel between a server and a browser, or be saved in a file. Almost every web API uses JSON.</p>\n<p>JSON rules: keys must be in <b>double quotes</b>; strings use double quotes; allowed values are string, number, boolean, <code>null</code>, array and object. No functions, no <code>undefined</code>, no comments and no trailing commas.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JSON",
+          "code": "{\n  \"name\": \"Asha\",\n  \"age\": 21,\n  \"skills\": [\"HTML\", \"CSS\", \"JS\"],\n  \"address\": { \"city\": \"Surat\" },\n  \"active\": true,\n  \"spouse\": null\n}"
+        },
+        {
+          "t": "html",
+          "v": "<h2>JSON.stringify()</h2>\n<p><code>JSON.stringify(value)</code> converts a JavaScript value to a JSON <b>string</b>. Give a third argument (a number of spaces) to make it easy to read. Functions and <code>undefined</code> values are skipped, and dates become text.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const user = {\n  name: \"Asha\",\n  age: 21,\n  skills: [\"JS\", \"CSS\"],\n  greet() {},\n  nothing: undefined\n};\nconst text = JSON.stringify(user);\nconsole.log(text);\nconsole.log(typeof text);\nconsole.log(JSON.stringify(user, null, 2));\nconsole.log(JSON.stringify([1, \"a\", true, null]));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n{\"name\":\"Asha\",\"age\":21,\"skills\":[\"JS\",\"CSS\"]}<br>\nstring<br>\n{<br>\n  \"name\": \"Asha\",<br>\n  \"age\": 21,<br>\n  \"skills\": [<br>\n    \"JS\",<br>\n    \"CSS\"<br>\n  ]<br>\n}<br>\n[1,\"a\",true,null]\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>JSON.parse()</h2>\n<p><code>JSON.parse(text)</code> turns a JSON string back into a JavaScript value. If the text is not valid JSON it throws a <code>SyntaxError</code>, so use <code>try...catch</code> with data you do not control.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const json = '{\"name\":\"Ravi\",\"scores\":[80,95],\"pass\":true}';\nconst obj = JSON.parse(json);\nconsole.log(obj.name, obj.scores[1], obj.pass);\n\ntry {\n  JSON.parse(\"{name: 'Ravi'}\");\n} catch (e) {\n  console.log(e.name);\n}"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nRavi 95 true<br>\nSyntaxError\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Replacer, reviver and deep copy</h2>\n<p><code>JSON.stringify</code> accepts an array of keys to keep (or a function) as the second argument. <code>JSON.parse</code> accepts a <b>reviver</b> function to transform values, for example to turn text back into dates. A quick way to deep-copy simple data is <code>JSON.parse(JSON.stringify(x))</code> (or the modern <code>structuredClone</code>).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const data = { id: 1, name: \"Pen\", secret: \"x\", when: \"2024-03-15T08:00:00.000Z\" };\nconsole.log(JSON.stringify(data, [\"id\", \"name\"]));\n\nconst parsed = JSON.parse(JSON.stringify(data), (key, value) =>\n  key === \"when\" ? new Date(value) : value\n);\nconsole.log(parsed.when.getUTCFullYear());\n\nconst copy = structuredClone({ a: [1, 2] });\nconsole.log(copy);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n{\"id\":1,\"name\":\"Pen\"}<br>\n2024<br>\n{ a: [ 1, 2 ] }\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<table><thead><tr><th>JavaScript</th><th>JSON text</th></tr></thead><tbody>\n<tr><td><code>{ a: 1 }</code></td><td><code>{\"a\":1}</code></td></tr>\n<tr><td><code>'text'</code></td><td><code>\"text\"</code></td></tr>\n<tr><td><code>undefined</code>, functions</td><td>left out</td></tr>\n<tr><td><code>NaN</code>, <code>Infinity</code></td><td><code>null</code></td></tr>\n<tr><td><code>new Date(...)</code></td><td>ISO string</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> Web storage keeps only strings, so use <code>JSON.stringify</code> before saving objects and <code>JSON.parse</code> after reading them.</div>"
+        }
+      ]
+    },
+    {
+      "id": "debugging",
+      "label": "Debugging",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Debugging</h1>\n<div class=\"subtitle\">Find and fix bugs with console methods, the debugger statement and browser developer tools.</div>\n<div class=\"divider\"></div>\n<h2>What is debugging?</h2>\n<p><b>Debugging</b> means finding and fixing errors (bugs) in code. Programmers make mistakes all the time, so debugging is a normal and important skill. Typical bugs are wrong syntax, a wrong variable name, wrong logic and unexpected values. Read the error message carefully: it usually tells you the type of error and the line number.</p>\n<h2>console methods</h2>\n<p>The easiest tool is the console. <code>console.log()</code> shows values, <code>console.warn()</code> and <code>console.error()</code> mark problems, <code>console.table()</code> shows arrays as a table, and <code>console.assert()</code> prints only when a condition is false. Open the browser console with <b>F12</b> or Ctrl+Shift+J.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const items = [{ id: 1, qty: 2 }, { id: 2, qty: 0 }];\nconsole.log(\"items:\", items);\nfor (const it of items) {\n  console.log(\"checking id\", it.id, \"qty\", it.qty);\n}\nconsole.assert(items.length === 3, \"Expected 3 items\");\nconsole.log(typeof items[0].qty);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nitems: [ { id: 1, qty: 2 }, { id: 2, qty: 0 } ]<br>\nchecking id 1 qty 2<br>\nchecking id 2 qty 0<br>\nnumber\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<p>Tip: print the <b>type</b> and the <b>value</b>. Many bugs are a string where a number was expected.</p>\n<h2>A bug hunt example</h2>\n<p>This function should add two numbers read from text. The output shows a bug: it joins the text instead. Printing the types helps to see why.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "function addInputs(a, b) {\n  console.log(\"types:\", typeof a, typeof b);\n  return a + b;            // bug: both are strings\n}\nconsole.log(addInputs(\"2\", \"3\"));\n\nfunction addFixed(a, b) {\n  return Number(a) + Number(b);\n}\nconsole.log(addFixed(\"2\", \"3\"));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\ntypes: string string<br>\n23<br>\n5\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>The debugger statement and breakpoints</h2>\n<p>Writing <code>debugger;</code> in your code pauses it, when the developer tools are open, like a breakpoint. You can then look at variables and run the code <b>step by step</b>. You can also set breakpoints by clicking a line number in the Sources panel of the browser. Useful controls: Resume, Step over, Step into and Step out. The <b>Watch</b> panel shows chosen expressions as they change.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p id=\"out\">Open developer tools (F12) and press the button.</p>\n<button onclick=\"calc()\">Run with debugger</button>\n<script>\n  function calc() {\n    let total = 0;\n    for (let i = 1; i <= 3; i++) {\n      total += i;\n      debugger;              // pauses here if DevTools is open\n    }\n    document.getElementById(\"out\").textContent = \"Total = \" + total;\n  }\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Debugging tips</h2>\n<ul>\n<li>Use <code>try...catch</code> to see error details instead of a silent failure.</li>\n<li>Check the <b>Network</b> tab for failed requests and the <b>Elements</b> tab for the real HTML.</li>\n<li>Use <code>\"use strict\"</code> to catch silent mistakes.</li>\n<li>Test small parts separately and change one thing at a time.</li>\n<li>Remove debugging <code>console.log</code> lines from the final code.</li>\n</ul>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "// Common causes of bugs\nlet user = { name: \"Ria\" };\ntry {\n  console.log(user.address.city);   // address is undefined\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\nconsole.log(user.address?.city);    // safe access"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nTypeError: Cannot read properties of undefined (reading 'city')<br>\nundefined\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Do not guess. Print a value, look at it, and make a small change. Debugging is the art of asking the code questions.</div>"
+        }
+      ]
+    },
+    {
+      "id": "dom",
+      "label": "HTML DOM",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript HTML DOM</h1>\n<div class=\"subtitle\">Use the Document Object Model to find, change, create and remove HTML elements.</div>\n<div class=\"divider\"></div>\n<h2>What is the DOM?</h2>\n<p>When a browser loads a page, it builds a <b>tree of objects</b> that represents the HTML: the <b>Document Object Model</b> (DOM). The top object is <code>document</code>. Every tag becomes an <b>element</b> node, and text becomes a text node. JavaScript can read and change this tree, and the page updates at once.</p>\n<h2>Finding elements</h2>\n<table><thead><tr><th>Method</th><th>Finds</th></tr></thead><tbody>\n<tr><td><code>document.getElementById(\"id\")</code></td><td>one element by id</td></tr>\n<tr><td><code>document.querySelector(\"css\")</code></td><td>first element matching a CSS selector</td></tr>\n<tr><td><code>document.querySelectorAll(\"css\")</code></td><td>all matching elements</td></tr>\n<tr><td><code>document.getElementsByClassName(\"c\")</code></td><td>elements by class</td></tr>\n<tr><td><code>document.getElementsByTagName(\"p\")</code></td><td>elements by tag name</td></tr>\n</tbody></table>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<h3 id=\"title\">Title</h3>\n<p class=\"note\">One</p>\n<p class=\"note\">Two</p>\n<div id=\"result\"></div>\n<script>\n  const t = document.getElementById(\"title\");\n  const notes = document.querySelectorAll(\".note\");\n  document.getElementById(\"result\").innerHTML =\n    \"Found \" + notes.length + \" notes. Title is: \" + t.textContent;\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Changing content, attributes and style</h2>\n<p><code>innerHTML</code> and <code>textContent</code> change what is inside an element. <code>setAttribute()</code>, <code>getAttribute()</code> and properties like <code>src</code> and <code>href</code> change attributes. The <code>style</code> property changes CSS, and <code>classList</code> adds, removes or toggles CSS classes.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<style>.big { font-size: 28px; color: crimson; }</style>\n<p id=\"p1\">Change me</p>\n<a id=\"link\" href=\"#\">A link</a>\n<script>\n  const p = document.getElementById(\"p1\");\n  p.textContent = \"Text changed\";\n  p.style.backgroundColor = \"#ffe8a3\";\n  p.classList.add(\"big\");\n  const a = document.getElementById(\"link\");\n  a.setAttribute(\"href\", \"https://example.com\");\n  a.textContent = \"Now points to \" + a.getAttribute(\"href\");\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Creating and removing elements</h2>\n<p><code>document.createElement(\"tag\")</code> makes a new element. Put it in the page with <code>appendChild()</code>, <code>append()</code> or <code>insertBefore()</code>. Remove an element with <code>element.remove()</code>, and swap one with <code>replaceWith()</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<ul id=\"list\"><li>First</li><li>Second</li></ul>\n<button id=\"add\">Add item</button>\n<button id=\"del\">Remove first</button>\n<script>\n  const list = document.getElementById(\"list\");\n  let n = 2;\n  document.getElementById(\"add\").onclick = function () {\n    n++;\n    const li = document.createElement(\"li\");\n    li.textContent = \"Item \" + n;\n    list.appendChild(li);\n  };\n  document.getElementById(\"del\").onclick = function () {\n    if (list.firstElementChild) list.firstElementChild.remove();\n  };\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Navigating the tree and forms</h2>\n<p>From any element you can move through the tree with <code>parentElement</code>, <code>children</code>, <code>firstElementChild</code>, <code>nextElementSibling</code> and <code>previousElementSibling</code>. Form fields give their value with the <code>value</code> property.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<input id=\"num1\" value=\"4\"> + <input id=\"num2\" value=\"6\">\n<button id=\"go\">Add</button>\n<p id=\"sum\"></p>\n<script>\n  document.getElementById(\"go\").addEventListener(\"click\", function () {\n    const a = Number(document.getElementById(\"num1\").value);\n    const b = Number(document.getElementById(\"num2\").value);\n    document.getElementById(\"sum\").textContent = \"Sum = \" + (a + b);\n  });\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Use <code>textContent</code> instead of <code>innerHTML</code> for text typed by users, to avoid injecting unwanted HTML.</div>"
+        }
+      ]
+    },
+    {
+      "id": "bom",
+      "label": "Browser BOM",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Browser BOM</h1>\n<div class=\"subtitle\">Talk to the browser itself: window, screen, location, history, navigator, timers and storage.</div>\n<div class=\"divider\"></div>\n<h2>What is the BOM?</h2>\n<p>The <b>Browser Object Model</b> (BOM) is the set of objects that let JavaScript work with the browser, not with the page content. There is no official standard, but all modern browsers support the same basics. The main object is <code>window</code>: it represents the browser tab, and all global variables and functions are its properties. You may leave out <code>window.</code> when you write code, so <code>alert()</code> means <code>window.alert()</code>.</p>\n<h2>window, screen and location</h2>\n<p><code>window.innerWidth</code> and <code>innerHeight</code> give the size of the viewport. <code>screen.width</code> and <code>screen.height</code> give the size of the user's screen. The <code>location</code> object holds the current URL: <code>location.href</code>, <code>location.hostname</code>, <code>location.pathname</code> and <code>location.protocol</code>. Setting <code>location.href</code> (or calling <code>location.assign()</code>) opens another page, and <code>location.reload()</code> reloads it.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<div id=\"info\"></div>\n<script>\n  document.getElementById(\"info\").innerHTML =\n    \"Window size: \" + window.innerWidth + \" x \" + window.innerHeight + \"<br>\" +\n    \"Screen size: \" + screen.width + \" x \" + screen.height + \"<br>\" +\n    \"Protocol: \" + location.protocol + \"<br>\" +\n    \"Pixel ratio: \" + window.devicePixelRatio;\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>history and navigator</h2>\n<p>The <code>history</code> object lets you move through the pages the user has visited: <code>history.back()</code>, <code>history.forward()</code>, <code>history.go(-2)</code> and <code>history.length</code>. The <code>navigator</code> object describes the browser and device: <code>navigator.language</code>, <code>navigator.onLine</code>, <code>navigator.cookieEnabled</code> and <code>navigator.userAgent</code>. Do not use the user agent text to decide which features to use; test for the feature instead.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<div id=\"nav\"></div>\n<button onclick=\"history.back()\">Go back</button>\n<script>\n  document.getElementById(\"nav\").innerHTML =\n    \"Language: \" + navigator.language + \"<br>\" +\n    \"Online: \" + navigator.onLine + \"<br>\" +\n    \"Cookies enabled: \" + navigator.cookieEnabled + \"<br>\" +\n    \"History length: \" + history.length;\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Timers</h2>\n<p><code>setTimeout(function, ms)</code> runs a function once after a delay. <code>setInterval(function, ms)</code> runs it again and again. Stop them with <code>clearTimeout(id)</code> and <code>clearInterval(id)</code>. The delay is in milliseconds (1000 ms = 1 second).</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p id=\"clock\">Count: 0</p>\n<button id=\"stop\">Stop</button>\n<script>\n  let n = 0;\n  const id = setInterval(function () {\n    n++;\n    document.getElementById(\"clock\").textContent = \"Count: \" + n;\n  }, 500);\n  document.getElementById(\"stop\").onclick = function () { clearInterval(id); };\n  setTimeout(function () { clearInterval(id); }, 5000);\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Web storage and cookies</h2>\n<p><code>localStorage</code> saves key-value text in the browser with no expiry date. <code>sessionStorage</code> is the same but is cleared when the tab closes. Use <code>setItem</code>, <code>getItem</code>, <code>removeItem</code> and <code>clear</code>. Values are always strings, so use JSON for objects. <b>Cookies</b> (<code>document.cookie</code>) are small texts that are also sent to the server with each request; they are older and more limited.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p id=\"saved\"></p>\n<script>\n  try {\n    const visits = Number(sessionStorage.getItem(\"visits\") || 0) + 1;\n    sessionStorage.setItem(\"visits\", visits);\n    sessionStorage.setItem(\"user\", JSON.stringify({ name: \"Asha\", level: 2 }));\n    const u = JSON.parse(sessionStorage.getItem(\"user\"));\n    document.getElementById(\"saved\").textContent =\n      \"Visits: \" + visits + \", user: \" + u.name + \" (level \" + u.level + \")\";\n  } catch (e) {\n    document.getElementById(\"saved\").textContent = \"Storage is blocked here: \" + e.name;\n  }\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Pop-up boxes</h2>\n<p>Three simple dialogs exist: <code>alert(\"msg\")</code> shows a message, <code>confirm(\"msg\")</code> returns true or false, and <code>prompt(\"msg\", \"default\")</code> returns the typed text or <code>null</code>. They stop the page while open and look old-fashioned, so real sites use custom dialogs. They are shown below as syntax only.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "// Browser only, not run here\nalert(\"Saved!\");\nconst ok = confirm(\"Delete this item?\");\nconst name = prompt(\"Your name?\", \"Guest\");"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"info\"><b>Note:</b> Sandboxed previews may block some BOM features such as storage, pop-ups and navigation. They work normally in a real page.</div>"
+        }
+      ]
+    },
+    {
+      "id": "fetch",
+      "label": "Fetch API",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Fetch API</h1>\n<div class=\"subtitle\">Request data from a server with fetch() and work with the response without reloading the page.</div>\n<div class=\"divider\"></div>\n<h2>What is fetch?</h2>\n<p>The <b>Fetch API</b> lets JavaScript send HTTP requests to a server and read the answer. It replaces the older <code>XMLHttpRequest</code>. The function <code>fetch(url)</code> returns a <b>promise</b> that resolves to a <code>Response</code> object. To read the body you call another promise-returning method such as <code>response.json()</code> or <code>response.text()</code>.</p>\n<p>Real network calls do not work inside our live previews, so the first example is shown for reading only. A runnable example follows it.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "// Real syntax (needs a network, not run here)\nfetch(\"https://jsonplaceholder.typicode.com/todos/1\")\n  .then(response => {\n    if (!response.ok) throw new Error(\"HTTP error \" + response.status);\n    return response.json();\n  })\n  .then(data => console.log(data.title))\n  .catch(error => console.log(\"Failed:\", error.message));"
+        },
+        {
+          "t": "html",
+          "v": "<h2>A runnable example with a data: URL</h2>\n<p>A <code>data:</code> URL carries its own content, so <code>fetch</code> can read it without any network. Press Try it to see the same promise chain working on real fetch code.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<pre id=\"out\">Loading...</pre>\n<script>\n  const json = JSON.stringify({ id: 1, title: \"Learn fetch\", done: false });\n  const url = \"data:application/json,\" + encodeURIComponent(json);\n  fetch(url)\n    .then(response => response.json())\n    .then(data => {\n      document.getElementById(\"out\").textContent =\n        \"Title: \" + data.title + \"\\nDone: \" + data.done;\n    })\n    .catch(err => {\n      document.getElementById(\"out\").textContent = \"Error: \" + err.message;\n    });\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Using async and await</h2>\n<p>The same request reads better with <code>async</code> and <code>await</code>. Use <code>try...catch</code> for errors. Note: <code>fetch</code> only rejects on network failure. An answer such as 404 or 500 is <b>not</b> an error for fetch, so check <code>response.ok</code> or <code>response.status</code> yourself.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "// Real syntax (needs a network, not run here)\nasync function loadTodo(id) {\n  try {\n    const response = await fetch(\"https://jsonplaceholder.typicode.com/todos/\" + id);\n    if (!response.ok) throw new Error(\"HTTP \" + response.status);\n    const todo = await response.json();\n    console.log(todo.title);\n  } catch (err) {\n    console.log(\"Error:\", err.message);\n  }\n}\nloadTodo(1);"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Sending data with POST</h2>\n<p>The second argument of <code>fetch</code> is an options object. Set <code>method</code>, <code>headers</code> and <code>body</code>. For JSON, send a string made by <code>JSON.stringify</code> and set the <code>Content-Type</code> header.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "// Real syntax (needs a network, not run here)\nfetch(\"https://jsonplaceholder.typicode.com/posts\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ title: \"Hello\", body: \"My first post\", userId: 1 })\n})\n  .then(res => res.json())\n  .then(created => console.log(\"Created id:\", created.id));"
+        },
+        {
+          "t": "html",
+          "v": "<h2>A local simulation of a server call</h2>\n<p>This example fakes a server with a promise and <code>setTimeout</code>. It has the same shape as a real fetch: wait, check the status, read the data and show a loading message. It is a simulation, not a real network call.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<p id=\"status\">Loading users...</p>\n<ul id=\"users\"></ul>\n<script>\n  // Pretend server: returns a Response-like object after 600 ms\n  function fakeFetch(url) {\n    return new Promise(function (resolve) {\n      setTimeout(function () {\n        resolve({\n          ok: true,\n          status: 200,\n          json: () => Promise.resolve([{ name: \"Asha\" }, { name: \"Ravi\" }, { name: \"Mina\" }])\n        });\n      }, 600);\n    });\n  }\n  fakeFetch(\"/api/users\")\n    .then(res => res.json())\n    .then(list => {\n      document.getElementById(\"status\").textContent = \"Loaded \" + list.length + \" users\";\n      document.getElementById(\"users\").innerHTML =\n        list.map(u => \"<li>\" + u.name + \"</li>\").join(\"\");\n    });\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<table><thead><tr><th>Response property or method</th><th>Meaning</th></tr></thead><tbody>\n<tr><td><code>response.ok</code></td><td>true for status 200 to 299</td></tr>\n<tr><td><code>response.status</code></td><td>HTTP status code, e.g. 404</td></tr>\n<tr><td><code>response.json()</code></td><td>promise of parsed JSON</td></tr>\n<tr><td><code>response.text()</code></td><td>promise of plain text</td></tr>\n<tr><td><code>response.headers</code></td><td>the response headers</td></tr>\n</tbody></table>\n<div class=\"info\"><b>Note:</b> Browsers block requests to other websites unless the server allows them (CORS). If a request fails with a CORS error, the server must send the right headers.</div>"
+        }
+      ]
+    },
+    {
+      "id": "promises",
+      "label": "Promises",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Promises</h1>\n<div class=\"subtitle\">Handle work that finishes later with promises, then, catch and combinators like Promise.all.</div>\n<div class=\"divider\"></div>\n<h2>Why promises?</h2>\n<p>Some tasks take time: loading a file, calling a server, waiting for a timer. JavaScript does not stop and wait; it carries on and comes back later. A <b>Promise</b> is an object that represents a value that will be available in the future. It is always in one of three states: <b>pending</b> (waiting), <b>fulfilled</b> (finished with a value) or <b>rejected</b> (failed with a reason). Once settled, it never changes.</p>\n<p>Before promises, programmers used nested callbacks, which led to hard-to-read \"callback hell\". Promises make the flow flat.</p>\n<h2>Creating a promise</h2>\n<p>You create a promise with <code>new Promise((resolve, reject) =&gt; { ... })</code>. Call <code>resolve(value)</code> on success or <code>reject(error)</code> on failure. Use <code>.then()</code> for the success value and <code>.catch()</code> for errors; <code>.finally()</code> runs in both cases.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "function wait(ms, ok) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => ok ? resolve(\"done after \" + ms + \"ms\") : reject(new Error(\"failed\")), ms);\n  });\n}\nwait(100, true).then(msg => console.log(msg));\nwait(200, false)\n  .catch(err => console.log(\"Caught:\", err.message))\n  .finally(() => console.log(\"cleanup\"));\nconsole.log(\"This prints first\");"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nThis prints first<br>\ndone after 100ms<br>\nCaught: failed<br>\ncleanup\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Chaining</h2>\n<p>Each <code>.then()</code> returns a new promise, so you can chain steps. The value returned from one step goes to the next. An error anywhere in the chain jumps to the nearest <code>.catch()</code>.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "Promise.resolve(2)\n  .then(n => n * 5)\n  .then(n => { console.log(\"step 2:\", n); return n + 1; })\n  .then(n => { if (n > 10) throw new Error(\"too big: \" + n); })\n  .catch(e => console.log(\"error:\", e.message));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nstep 2: 10<br>\nerror: too big: 11\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Promise.all, race and others</h2>\n<table><thead><tr><th>Method</th><th>Result</th></tr></thead><tbody>\n<tr><td><code>Promise.all([...])</code></td><td>waits for all; rejects if any fails</td></tr>\n<tr><td><code>Promise.allSettled([...])</code></td><td>waits for all; gives each status</td></tr>\n<tr><td><code>Promise.race([...])</code></td><td>the first one to settle wins</td></tr>\n<tr><td><code>Promise.any([...])</code></td><td>the first one to succeed wins</td></tr>\n<tr><td><code>Promise.resolve(x)</code> / <code>reject(x)</code></td><td>ready-made promises</td></tr>\n</tbody></table>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const delay = (ms, v) => new Promise(r => setTimeout(() => r(v), ms));\nPromise.all([delay(300, \"A\"), delay(100, \"B\"), 42])\n  .then(values => console.log(\"all:\", values));\nPromise.race([delay(300, \"slow\"), delay(100, \"fast\")])\n  .then(v => console.log(\"race:\", v));\nPromise.allSettled([delay(10, 1), Promise.reject(\"no\")])\n  .then(r => console.log(r.map(x => x.status)));"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n[ 'fulfilled', 'rejected' ]<br>\nrace: fast<br>\nall: [ 'A', 'B', 42 ]\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Order of execution</h2>\n<p>Promise callbacks run as <b>microtasks</b>: after the current code finishes but before timers. This is why a resolved promise runs before a <code>setTimeout</code> of 0 ms.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "console.log(\"1 start\");\nsetTimeout(() => console.log(\"4 timeout\"), 0);\nPromise.resolve().then(() => console.log(\"3 promise\"));\nconsole.log(\"2 end\");"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\n1 start<br>\n2 end<br>\n3 promise<br>\n4 timeout\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>Always add a <code>.catch()</code> at the end of a chain.</li>\n<li>Return the inner promise inside <code>.then()</code> to keep the chain.</li>\n<li>Use <code>async/await</code> for easier reading (next topic).</li>\n</ul>\n<div class=\"info\"><b>Note:</b> A promise starts working as soon as you create it, not when you call <code>.then()</code>.</div>"
+        }
+      ]
+    },
+    {
+      "id": "async-await",
+      "label": "Async / Await",
+      "segments": [
+        {
+          "t": "html",
+          "v": "<h1>JavaScript Async / Await</h1>\n<div class=\"subtitle\">Write asynchronous code that reads like normal step-by-step code.</div>\n<div class=\"divider\"></div>\n<h2>async functions</h2>\n<p>The keyword <code>async</code> before a function makes it <b>always return a promise</b>. If the function returns a plain value, it is wrapped in a resolved promise. If it throws, the promise is rejected.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "async function hello() {\n  return \"Hello\";\n}\nhello().then(v => console.log(v));\n\nconst arrow = async () => 42;\narrow().then(v => console.log(v));\nconsole.log(hello() instanceof Promise);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\ntrue<br>\nHello<br>\n42\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>await</h2>\n<p>Inside an async function, <code>await</code> pauses the function until a promise settles and gives you its value. The rest of the program is not blocked; only that function waits. Modern JavaScript also allows <code>await</code> at the top level of a module.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const wait = (ms, value) => new Promise(r => setTimeout(() => r(value), ms));\n\nasync function main() {\n  console.log(\"start\");\n  const a = await wait(200, \"first\");\n  console.log(a);\n  const b = await wait(100, \"second\");\n  console.log(b);\n  return \"all done\";\n}\nmain().then(console.log);"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nstart<br>\nfirst<br>\nsecond<br>\nall done\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Error handling</h2>\n<p>Use a normal <code>try...catch</code> around <code>await</code>. A rejected promise throws at the <code>await</code> line, so the <code>catch</code> block handles it.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const fail = () => Promise.reject(new Error(\"server down\"));\n\nasync function load() {\n  try {\n    const data = await fail();\n    console.log(data);\n  } catch (err) {\n    console.log(\"Caught:\", err.message);\n  } finally {\n    console.log(\"finished\");\n  }\n}\nload();"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nCaught: server down<br>\nfinished\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>Sequential and parallel work</h2>\n<p>Two awaits one after another run <b>one by one</b>. If the tasks do not depend on each other, start them together and wait with <code>Promise.all</code>. This is much faster.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "JavaScript",
+          "code": "const task = (name, ms) => new Promise(r => setTimeout(() => r(name), ms));\n\nasync function run() {\n  const a = await task(\"A\", 150);\n  const b = await task(\"B\", 150);\n  console.log(\"sequential:\", a, b, \"(about 300 ms)\");\n\n  const [c, d] = await Promise.all([task(\"C\", 150), task(\"D\", 150)]);\n  console.log(\"parallel:\", c, d, \"(about 150 ms)\");\n}\nrun();"
+        },
+        {
+          "t": "html",
+          "v": "<div class=\"output-title\">Output</div>\n<div class=\"output\">\nsequential: A B (about 300 ms)<br>\nparallel: C D (about 150 ms)\n</div>"
+        },
+        {
+          "t": "html",
+          "v": "<h2>await in loops and in the browser</h2>\n<p>A <code>for...of</code> loop with <code>await</code> handles items in order. <code>forEach</code> does <b>not</b> wait for async callbacks, so avoid it for this. In a page, async functions make fetch code easy; here a local promise stands in for the network.</p>"
+        },
+        {
+          "t": "code",
+          "lang": "HTML",
+          "code": "<ul id=\"log\"></ul>\n<script>\n  const sleep = ms => new Promise(r => setTimeout(r, ms));\n  async function showSteps() {\n    const log = document.getElementById(\"log\");\n    for (const step of [\"Connecting\", \"Loading data\", \"Done\"]) {\n      await sleep(500);\n      log.innerHTML += \"<li>\" + step + \"</li>\";\n    }\n  }\n  showSteps();\n</script>"
+        },
+        {
+          "t": "html",
+          "v": "<ul>\n<li>An <code>async</code> function always returns a promise.</li>\n<li><code>await</code> only works inside <code>async</code> functions (or top-level in modules).</li>\n<li>Use <code>try...catch</code> for errors and <code>Promise.all</code> for parallel tasks.</li>\n</ul>\n<div class=\"info\"><b>Note:</b> async/await is built on promises. It is only a nicer way to write them, so understanding promises still matters.</div>"
+        }
+      ]
+    }
+  ]
+}

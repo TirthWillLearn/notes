@@ -33,8 +33,8 @@ const META = {
   },
 }
 
-// 3 + 2 layout on desktop: first three cards span 2 of 6 columns, last two span 3.
-const SPAN = ['lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3']
+// Desktop layout on a 6-column grid: rows of three cards (2 columns each); the last row is split into two wide cards when it holds two.
+const span = (i, n) => (n % 3 === 2 && i >= n - 2 ? 'lg:col-span-3' : 'lg:col-span-2')
 
 function Cap() {
   return (
@@ -72,7 +72,7 @@ export default function SectionPicker({ kind }) {
         <section aria-label={`${m.cardTitle} subjects`} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {subjects.map((s, i) => (
             <Link key={s.slug} to={`/${s.slug}/${m.to}`}
-              className={`group relative flex items-start gap-5 overflow-hidden rounded-2xl border border-line bg-white p-5 pb-6 shadow-card transition duration-200 hover:-translate-y-1 hover:border-brand-200 hover:shadow-pop sm:p-6 sm:pb-7 ${SPAN[i]} ${i === 4 ? 'sm:col-span-2' : ''}`}>
+              className={`group relative flex items-start gap-5 overflow-hidden rounded-2xl border border-line bg-white p-5 pb-6 shadow-card transition duration-200 hover:-translate-y-1 hover:border-brand-200 hover:shadow-pop sm:p-6 sm:pb-7 ${span(i, subjects.length)} ${i === 4 ? 'sm:col-span-2' : ''}`}>
               <SubjectIcon subject={s} size={72} />
               <div className="min-w-0 flex-1">
                 <h2 className="text-xl font-extrabold tracking-tight text-ink">{s.name} {m.cardTitle}</h2>

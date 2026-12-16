@@ -85,7 +85,7 @@ export default function Home() {
           <div><span className="text-xs font-bold uppercase tracking-[0.16em] text-gold-500">Library</span><h2 className="mt-1 text-2xl font-extrabold tracking-tight text-ink">Explore Subjects</h2></div>
           <Link to="/notes" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">View All Subjects <ArrowRight size={16} /></Link>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {subjects.map((s, i) => (
             <Link key={s.slug} to={`/${s.slug}`} style={{ animationDelay: `${i * 70}ms` }} className="rise group relative flex flex-col overflow-hidden rounded-xl border border-line bg-white p-5 shadow-card transition duration-200 hover:-translate-y-1 hover:border-brand-200 hover:shadow-pop">
               <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-brand-500 to-gold-500 transition-transform duration-300 group-hover:scale-x-100" />

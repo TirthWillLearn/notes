@@ -1,0 +1,302 @@
+[
+  {
+    "question": "What does HTML stand for?",
+    "options": [
+      "HyperText Markup Language",
+      "HighText Machine Language",
+      "HyperTool Multi Language",
+      "Hyperlinks and Text Markup Language"
+    ],
+    "answer": 0,
+    "explanation": "HTML stands for HyperText Markup Language. It describes the structure of a web page using tags.",
+    "level": "easy"
+  },
+  {
+    "question": "Which tag creates the largest heading?",
+    "options": [
+      "<head>",
+      "<h6>",
+      "<h1>",
+      "<heading>"
+    ],
+    "answer": 2,
+    "explanation": "<h1> is the top-level and largest heading by default. <h6> is the smallest, and <head> is not a visible heading at all.",
+    "level": "easy"
+  },
+  {
+    "question": "Which tag is used to create a paragraph?",
+    "options": [
+      "<para>",
+      "<p>",
+      "<text>",
+      "<pg>"
+    ],
+    "answer": 1,
+    "explanation": "The <p> element defines a paragraph. The other names are not valid HTML tags.",
+    "level": "easy"
+  },
+  {
+    "question": "Which attribute gives the address of a link in the <a> tag?",
+    "options": [
+      "src",
+      "link",
+      "url",
+      "href"
+    ],
+    "answer": 3,
+    "explanation": "The href attribute holds the destination of a link. The src attribute is used for images, scripts and media instead.",
+    "level": "easy"
+  },
+  {
+    "question": "Which tag inserts a line break?",
+    "options": [
+      "<br>",
+      "<lb>",
+      "<break>",
+      "<hr>"
+    ],
+    "answer": 0,
+    "explanation": "<br> breaks the line without starting a new paragraph. <hr> draws a horizontal line instead.",
+    "level": "easy"
+  },
+  {
+    "question": "Which tag creates an unordered (bulleted) list?",
+    "options": [
+      "<ol>",
+      "<list>",
+      "<dl>",
+      "<ul>"
+    ],
+    "answer": 3,
+    "explanation": "<ul> makes a bulleted list, and each item goes in an <li>. <ol> makes a numbered list.",
+    "level": "easy"
+  },
+  {
+    "question": "Which attribute provides alternative text for an image?",
+    "options": [
+      "title",
+      "alt",
+      "name",
+      "caption"
+    ],
+    "answer": 1,
+    "explanation": "The alt attribute describes the image for screen readers and shows if the image fails to load.",
+    "level": "easy"
+  },
+  {
+    "question": "Where is the content of the <title> element displayed?",
+    "options": [
+      "At the top of the page body",
+      "Inside the first heading",
+      "In the browser tab",
+      "In the footer"
+    ],
+    "answer": 2,
+    "explanation": "The <title> text appears in the browser tab and in search results. It is not shown inside the page itself.",
+    "level": "easy"
+  },
+  {
+    "question": "Which declaration tells the browser that the page is HTML5?",
+    "options": [
+      "<html5>",
+      "<!DOCTYPE html>",
+      "<?html version=5?>",
+      "<meta html5>"
+    ],
+    "answer": 1,
+    "explanation": "<!DOCTYPE html> is the short HTML5 document type declaration, written at the very top of the page.",
+    "level": "easy"
+  },
+  {
+    "question": "What is the difference between <b> and <strong>?",
+    "options": [
+      "<strong> shows the text smaller",
+      "<b> only works in old browsers",
+      "<strong> marks text as important, while <b> is only visual boldness",
+      "There is no difference at all"
+    ],
+    "answer": 2,
+    "explanation": "<strong> carries meaning (importance) that screen readers can use, while <b> only draws attention visually.",
+    "level": "medium"
+  },
+  {
+    "question": "Which attribute makes a link open in a new tab?",
+    "options": [
+      "target=\"_blank\"",
+      "new=\"tab\"",
+      "open=\"_new\"",
+      "href=\"_blank\""
+    ],
+    "answer": 0,
+    "explanation": "target=\"_blank\" opens the link in a new tab or window. Adding rel=\"noopener\" is good practice for safety.",
+    "level": "medium"
+  },
+  {
+    "question": "Which tag joins two table cells across columns?",
+    "options": [
+      "<td merge=\"2\">",
+      "<td colspan=\"2\">",
+      "<td rowspan=\"2\">",
+      "<th join=\"2\">"
+    ],
+    "answer": 1,
+    "explanation": "colspan makes a cell span several columns, while rowspan spans several rows.",
+    "level": "medium"
+  },
+  {
+    "question": "How can you link a <label> to its <input>?",
+    "options": [
+      "Put the same class on both",
+      "Use label name=\"x\"",
+      "Set the label's for attribute equal to the input's id",
+      "Place them in the same <div>"
+    ],
+    "answer": 2,
+    "explanation": "The for attribute of the label must match the id of the input. Then clicking the label focuses the input.",
+    "level": "medium"
+  },
+  {
+    "question": "Which input type shows a color picker?",
+    "options": [
+      "type=\"colour\"",
+      "type=\"paint\"",
+      "type=\"palette\"",
+      "type=\"color\""
+    ],
+    "answer": 3,
+    "explanation": "<input type=\"color\"> opens the browser's color chooser. HTML uses the American spelling.",
+    "level": "medium"
+  },
+  {
+    "question": "Which element is best for the main navigation links of a site?",
+    "options": [
+      "<nav>",
+      "<menu-bar>",
+      "<aside>",
+      "<section>"
+    ],
+    "answer": 0,
+    "explanation": "<nav> is the semantic element for major navigation blocks. It helps screen readers and search engines.",
+    "level": "medium"
+  },
+  {
+    "question": "What does the following show? <p>5 &lt; 10</p>",
+    "options": [
+      "5 &lt; 10",
+      "An error",
+      "5 < 10",
+      "5 10"
+    ],
+    "answer": 2,
+    "explanation": "&lt; is the entity for the less-than sign, so the browser displays 5 < 10 as plain text rather than reading it as a tag.",
+    "level": "medium"
+  },
+  {
+    "question": "Which attribute makes an input field required before a form can be submitted?",
+    "options": [
+      "mandatory",
+      "validate",
+      "needed",
+      "required"
+    ],
+    "answer": 3,
+    "explanation": "The required attribute stops form submission until the field is filled in. The other names are not HTML attributes.",
+    "level": "medium"
+  },
+  {
+    "question": "Which tag should be used for the text of a page that is not displayed but describes the page, such as the character set?",
+    "options": [
+      "<meta>",
+      "<info>",
+      "<head-data>",
+      "<note>"
+    ],
+    "answer": 0,
+    "explanation": "<meta> goes inside <head> and gives data such as charset, description and viewport. It is not shown on the page.",
+    "level": "medium"
+  },
+  {
+    "question": "How do you write a comment in HTML?",
+    "options": [
+      "// comment",
+      "<!-- comment -->",
+      "/* comment */",
+      "# comment"
+    ],
+    "answer": 1,
+    "explanation": "HTML comments start with <!-- and end with -->. The browser ignores them and does not display them.",
+    "level": "medium"
+  },
+  {
+    "question": "Why should you set <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">?",
+    "options": [
+      "To enable JavaScript on phones",
+      "To make the page load faster",
+      "To make the page width match the device screen on mobile",
+      "To change the page color scheme"
+    ],
+    "answer": 2,
+    "explanation": "Without it, mobile browsers pretend the screen is about 980px wide and shrink the page. The viewport tag makes responsive layouts work.",
+    "level": "hard"
+  },
+  {
+    "question": "Which attribute combination makes an image scale down inside a narrow container? (CSS)",
+    "options": [
+      "max-width: 100%; height: auto;",
+      "width: 100px; height: 100px;",
+      "float: left;",
+      "display: inline;"
+    ],
+    "answer": 0,
+    "explanation": "max-width: 100% lets the image shrink to its container, and height: auto keeps the proportions.",
+    "level": "hard"
+  },
+  {
+    "question": "What does the sandbox attribute on an <iframe> do?",
+    "options": [
+      "Makes the frame load faster",
+      "Adds extra restrictions to the embedded content",
+      "Hides the frame border",
+      "Allows the frame to use full-screen"
+    ],
+    "answer": 1,
+    "explanation": "sandbox applies strict restrictions (no scripts, forms and so on) unless you allow them with values like allow-scripts. It improves security.",
+    "level": "hard"
+  },
+  {
+    "question": "What is the main reason to use semantic elements like <article> and <footer> instead of many <div> elements?",
+    "options": [
+      "They load faster than div elements",
+      "They are required by every browser",
+      "They give meaning to the structure, helping accessibility and SEO",
+      "They add default colors"
+    ],
+    "answer": 2,
+    "explanation": "Semantic elements describe what the content is, so screen readers, search engines and other developers understand the page better.",
+    "level": "hard"
+  },
+  {
+    "question": "Which is the correct way to show a self-contained image with a caption?",
+    "options": [
+      "<img><caption>...</caption>",
+      "<figure><img><figcaption>...</figcaption></figure>",
+      "<picture><caption>...</caption></picture>",
+      "<image alt=\"caption\">"
+    ],
+    "answer": 1,
+    "explanation": "<figure> wraps the self-contained content, and <figcaption> is its caption. <caption> is only for tables.",
+    "level": "hard"
+  },
+  {
+    "question": "What happens when the same id is used on two elements of a page?",
+    "options": [
+      "The page will not load",
+      "The browser adds numbers to the ids",
+      "It is invalid HTML; ids must be unique",
+      "The second one becomes a class"
+    ],
+    "answer": 2,
+    "explanation": "An id must be unique in a page. Duplicates are invalid and cause problems with links, CSS and scripts; use a class for repeated items.",
+    "level": "hard"
+  }
+]

@@ -2,15 +2,21 @@ import { useMemo, useState } from 'react'
 import { highlight } from '../highlight.js'
 import { CheckIcon, CopyIcon, PlayIcon } from './icons.jsx'
 import Runner from './Runner.jsx'
+import HtmlRunner from './HtmlRunner.jsx'
 import { Highlight } from './Highlight.jsx'
 
 const COLORS = { keyword: '#7db8ff', string: '#f2c75c', number: '#ffb86b', comment: '#8392ab', function: '#8fd3c8', variable: '#cfe2fa' }
+
+// Which "Try it" editor fits this example: Python and plain JavaScript run in a worker, HTML shows a live result.
+const BROWSER_ONLY = /\b(document|window|alert|prompt|confirm|localStorage|sessionStorage|navigator|location|XMLHttpRequest|addEventListener|requestAnimationFrame)\b|^\s*(import|export)\s|\brequire\s*\(/m
+const tryKind = (code, lang) => lang === 'Python' ? 'python' : lang === 'HTML' ? 'html' : lang === 'JavaScript' && !BROWSER_ONLY.test(code) ? 'javascript' : null
 
 export default function CodeBlock({ code, lang, words }) {
   const [copied, setCopied] = useState(false)
   const [trying, setTrying] = useState(false)
   const [draft, setDraft] = useState(code)
-  const runnable = lang === 'Python'
+  const kind = tryKind(code, lang)
+  const runnable = !!kind
   const lines = useMemo(() => highlight(code, lang), [code, lang])
   const copy = async () => {
     try { await navigator.clipboard.writeText(code) } catch { /* clipboard unavailable */ }
@@ -28,7 +34,13 @@ export default function CodeBlock({ code, lang, words }) {
         </button>
         </span>
       </div>
-      {trying && <div className="p-3"><Runner lang="python" code={draft} onChange={setDraft} initial={code} minRows={Math.min(Math.max(code.split('\n').length + 1, 3), 14)} embedded /></div>}
+      {trying && (
+        <div className="p-3">
+          {kind === 'html'
+            ? <HtmlRunner code={draft} onChange={setDraft} initial={code} minRows={Math.min(Math.max(code.split('\n').length + 1, 3), 14)} embedded />
+            : <Runner lang={kind} code={draft} onChange={setDraft} initial={code} minRows={Math.min(Math.max(code.split('\n').length + 1, 3), 14)} embedded />}
+        </div>
+      )}
       <div className={`overflow-x-auto py-3.5 ${trying ? 'hidden' : ''}`}>
         <pre className="m-0 min-w-max font-mono text-[13px] leading-[1.75] text-[#e6edf8] sm:text-sm">
           {lines.map((ln, i) => (
