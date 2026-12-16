@@ -10,6 +10,8 @@ import PrevNext from '../components/PrevNext.jsx'
 import { CloseIcon, ListIcon } from '../components/icons.jsx'
 import MatchBar from '../components/MatchBar.jsx'
 import { Highlight, wordsFrom } from '../components/Highlight.jsx'
+import { usePageMeta, subjectStats } from '../usePageMeta.js'
+import { META } from '../seoText.js'
 
 const LANG = { python: 'Python', mysql: 'SQL', java: 'Java', php: 'PHP', advjava: 'Java', html: 'HTML', css: 'HTML', javascript: 'JavaScript' }
 
@@ -24,6 +26,8 @@ export default function Programs() {
     const t = setTimeout(() => document.querySelector('article mark.search-hit')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150)
     return () => clearTimeout(t)
   }, [num, slug, words])
+  const prog = s && num ? s.programs.find((x) => String(x.num) === num) : null
+  usePageMeta(!s ? META.home() : prog ? META.program(subjectStats(s), prog) : META.subjectPrograms(subjectStats(s)))
   if (!s) return <Navigate to="/" replace />
   const list = s.programs
   const idx = num ? list.findIndex((p) => String(p.num) === num) : 0

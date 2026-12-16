@@ -5,6 +5,8 @@ import { search } from '../search.js'
 import SubjectIcon from '../components/SubjectIcon.jsx'
 import { Results } from '../components/SearchModal.jsx'
 import { ArrowRight, BookIcon, CodeIcon, SearchIcon, TrophyIcon } from '../components/icons.jsx'
+import { usePageMeta } from '../usePageMeta.js'
+import { META } from '../seoText.js'
 
 function HeroArt() {
   return (
@@ -65,6 +67,7 @@ const FLOW = [
 ]
 
 export default function Home() {
+  usePageMeta(META.home())
   return (
     <main>
       <section className="hero-bg relative overflow-hidden">
