@@ -14,7 +14,7 @@ const shuffle = (list) => { const a = [...list]; for (let i = a.length - 1; i > 
 const LABELS = ['A', 'B', 'C', 'D']
 const btn = 'btn btn-primary'
 
-function QuizRunner({ subject, questions, mode, onRestart, onMenu }) {
+function QuizRunner({ questions, mode, onRestart, onMenu }) {
   const exam = mode === 'final'
   const [idx, setIdx] = useState(0)
   const [score, setScore] = useState(0)
@@ -214,7 +214,7 @@ function QuizFlow({ subject }) {
     setSession({ id: Date.now(), mode, questions })
   }
   if (!session) return <QuizMenu subject={subject} onStart={start} />
-  return <QuizRunner key={session.id} subject={subject} questions={session.questions} mode={session.mode} onRestart={() => start(session.mode)} onMenu={() => setSession(null)} />
+  return <QuizRunner key={session.id} questions={session.questions} mode={session.mode} onRestart={() => start(session.mode)} onMenu={() => setSession(null)} />
 }
 
 export default function Quiz() {
