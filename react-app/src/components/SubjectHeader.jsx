@@ -11,7 +11,7 @@ const TABS = [
 // Subject banner + Theory / Programs / Quiz sub-navigation (shared by every subject page).
 export default function SubjectHeader({ subject, large = false }) {
   return (
-    <div className="border-b border-line bg-gradient-to-b from-brand-50 to-white">
+    <div className="border-b border-line bg-gradient-to-b from-brand-50 to-[var(--surface)]">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
         <div className={`flex items-center gap-4 ${large ? 'py-8 sm:py-10' : 'py-4 sm:py-5'}`}>
           <SubjectIcon subject={subject} size={large ? 64 : 48} />

@@ -51,7 +51,7 @@ export default function Runner({ lang, code, onChange, initial, minRows = 8, emb
       </div>
 
       <div className="flex">
-        <div aria-hidden className="select-none border-r border-white/5 px-3 py-3 text-right font-mono text-[13px] leading-[1.75] text-[#51627f] sm:text-sm">
+        <div aria-hidden className="select-none border-r border-white/5 px-3 py-3 text-right font-mono text-[13px] leading-[1.75] text-[#7589ab] sm:text-sm">
           {Array.from({ length: Math.max(lines, minRows) }, (_, i) => <div key={i}>{i + 1}</div>)}
         </div>
         <textarea ref={area} value={code} onChange={(e) => onChange(e.target.value)} onKeyDown={onKeyDown}
@@ -63,7 +63,7 @@ export default function Runner({ lang, code, onChange, initial, minRows = 8, emb
         <div className="border-t border-white/10 px-4 py-3">
           <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#9db0cc]">Input <span className="font-normal normal-case tracking-normal text-[#7f93b2]">(one value per line, used by input())</span></label>
           <textarea value={stdin} onChange={(e) => setStdin(e.target.value)} rows={2} spellCheck={false} placeholder="e.g. 25"
-            className="w-full resize-y rounded-md border border-white/10 bg-[#0b1626] px-3 py-2 font-mono text-sm text-[#e6edf8] outline-none placeholder:text-[#51627f] focus:border-gold-400/60" />
+            className="w-full resize-y rounded-md border border-white/10 bg-[#0b1626] px-3 py-2 font-mono text-sm text-[#e6edf8] outline-none placeholder:text-[#7589ab] focus:border-gold-400/60" />
         </div>
       )}
 
@@ -75,7 +75,7 @@ export default function Runner({ lang, code, onChange, initial, minRows = 8, emb
         <pre aria-live="polite" className="m-0 max-h-80 min-h-[3.25rem] overflow-auto whitespace-pre-wrap break-words font-mono text-[13px] leading-relaxed sm:text-sm">
           {status && <span className="text-[#9db0cc]">{status}{'\n'}</span>}
           {out.map((o, i) => <span key={i} className={o.type === 'err' ? 'text-red-300' : 'text-[#e6edf8]'}>{o.text}</span>)}
-          {!out.length && !status && <span className="text-[#51627f]">{running ? 'Running…' : 'Click Run to see the output here.'}</span>}
+          {!out.length && !status && <span className="text-[#7589ab]">{running ? 'Running…' : 'Click Run to see the output here.'}</span>}
         </pre>
       </div>
     </div>

@@ -54,7 +54,7 @@ function Cap() {
 export default function SectionPicker({ kind }) {
   const m = META[kind]
   return (
-    <main className="bg-gradient-to-b from-brand-50 via-white to-white pb-4">
+    <main className="bg-gradient-to-b from-brand-50 via-[var(--surface)] to-[var(--surface)] pb-4">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <Breadcrumbs items={[{ label: m.cardTitle }]} />
 

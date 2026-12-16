@@ -26,3 +26,13 @@ npm run build    # outputs dist/
 
 `vite.config.js` serves the site from `/` on Vercel (it sets `VERCEL=1`) and from `/notes/` elsewhere.
 `vercel.json` rewrites every path to `index.html` so deep links such as `/python/theory/loops` work on reload.
+
+## Quiz data format
+Each question in `src/data/<subject>/quiz.json`:
+```json
+{ "question": "...", "options": ["A", "B", "C", "D"], "answer": 0, "explanation": "Why the answer is correct (shown after answering and in the review)." }
+```
+`answer` is the index of the correct option. `explanation` is optional; the quiz works without it.
+
+## Dark mode
+The toggle in the navbar follows the system theme until a student chooses; the choice is saved in `localStorage` (`cca-theme`). Colours come from the tokens in `src/index.css` (`:root` and `.dark`).

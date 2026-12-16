@@ -1,1 +1,277 @@
-[{"question":"What does SQL stand for?","options":["Structured Query Language","Simple Query Language","Structured Question Language","Server Query Language"],"answer":0},{"question":"Which statement is used to extract data from a database?","options":["GET","EXTRACT","SELECT","OPEN"],"answer":2},{"question":"Which clause is used to filter records?","options":["FILTER","WHERE","HAVING","LIMIT"],"answer":1},{"question":"Which keyword removes duplicate values?","options":["UNIQUE","DISTINCT","REMOVE","FILTER"],"answer":1},{"question":"Which statement is used to add new records?","options":["ADD","INSERT INTO","CREATE","APPEND"],"answer":1},{"question":"Which statement is used to modify existing records?","options":["MODIFY","CHANGE","UPDATE","ALTER"],"answer":2},{"question":"Which statement is used to delete records?","options":["REMOVE","DROP","DELETE","TRUNCATE"],"answer":2},{"question":"Which clause is used to sort results?","options":["SORT BY","ORDER BY","GROUP BY","ARRANGE BY"],"answer":1},{"question":"What does the COUNT() function do?","options":["Returns the sum of values","Returns the number of rows","Returns the average value","Returns the largest value"],"answer":1},{"question":"Which JOIN returns all matching records from both tables?","options":["LEFT JOIN","RIGHT JOIN","INNER JOIN","CROSS JOIN"],"answer":2},{"question":"What is a PRIMARY KEY?","options":["A key that allows duplicate and NULL values","A column that uniquely identifies each row in a table","A key used only for foreign relationships","An index used for sorting data"],"answer":1},{"question":"Which keyword is used to limit the number of results returned?","options":["TOP","LIMIT","ROWCOUNT","MAX"],"answer":1},{"question":"What does GROUP BY do?","options":["Sorts records alphabetically","Groups rows with the same values into summary rows","Removes duplicate rows","Joins two or more tables"],"answer":1},{"question":"Which clause is used to filter grouped data?","options":["WHERE","HAVING","FILTER","GROUP WHERE"],"answer":1},{"question":"What is the difference between DELETE and TRUNCATE?","options":["DELETE removes the table structure, TRUNCATE does not","TRUNCATE can use a WHERE clause, DELETE cannot","DELETE can use a WHERE clause, TRUNCATE removes all rows without conditions","There is no difference"],"answer":2},{"question":"Which function returns the current date and time?","options":["CURRENT()","NOW()","TODAY()","GETDATE()"],"answer":1},{"question":"What does AUTO_INCREMENT do?","options":["Automatically encrypts a column","Automatically generates a unique number when a new record is added","Automatically deletes old records","Automatically sorts records"],"answer":1},{"question":"Which JOIN returns all records from the left table, and matched records from the right table?","options":["INNER JOIN","RIGHT JOIN","LEFT JOIN","CROSS JOIN"],"answer":2},{"question":"What is a subquery?","options":["A query stored as a stored procedure","A query nested inside another query","A query that joins three or more tables","A backup copy of a query"],"answer":1},{"question":"Which statement creates a new table?","options":["MAKE TABLE","NEW TABLE","CREATE TABLE","BUILD TABLE"],"answer":2},{"question":"What does ALTER TABLE do?","options":["Deletes a table permanently","Creates a new table","Modifies the structure of an existing table","Renames a database"],"answer":2},{"question":"Which constraint ensures all values in a column are different?","options":["PRIMARY","UNIQUE","CHECK","DEFAULT"],"answer":1},{"question":"What is a VIEW in MySQL?","options":["A physical copy of a table's data","A virtual table based on the result of a stored query","A type of index","A backup of the database"],"answer":1},{"question":"Which statement is used to create a stored procedure?","options":["CREATE PROCEDURE","NEW PROCEDURE","MAKE PROCEDURE","DEFINE PROCEDURE"],"answer":0},{"question":"What does COMMIT do in a transaction?","options":["Cancels all changes made in the transaction","Permanently saves all changes made in the transaction","Locks the table from further changes","Creates a backup of the transaction"],"answer":1}]
+[
+  {
+    "question": "What does SQL stand for?",
+    "options": [
+      "Structured Query Language",
+      "Simple Query Language",
+      "Structured Question Language",
+      "Server Query Language"
+    ],
+    "answer": 0,
+    "explanation": "SQL stands for Structured Query Language. It is the standard language used to work with relational databases."
+  },
+  {
+    "question": "Which statement is used to extract data from a database?",
+    "options": [
+      "GET",
+      "EXTRACT",
+      "SELECT",
+      "OPEN"
+    ],
+    "answer": 2,
+    "explanation": "SELECT reads data from a table, for example SELECT name FROM students;. GET, EXTRACT and OPEN are not SQL statements."
+  },
+  {
+    "question": "Which clause is used to filter records?",
+    "options": [
+      "FILTER",
+      "WHERE",
+      "HAVING",
+      "LIMIT"
+    ],
+    "answer": 1,
+    "explanation": "WHERE filters rows. HAVING filters groups after GROUP BY, and LIMIT only restricts how many rows are returned."
+  },
+  {
+    "question": "Which keyword removes duplicate values?",
+    "options": [
+      "UNIQUE",
+      "DISTINCT",
+      "REMOVE",
+      "FILTER"
+    ],
+    "answer": 1,
+    "explanation": "DISTINCT removes duplicate values from the result: SELECT DISTINCT city FROM customers; shows each city once."
+  },
+  {
+    "question": "Which statement is used to add new records?",
+    "options": [
+      "ADD",
+      "INSERT INTO",
+      "CREATE",
+      "APPEND"
+    ],
+    "answer": 1,
+    "explanation": "INSERT INTO adds a new row: INSERT INTO students (name, age) VALUES ('Asha', 20);. CREATE makes new tables or databases, not rows."
+  },
+  {
+    "question": "Which statement is used to modify existing records?",
+    "options": [
+      "MODIFY",
+      "CHANGE",
+      "UPDATE",
+      "ALTER"
+    ],
+    "answer": 2,
+    "explanation": "UPDATE changes values in existing rows, for example UPDATE students SET age = 21 WHERE id = 1;. ALTER changes the structure of a table, not its rows."
+  },
+  {
+    "question": "Which statement is used to delete records?",
+    "options": [
+      "REMOVE",
+      "DROP",
+      "DELETE",
+      "TRUNCATE"
+    ],
+    "answer": 2,
+    "explanation": "DELETE removes rows, usually with a WHERE condition. DROP removes the whole table, and TRUNCATE empties the table without conditions."
+  },
+  {
+    "question": "Which clause is used to sort results?",
+    "options": [
+      "SORT BY",
+      "ORDER BY",
+      "GROUP BY",
+      "ARRANGE BY"
+    ],
+    "answer": 1,
+    "explanation": "ORDER BY sorts the result, ascending by default (ASC) or descending with DESC. GROUP BY groups rows instead of sorting them."
+  },
+  {
+    "question": "What does the COUNT() function do?",
+    "options": [
+      "Returns the sum of values",
+      "Returns the number of rows",
+      "Returns the average value",
+      "Returns the largest value"
+    ],
+    "answer": 1,
+    "explanation": "COUNT() returns the number of rows, for example COUNT(*). SUM() adds values, AVG() gives the average and MAX() the largest value."
+  },
+  {
+    "question": "Which JOIN returns all matching records from both tables?",
+    "options": [
+      "LEFT JOIN",
+      "RIGHT JOIN",
+      "INNER JOIN",
+      "CROSS JOIN"
+    ],
+    "answer": 2,
+    "explanation": "INNER JOIN returns only the rows that have a match in both tables. LEFT and RIGHT JOIN also keep unmatched rows from one side, and CROSS JOIN pairs every row with every other row."
+  },
+  {
+    "question": "What is a PRIMARY KEY?",
+    "options": [
+      "A key that allows duplicate and NULL values",
+      "A column that uniquely identifies each row in a table",
+      "A key used only for foreign relationships",
+      "An index used for sorting data"
+    ],
+    "answer": 1,
+    "explanation": "A PRIMARY KEY uniquely identifies each row in a table. Its values cannot repeat and cannot be NULL, and a table can have only one."
+  },
+  {
+    "question": "Which keyword is used to limit the number of results returned?",
+    "options": [
+      "TOP",
+      "LIMIT",
+      "ROWCOUNT",
+      "MAX"
+    ],
+    "answer": 1,
+    "explanation": "MySQL uses LIMIT, for example SELECT * FROM students LIMIT 5;. TOP is the SQL Server keyword for the same job."
+  },
+  {
+    "question": "What does GROUP BY do?",
+    "options": [
+      "Sorts records alphabetically",
+      "Groups rows with the same values into summary rows",
+      "Removes duplicate rows",
+      "Joins two or more tables"
+    ],
+    "answer": 1,
+    "explanation": "GROUP BY puts rows that share a value into one summary row, usually together with an aggregate function: SELECT dept, COUNT(*) FROM employees GROUP BY dept;"
+  },
+  {
+    "question": "Which clause is used to filter grouped data?",
+    "options": [
+      "WHERE",
+      "HAVING",
+      "FILTER",
+      "GROUP WHERE"
+    ],
+    "answer": 1,
+    "explanation": "HAVING filters groups after they are formed. WHERE cannot use aggregate functions such as COUNT() or SUM(), so HAVING is used for them."
+  },
+  {
+    "question": "What is the difference between DELETE and TRUNCATE?",
+    "options": [
+      "DELETE removes the table structure, TRUNCATE does not",
+      "TRUNCATE can use a WHERE clause, DELETE cannot",
+      "DELETE can use a WHERE clause, TRUNCATE removes all rows without conditions",
+      "There is no difference"
+    ],
+    "answer": 2,
+    "explanation": "DELETE can use WHERE to remove only some rows, while TRUNCATE removes all rows at once and takes no conditions. Neither removes the table itself, because DROP does that."
+  },
+  {
+    "question": "Which function returns the current date and time?",
+    "options": [
+      "CURRENT()",
+      "NOW()",
+      "TODAY()",
+      "GETDATE()"
+    ],
+    "answer": 1,
+    "explanation": "NOW() returns the current date and time. GETDATE() is the SQL Server version, and CURDATE() returns the date only."
+  },
+  {
+    "question": "What does AUTO_INCREMENT do?",
+    "options": [
+      "Automatically encrypts a column",
+      "Automatically generates a unique number when a new record is added",
+      "Automatically deletes old records",
+      "Automatically sorts records"
+    ],
+    "answer": 1,
+    "explanation": "AUTO_INCREMENT gives each new row the next number automatically, which is commonly used for id columns that are primary keys."
+  },
+  {
+    "question": "Which JOIN returns all records from the left table, and matched records from the right table?",
+    "options": [
+      "INNER JOIN",
+      "RIGHT JOIN",
+      "LEFT JOIN",
+      "CROSS JOIN"
+    ],
+    "answer": 2,
+    "explanation": "LEFT JOIN keeps every row of the left table. Where the right table has no match, its columns are filled with NULL."
+  },
+  {
+    "question": "What is a subquery?",
+    "options": [
+      "A query stored as a stored procedure",
+      "A query nested inside another query",
+      "A query that joins three or more tables",
+      "A backup copy of a query"
+    ],
+    "answer": 1,
+    "explanation": "A subquery is a query written inside another query, for example WHERE salary > (SELECT AVG(salary) FROM employees)."
+  },
+  {
+    "question": "Which statement creates a new table?",
+    "options": [
+      "MAKE TABLE",
+      "NEW TABLE",
+      "CREATE TABLE",
+      "BUILD TABLE"
+    ],
+    "answer": 2,
+    "explanation": "CREATE TABLE defines a new table with its columns, for example CREATE TABLE students (id INT, name VARCHAR(50));"
+  },
+  {
+    "question": "What does ALTER TABLE do?",
+    "options": [
+      "Deletes a table permanently",
+      "Creates a new table",
+      "Modifies the structure of an existing table",
+      "Renames a database"
+    ],
+    "answer": 2,
+    "explanation": "ALTER TABLE changes the structure of an existing table, such as adding, modifying or dropping a column. DROP TABLE deletes the table and CREATE TABLE makes a new one."
+  },
+  {
+    "question": "Which constraint ensures all values in a column are different?",
+    "options": [
+      "PRIMARY",
+      "UNIQUE",
+      "CHECK",
+      "DEFAULT"
+    ],
+    "answer": 1,
+    "explanation": "UNIQUE makes sure no two rows have the same value in that column. A table can have many UNIQUE columns but only one PRIMARY KEY."
+  },
+  {
+    "question": "What is a VIEW in MySQL?",
+    "options": [
+      "A physical copy of a table's data",
+      "A virtual table based on the result of a stored query",
+      "A type of index",
+      "A backup of the database"
+    ],
+    "answer": 1,
+    "explanation": "A VIEW is a saved SELECT query that works like a table. It stores no data of its own, so it always shows the current data of the underlying tables."
+  },
+  {
+    "question": "Which statement is used to create a stored procedure?",
+    "options": [
+      "CREATE PROCEDURE",
+      "NEW PROCEDURE",
+      "MAKE PROCEDURE",
+      "DEFINE PROCEDURE"
+    ],
+    "answer": 0,
+    "explanation": "CREATE PROCEDURE defines a stored procedure, a saved block of SQL that you run later with CALL. The other three are not MySQL syntax."
+  },
+  {
+    "question": "What does COMMIT do in a transaction?",
+    "options": [
+      "Cancels all changes made in the transaction",
+      "Permanently saves all changes made in the transaction",
+      "Locks the table from further changes",
+      "Creates a backup of the transaction"
+    ],
+    "answer": 1,
+    "explanation": "COMMIT makes all changes of the transaction permanent. ROLLBACK is the command that cancels them."
+  }
+]

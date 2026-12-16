@@ -1,1 +1,277 @@
-[{"question":"Which of the following is the correct way to declare the main method in Java?","options":["public void main(String[] args)","public static void main(String[] args)","static public main(String args[])","void main(String args)"],"answer":1},{"question":"Which data type is used to store a single character in Java?","options":["String","char","Character","letter"],"answer":1},{"question":"What is the size of an int data type in Java?","options":["2 bytes","4 bytes","8 bytes","Depends on the platform"],"answer":1},{"question":"Which keyword is used to declare a constant variable in Java?","options":["const","final","static","constant"],"answer":1},{"question":"What is the default value of a boolean variable in Java?","options":["true","false","0","null"],"answer":1},{"question":"Which operator is used to compare two values for equality in Java?","options":["=","==","equals()","!="],"answer":1},{"question":"What is the output of: System.out.println(10 % 3);?","options":["3","1","0","3.33"],"answer":1},{"question":"Which control statement is used for multi-way branching in Java?","options":["if-else","switch","for","do-while"],"answer":1},{"question":"What is the correct syntax of a for loop in Java?","options":["for (int i = 0; i < 10; i++)","for i in range(10)","for (i = 0; i < 10)","foreach (int i = 0; i < 10)"],"answer":0},{"question":"Which loop guarantees at least one execution of its body?","options":["for loop","while loop","do-while loop","enhanced for loop"],"answer":2},{"question":"How do you declare an array of integers in Java?","options":["int arr[] = new int[5];","array int arr = new int(5);","int arr = new int[5];","int[] arr = int[5];"],"answer":0},{"question":"What is the index of the first element in a Java array?","options":["1","0","-1","Depends on the array"],"answer":1},{"question":"Which method is used to find the length of a String in Java?","options":["size()","length()","getLength()","count()"],"answer":1},{"question":"What does the method charAt(0) return for the string \"Java\"?","options":["J","a","v","Java"],"answer":0},{"question":"What is a method in Java?","options":["A variable that stores data","A block of code that performs a specific task","A class that contains objects","A keyword used for loops"],"answer":1},{"question":"Which keyword is used to create an object in Java?","options":["class","object","new","create"],"answer":2},{"question":"What is a constructor in Java?","options":["A method that returns a value","A special method called when an object is created","A static method of a class","A method used to destroy objects"],"answer":1},{"question":"Which keyword is used for inheritance in Java?","options":["inherits","implements","extends","super"],"answer":2},{"question":"What is polymorphism in Java?","options":["The ability to hide data","The ability of an object to take many forms","Creating multiple classes","Using multiple constructors"],"answer":1},{"question":"Which access modifier makes a member accessible only within the same class?","options":["public","protected","default","private"],"answer":3},{"question":"Which keyword is used to handle exceptions in Java?","options":["try","throw","catch","All of the above"],"answer":3},{"question":"What is an interface in Java?","options":["A class with all implemented methods","A blueprint with abstract methods that a class can implement","A type of variable","A package in Java"],"answer":1},{"question":"Which keyword is used to declare an abstract class?","options":["interface","abstract","virtual","static"],"answer":1},{"question":"Which collection class in Java stores elements as key-value pairs?","options":["ArrayList","HashSet","HashMap","LinkedList"],"answer":2},{"question":"What is the parent class of all classes in Java?","options":["Main","Object","Class","System"],"answer":1}]
+[
+  {
+    "question": "Which of the following is the correct way to declare the main method in Java?",
+    "options": [
+      "public void main(String[] args)",
+      "public static void main(String[] args)",
+      "static public main(String args[])",
+      "void main(String args)"
+    ],
+    "answer": 1,
+    "explanation": "The JVM looks for exactly this signature. public lets the JVM call it, static means no object is needed, void means it returns nothing, and String[] args receives command-line arguments."
+  },
+  {
+    "question": "Which data type is used to store a single character in Java?",
+    "options": [
+      "String",
+      "char",
+      "Character",
+      "letter"
+    ],
+    "answer": 1,
+    "explanation": "char holds a single character written in single quotes, such as 'A'. String is a class for text, and Character is the wrapper class for char."
+  },
+  {
+    "question": "What is the size of an int data type in Java?",
+    "options": [
+      "2 bytes",
+      "4 bytes",
+      "8 bytes",
+      "Depends on the platform"
+    ],
+    "answer": 1,
+    "explanation": "An int is always 4 bytes (32 bits) in Java on every platform, which holds values from about -2.1 billion to 2.1 billion."
+  },
+  {
+    "question": "Which keyword is used to declare a constant variable in Java?",
+    "options": [
+      "const",
+      "final",
+      "static",
+      "constant"
+    ],
+    "answer": 1,
+    "explanation": "final means the variable can be assigned only once and cannot be changed afterwards. const is a reserved word in Java but is not used."
+  },
+  {
+    "question": "What is the default value of a boolean variable in Java?",
+    "options": [
+      "true",
+      "false",
+      "0",
+      "null"
+    ],
+    "answer": 1,
+    "explanation": "Fields of type boolean start as false by default (numbers start at 0 and objects at null). Local variables get no default value at all."
+  },
+  {
+    "question": "Which operator is used to compare two values for equality in Java?",
+    "options": [
+      "=",
+      "==",
+      "equals()",
+      "!="
+    ],
+    "answer": 1,
+    "explanation": "== compares two values for equality. A single = assigns a value, and != checks that values are not equal. For the contents of Strings, use equals()."
+  },
+  {
+    "question": "What is the output of: System.out.println(10 % 3);?",
+    "options": [
+      "3",
+      "1",
+      "0",
+      "3.33"
+    ],
+    "answer": 1,
+    "explanation": "% gives the remainder of a division. 10 divided by 3 is 3 with 1 left over, so the result is 1."
+  },
+  {
+    "question": "Which control statement is used for multi-way branching in Java?",
+    "options": [
+      "if-else",
+      "switch",
+      "for",
+      "do-while"
+    ],
+    "answer": 1,
+    "explanation": "switch chooses one branch out of many by the value of an expression, with a case for each value."
+  },
+  {
+    "question": "What is the correct syntax of a for loop in Java?",
+    "options": [
+      "for (int i = 0; i < 10; i++)",
+      "for i in range(10)",
+      "for (i = 0; i < 10)",
+      "foreach (int i = 0; i < 10)"
+    ],
+    "answer": 0,
+    "explanation": "A Java for loop has three parts in round brackets: initialization, condition and update, written as for (int i = 0; i < 10; i++). The range() form is Python."
+  },
+  {
+    "question": "Which loop guarantees at least one execution of its body?",
+    "options": [
+      "for loop",
+      "while loop",
+      "do-while loop",
+      "enhanced for loop"
+    ],
+    "answer": 2,
+    "explanation": "A do-while loop checks its condition after running the body, so the body always runs at least once."
+  },
+  {
+    "question": "How do you declare an array of integers in Java?",
+    "options": [
+      "int arr[] = new int[5];",
+      "array int arr = new int(5);",
+      "int arr = new int[5];",
+      "int[] arr = int[5];"
+    ],
+    "answer": 0,
+    "explanation": "int arr[] = new int[5]; creates an array that holds 5 integers. int[] arr = new int[5]; is the same thing. The other options are not valid Java syntax."
+  },
+  {
+    "question": "What is the index of the first element in a Java array?",
+    "options": [
+      "1",
+      "0",
+      "-1",
+      "Depends on the array"
+    ],
+    "answer": 1,
+    "explanation": "Java arrays are zero-based, so the first element is at index 0 and the last one is at length - 1."
+  },
+  {
+    "question": "Which method is used to find the length of a String in Java?",
+    "options": [
+      "size()",
+      "length()",
+      "getLength()",
+      "count()"
+    ],
+    "answer": 1,
+    "explanation": "String objects use the length() method. Arrays use the length field without brackets, and collections use size()."
+  },
+  {
+    "question": "What does the method charAt(0) return for the string \"Java\"?",
+    "options": [
+      "J",
+      "a",
+      "v",
+      "Java"
+    ],
+    "answer": 0,
+    "explanation": "charAt(0) returns the character at index 0, which is 'J' for \"Java\". Index 1 would give 'a'."
+  },
+  {
+    "question": "What is a method in Java?",
+    "options": [
+      "A variable that stores data",
+      "A block of code that performs a specific task",
+      "A class that contains objects",
+      "A keyword used for loops"
+    ],
+    "answer": 1,
+    "explanation": "A method is a named block of code that performs a task. It can take parameters, return a value, and be reused by calling it."
+  },
+  {
+    "question": "Which keyword is used to create an object in Java?",
+    "options": [
+      "class",
+      "object",
+      "new",
+      "create"
+    ],
+    "answer": 2,
+    "explanation": "new creates an object in memory and calls the constructor, for example Student s = new Student();"
+  },
+  {
+    "question": "What is a constructor in Java?",
+    "options": [
+      "A method that returns a value",
+      "A special method called when an object is created",
+      "A static method of a class",
+      "A method used to destroy objects"
+    ],
+    "answer": 1,
+    "explanation": "A constructor has the same name as its class and no return type. It runs automatically when an object is created with new and sets up the object's initial state."
+  },
+  {
+    "question": "Which keyword is used for inheritance in Java?",
+    "options": [
+      "inherits",
+      "implements",
+      "extends",
+      "super"
+    ],
+    "answer": 2,
+    "explanation": "extends makes a class inherit from another class, as in class Dog extends Animal. implements is used for interfaces, and super refers to the parent class."
+  },
+  {
+    "question": "What is polymorphism in Java?",
+    "options": [
+      "The ability to hide data",
+      "The ability of an object to take many forms",
+      "Creating multiple classes",
+      "Using multiple constructors"
+    ],
+    "answer": 1,
+    "explanation": "Polymorphism means one name or reference can behave in many forms, for example a parent-class reference calling an overridden method runs the child's version."
+  },
+  {
+    "question": "Which access modifier makes a member accessible only within the same class?",
+    "options": [
+      "public",
+      "protected",
+      "default",
+      "private"
+    ],
+    "answer": 3,
+    "explanation": "private members can be used only inside their own class. Default members are visible in the same package, protected adds subclasses, and public means everywhere."
+  },
+  {
+    "question": "Which keyword is used to handle exceptions in Java?",
+    "options": [
+      "try",
+      "throw",
+      "catch",
+      "All of the above"
+    ],
+    "answer": 3,
+    "explanation": "try holds code that may fail, catch handles the exception, and throw raises one. All three are part of exception handling, together with finally and throws."
+  },
+  {
+    "question": "What is an interface in Java?",
+    "options": [
+      "A class with all implemented methods",
+      "A blueprint with abstract methods that a class can implement",
+      "A type of variable",
+      "A package in Java"
+    ],
+    "answer": 1,
+    "explanation": "An interface is a contract of abstract methods. A class that implements it must provide those methods, and a class can implement many interfaces."
+  },
+  {
+    "question": "Which keyword is used to declare an abstract class?",
+    "options": [
+      "interface",
+      "abstract",
+      "virtual",
+      "static"
+    ],
+    "answer": 1,
+    "explanation": "abstract marks a class that cannot be instantiated directly and may contain abstract methods. virtual is a C++ and C# keyword, not Java."
+  },
+  {
+    "question": "Which collection class in Java stores elements as key-value pairs?",
+    "options": [
+      "ArrayList",
+      "HashSet",
+      "HashMap",
+      "LinkedList"
+    ],
+    "answer": 2,
+    "explanation": "HashMap stores data as key-value pairs. ArrayList and LinkedList store ordered lists of items, and HashSet stores unique values."
+  },
+  {
+    "question": "What is the parent class of all classes in Java?",
+    "options": [
+      "Main",
+      "Object",
+      "Class",
+      "System"
+    ],
+    "answer": 1,
+    "explanation": "java.lang.Object is the root of the class hierarchy. Every class extends it directly or indirectly, which is why all objects have methods like toString() and equals()."
+  }
+]
