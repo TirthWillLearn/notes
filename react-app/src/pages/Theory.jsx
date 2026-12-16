@@ -13,6 +13,7 @@ import { CloseIcon, ListIcon } from '../components/icons.jsx'
 import { usePageMeta, subjectStats } from '../usePageMeta.js'
 import { META } from '../seoText.js'
 
+const HtmlChallengePanel = lazy(() => import('../components/HtmlChallengePanel.jsx'))
 const ChallengePanel = lazy(() => import('../components/ChallengePanel.jsx')) // loads the SQL engine only when a challenge opens
 
 // Give every <h2> an id (for "On this page") and collect them.
@@ -88,7 +89,7 @@ export default function Theory({ challenge = false }) {
     const url = `/${slug}/theory/${t.id}`
     const has = !!s.challenges?.items[t.id]
     const on = t.id === topic.id
-    return { key: t.id, label: t.label.trim(), to: url, active: on, visited: visited.includes(t.id),
+    return { key: t.id, group: t.group, label: t.label.trim(), to: url, active: on, visited: visited.includes(t.id),
       sub: has ? [{ label: 'Lesson', to: url, active: on && !challenge }, { label: 'Challenge', to: `${url}/challenge`, active: on && challenge, challenge: true }] : undefined }
   })
   const done = Math.round((visited.filter((v) => topics.some((t) => t.id === v)).length / topics.length) * 100)
@@ -113,7 +114,9 @@ export default function Theory({ challenge = false }) {
           {challenge ? (
             <article className="card min-w-0 p-5 sm:p-8">
               <Suspense fallback={<p className="text-sm text-muted">Loading the challenge…</p>}>
-                <ChallengePanel key={topic.id} topicLabel={`Challenge: ${topic.label.trim()}`} challenge={ch} db={s.challenges.db} />
+                {s.challenges.kind === 'html'
+                  ? <HtmlChallengePanel key={topic.id} topicLabel={`Challenge: ${topic.label.trim()}`} challenge={ch} />
+                  : <ChallengePanel key={topic.id} topicLabel={`Challenge: ${topic.label.trim()}`} challenge={ch} db={s.challenges.db} />}
               </Suspense>
               <PrevNext prev={{ to: topicUrl, label: `Back to the ${topic.label.trim()} lesson` }} next={idx < topics.length - 1 ? link(topics[idx + 1]) : null} />
             </article>
@@ -127,7 +130,7 @@ export default function Theory({ challenge = false }) {
             </div>
             {ch && (
               <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-brand-50 px-5 py-4">
-                <div><div className="font-semibold text-ink">Test yourself</div><div className="text-sm text-muted">Write a short query for this topic and check it on sample tables.</div></div>
+                <div><div className="font-semibold text-ink">Test yourself</div><div className="text-sm text-muted">{s.challenges.kind === 'html' ? 'Write a little HTML for this topic and tick off each requirement.' : 'Write a short query for this topic and check it on sample tables.'}</div></div>
                 <Link to={`${topicUrl}/challenge`} className="btn btn-primary">Take the challenge</Link>
               </div>
             )}

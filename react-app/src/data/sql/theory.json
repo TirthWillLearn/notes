@@ -3,6 +3,7 @@
   "topics": [
     {
       "id": "intro",
+      "group": "SQL Tutorial",
       "label": "Introduction",
       "segments": [
         {
@@ -1383,7 +1384,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (SQL Server only)\nSELECT name FROM customers WHERE name LIKE '[RA]%';   -- starts with R or A\nSELECT name FROM customers WHERE name LIKE '[^RA]%';  -- does not start with R or A\nSELECT name FROM customers WHERE name LIKE '[A-M]%';  -- starts with A to M"
+          "code": "-- SQL Server only\nSELECT name FROM customers WHERE name LIKE '[RA]%';   -- starts with R or A\nSELECT name FROM customers WHERE name LIKE '[^RA]%';  -- does not start with R or A\nSELECT name FROM customers WHERE name LIKE '[A-M]%';  -- starts with A to M"
         },
         {
           "t": "html",
@@ -2380,7 +2381,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\nSELECT name, salary\nFROM employees\nWHERE salary > ANY (SELECT salary FROM employees WHERE department = 'HR')\nORDER BY salary;"
+          "code": "SELECT name, salary\nFROM employees\nWHERE salary > ANY (SELECT salary FROM employees WHERE department = 'HR')\nORDER BY salary;"
         },
         {
           "t": "html",
@@ -2406,7 +2407,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\nSELECT name, salary\nFROM employees\nWHERE salary > ALL (SELECT salary FROM employees WHERE department = 'HR')\nORDER BY salary;"
+          "code": "SELECT name, salary\nFROM employees\nWHERE salary > ALL (SELECT salary FROM employees WHERE department = 'HR')\nORDER BY salary;"
         },
         {
           "t": "html",
@@ -2446,7 +2447,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (SQL Server / MS Access only)\nSELECT column1, column2\nINTO new_table\nFROM old_table\nWHERE condition;"
+          "code": "-- SQL Server / MS Access only\nSELECT column1, column2\nINTO new_table\nFROM old_table\nWHERE condition;"
         },
         {
           "t": "html",
@@ -2837,12 +2838,12 @@
       "segments": [
         {
           "t": "html",
-          "v": "<h1>SQL Stored Procedures</h1>\n<div class=\"subtitle\">Save a block of SQL in the database and run it again and again by name.</div>\n<div class=\"divider\"></div>\n<h2>What is a stored procedure?</h2>\n<p>A <b>stored procedure</b> is a named, saved piece of SQL that lives inside the database. Instead of sending the same query again and again from your application, you save it once and <b>call</b> it by name. It can also take <b>parameters</b>, like a function.</p>\n<div class=\"info\"><b>Note:</b> Stored procedures are not part of the SQLite engine used in this site, so every example on this page is marked <code>-- not-run</code>. They are written for <b>MySQL</b> and <b>SQL Server</b>; the effect is described under each one.</div>\n<h2>Why use them?</h2>\n<ul><li><b>Reuse:</b> write the logic once, call it from many places.</li><li><b>Speed:</b> the database can prepare the plan once.</li><li><b>Safety:</b> users can be allowed to run a procedure without touching the tables directly, and parameters help against SQL injection.</li><li><b>Less traffic:</b> one call replaces many statements.</li></ul>\n<h2>A simple procedure (SQL Server)</h2>\n<p>This procedure has no parameters. It saves the query \"show all employees\".</p>"
+          "v": "<h1>SQL Stored Procedures</h1>\n<div class=\"subtitle\">Save a block of SQL in the database and run it again and again by name.</div>\n<div class=\"divider\"></div>\n<h2>What is a stored procedure?</h2>\n<p>A <b>stored procedure</b> is a named, saved piece of SQL that lives inside the database. Instead of sending the same query again and again from your application, you save it once and <b>call</b> it by name. It can also take <b>parameters</b>, like a function.</p>\n<div class=\"info\"><b>Note:</b> Stored procedures are not part of the SQLite engine used in this site, so every example on this page is for reading only. They are written for <b>MySQL</b> and <b>SQL Server</b>; the effect is described under each one.</div>\n<h2>Why use them?</h2>\n<ul><li><b>Reuse:</b> write the logic once, call it from many places.</li><li><b>Speed:</b> the database can prepare the plan once.</li><li><b>Safety:</b> users can be allowed to run a procedure without touching the tables directly, and parameters help against SQL injection.</li><li><b>Less traffic:</b> one call replaces many statements.</li></ul>\n<h2>A simple procedure (SQL Server)</h2>\n<p>This procedure has no parameters. It saves the query \"show all employees\".</p>"
         },
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (SQL Server)\nCREATE PROCEDURE GetAllEmployees\nAS\nBEGIN\n  SELECT * FROM employees;\nEND;\nGO"
+          "code": "-- SQL Server\nCREATE PROCEDURE GetAllEmployees\nAS\nBEGIN\n  SELECT * FROM employees;\nEND;\nGO"
         },
         {
           "t": "html",
@@ -2855,7 +2856,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (SQL Server)\nEXEC GetAllEmployees;\n\n-- not-run (MySQL uses CALL)\n-- CALL GetAllEmployees();"
+          "code": "-- SQL Server\nEXEC GetAllEmployees;\n\n-- MySQL uses CALL\n-- CALL GetAllEmployees();"
         },
         {
           "t": "html",
@@ -2868,7 +2869,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (SQL Server)\nCREATE PROCEDURE GetEmployeesByCity @City VARCHAR(30)\nAS\nBEGIN\n  SELECT * FROM employees WHERE city = @City;\nEND;\nGO\n\nEXEC GetEmployeesByCity @City = 'Delhi';"
+          "code": "-- SQL Server\nCREATE PROCEDURE GetEmployeesByCity @City VARCHAR(30)\nAS\nBEGIN\n  SELECT * FROM employees WHERE city = @City;\nEND;\nGO\n\nEXEC GetEmployeesByCity @City = 'Delhi';"
         },
         {
           "t": "html",
@@ -2881,7 +2882,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (MySQL)\nDELIMITER //\nCREATE PROCEDURE GetEmployeesByCity(IN p_city VARCHAR(30))\nBEGIN\n  SELECT * FROM employees WHERE city = p_city;\nEND //\nDELIMITER ;\n\nCALL GetEmployeesByCity('Delhi');"
+          "code": "-- MySQL\nDELIMITER //\nCREATE PROCEDURE GetEmployeesByCity(IN p_city VARCHAR(30))\nBEGIN\n  SELECT * FROM employees WHERE city = p_city;\nEND //\nDELIMITER ;\n\nCALL GetEmployeesByCity('Delhi');"
         },
         {
           "t": "html",
@@ -3046,16 +3047,17 @@
     },
     {
       "id": "create-db",
+      "group": "SQL Database",
       "label": "CREATE DATABASE",
       "segments": [
         {
           "t": "html",
-          "v": "<h1>SQL CREATE DATABASE</h1>\n<div class=\"subtitle\">Make a new, empty database to hold your tables.</div>\n<div class=\"divider\"></div>\n<h2>What is a database here?</h2>\n<p>A database server can hold many <b>databases</b>. Each database is a separate container for tables, views and other objects. Before you create tables for a new project, you first create its database.</p>\n<div class=\"info\"><b>Note:</b> SQLite works with one file per database and has no <code>CREATE DATABASE</code> command, so all examples on this page are marked <code>-- not-run</code> and are written for <b>MySQL</b> and <b>SQL Server</b>. The effect is explained in words.</div>\n<h2>Syntax</h2>\n<p>The basic form is very short:</p>"
+          "v": "<h1>SQL CREATE DATABASE</h1>\n<div class=\"subtitle\">Make a new, empty database to hold your tables.</div>\n<div class=\"divider\"></div>\n<h2>What is a database here?</h2>\n<p>A database server can hold many <b>databases</b>. Each database is a separate container for tables, views and other objects. Before you create tables for a new project, you first create its database.</p>\n<div class=\"info\"><b>Note:</b> SQLite works with one file per database and has no <code>CREATE DATABASE</code> command, so all examples on this page are for reading only and are written for <b>MySQL</b> and <b>SQL Server</b>. The effect is explained in words.</div>\n<h2>Syntax</h2>\n<p>The basic form is very short:</p>"
         },
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (MySQL / SQL Server)\nCREATE DATABASE school;"
+          "code": "-- MySQL / SQL Server\nCREATE DATABASE school;"
         },
         {
           "t": "html",
@@ -3068,7 +3070,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (MySQL / SQL Server)\nCREATE DATABASE shop;\nUSE shop;\n\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY,\n  name VARCHAR(50)\n);"
+          "code": "-- MySQL / SQL Server\nCREATE DATABASE shop;\nUSE shop;\n\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY,\n  name VARCHAR(50)\n);"
         },
         {
           "t": "html",
@@ -3081,7 +3083,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (MySQL / SQL Server)\nCREATE DATABASE IF NOT EXISTS school;"
+          "code": "-- MySQL / SQL Server\nCREATE DATABASE IF NOT EXISTS school;"
         },
         {
           "t": "html",
@@ -3099,12 +3101,12 @@
       "segments": [
         {
           "t": "html",
-          "v": "<h1>SQL DROP DATABASE</h1>\n<div class=\"subtitle\">Delete a whole database, with all its tables and data.</div>\n<div class=\"divider\"></div>\n<h2>What it does</h2>\n<p><code>DROP DATABASE</code> removes a database <b>completely</b>: every table, every row, every view. There is normally no undo and no \"are you sure\" question, so be careful.</p>\n<div class=\"info\"><b>Note:</b> SQLite has no <code>DROP DATABASE</code> (you simply delete the file), so all examples here are marked <code>-- not-run</code> and are written for <b>MySQL</b> and <b>SQL Server</b>.</div>\n<h2>Syntax</h2>"
+          "v": "<h1>SQL DROP DATABASE</h1>\n<div class=\"subtitle\">Delete a whole database, with all its tables and data.</div>\n<div class=\"divider\"></div>\n<h2>What it does</h2>\n<p><code>DROP DATABASE</code> removes a database <b>completely</b>: every table, every row, every view. There is normally no undo and no \"are you sure\" question, so be careful.</p>\n<div class=\"info\"><b>Note:</b> SQLite has no <code>DROP DATABASE</code> (you simply delete the file), so all examples here are for reading only and are written for <b>MySQL</b> and <b>SQL Server</b>.</div>\n<h2>Syntax</h2>"
         },
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (MySQL / SQL Server)\nDROP DATABASE school;"
+          "code": "-- MySQL / SQL Server\nDROP DATABASE school;"
         },
         {
           "t": "html",
@@ -3117,7 +3119,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (MySQL / SQL Server)\nDROP DATABASE IF EXISTS school;\nCREATE DATABASE school;"
+          "code": "-- MySQL / SQL Server\nDROP DATABASE IF EXISTS school;\nCREATE DATABASE school;"
         },
         {
           "t": "html",
@@ -3130,7 +3132,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (MySQL / SQL Server)\n-- remove only one table, keep the database\nDROP TABLE IF EXISTS school.students;"
+          "code": "-- MySQL / SQL Server\n-- remove only one table, keep the database\nDROP TABLE IF EXISTS school.students;"
         },
         {
           "t": "html",
@@ -3148,12 +3150,12 @@
       "segments": [
         {
           "t": "html",
-          "v": "<h1>SQL BACKUP DATABASE</h1>\n<div class=\"subtitle\">Save a copy of your database so you can restore it after a problem.</div>\n<div class=\"divider\"></div>\n<h2>Why back up?</h2>\n<p>Disks fail, people delete things by mistake, and updates go wrong. A <b>backup</b> is a saved copy of the database from a certain moment. If something breaks, you <b>restore</b> the copy.</p>\n<div class=\"info\"><b>Note:</b> Backup commands depend on the product and cannot run in SQLite, so every example here is marked <code>-- not-run</code>. The main example is SQL Server; MySQL uses a command-line tool instead of SQL.</div>\n<h2>Full backup (SQL Server)</h2>\n<p>A full backup copies the whole database into a file.</p>"
+          "v": "<h1>SQL BACKUP DATABASE</h1>\n<div class=\"subtitle\">Save a copy of your database so you can restore it after a problem.</div>\n<div class=\"divider\"></div>\n<h2>Why back up?</h2>\n<p>Disks fail, people delete things by mistake, and updates go wrong. A <b>backup</b> is a saved copy of the database from a certain moment. If something breaks, you <b>restore</b> the copy.</p>\n<div class=\"info\"><b>Note:</b> Backup commands depend on the product and cannot run in SQLite, so every example here is for reading only. The main example is SQL Server; MySQL uses a command-line tool instead of SQL.</div>\n<h2>Full backup (SQL Server)</h2>\n<p>A full backup copies the whole database into a file.</p>"
         },
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (MySQL / SQL Server)\nBACKUP DATABASE school\nTO DISK = 'D:\\backups\\school.bak';"
+          "code": "-- MySQL / SQL Server\nBACKUP DATABASE school\nTO DISK = 'D:\\backups\\school.bak';"
         },
         {
           "t": "html",
@@ -3166,7 +3168,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (MySQL / SQL Server)\nBACKUP DATABASE school\nTO DISK = 'D:\\backups\\school_diff.bak'\nWITH DIFFERENTIAL;"
+          "code": "-- MySQL / SQL Server\nBACKUP DATABASE school\nTO DISK = 'D:\\backups\\school_diff.bak'\nWITH DIFFERENTIAL;"
         },
         {
           "t": "html",
@@ -3179,7 +3181,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (MySQL / SQL Server)\nRESTORE DATABASE school\nFROM DISK = 'D:\\backups\\school.bak'\nWITH REPLACE;"
+          "code": "-- MySQL / SQL Server\nRESTORE DATABASE school\nFROM DISK = 'D:\\backups\\school.bak'\nWITH REPLACE;"
         },
         {
           "t": "html",
@@ -3192,7 +3194,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (terminal command, not SQL)\n-- mysqldump -u root -p school > school_backup.sql\n-- mysql -u root -p school < school_backup.sql"
+          "code": "-- terminal command, not SQL\n-- mysqldump -u root -p school > school_backup.sql\n-- mysql -u root -p school < school_backup.sql"
         },
         {
           "t": "html",
@@ -3295,7 +3297,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\nDROP TABLE temp_marks;\n-- Error: no such table: temp_marks  (the table was already dropped)"
+          "code": "DROP TABLE temp_marks;\n-- Error: no such table: temp_marks  (the table was already dropped)"
         },
         {
           "t": "html",
@@ -3317,7 +3319,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\nDROP TABLE orders;      -- child table first\nDROP TABLE customers;   -- then the parent table\n\nDROP TABLE customers CASCADE;   -- PostgreSQL: also drops dependent objects"
+          "code": "DROP TABLE orders;      -- child table first\nDROP TABLE customers;   -- then the parent table\n\nDROP TABLE customers CASCADE;   -- PostgreSQL: also drops dependent objects"
         },
         {
           "t": "html",
@@ -3375,7 +3377,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- Standard / PostgreSQL style\nALTER TABLE learners ALTER COLUMN name TYPE VARCHAR(80);\nALTER TABLE learners ADD CONSTRAINT uq_name UNIQUE (name);\nALTER TABLE learners DROP CONSTRAINT uq_name;\n\n-- MySQL style\nALTER TABLE learners MODIFY COLUMN name VARCHAR(80) NOT NULL;\nALTER TABLE learners DROP INDEX uq_name;\n\n-- SQL Server style\nALTER TABLE learners ALTER COLUMN name VARCHAR(80) NOT NULL;"
+          "code": "-- Standard / PostgreSQL style\nALTER TABLE learners ALTER COLUMN name TYPE VARCHAR(80);\nALTER TABLE learners ADD CONSTRAINT uq_name UNIQUE (name);\nALTER TABLE learners DROP CONSTRAINT uq_name;\n\n-- MySQL style\nALTER TABLE learners MODIFY COLUMN name VARCHAR(80) NOT NULL;\nALTER TABLE learners DROP INDEX uq_name;\n\n-- SQL Server style\nALTER TABLE learners ALTER COLUMN name VARCHAR(80) NOT NULL;"
         },
         {
           "t": "html",
@@ -3437,7 +3439,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- Dialect differences you may meet\n-- MySQL:      TINYINT(1), DATETIME, ENUM('a','b')\n-- PostgreSQL: BOOLEAN, TIMESTAMP, SERIAL\n-- SQLite:     \"type affinity\" - a column accepts almost any value\n-- SQL Server: NVARCHAR, DATETIME2, BIT"
+          "code": "-- Dialect differences you may meet\n-- MySQL:      TINYINT(1), DATETIME, ENUM('a','b')\n-- PostgreSQL: BOOLEAN, TIMESTAMP, SERIAL\n-- SQLite:     \"type affinity\" - a column accepts almost any value\n-- SQL Server: NVARCHAR, DATETIME2, BIT"
         },
         {
           "t": "html",
@@ -3473,7 +3475,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\nINSERT INTO accounts (acc_id, email, owner) VALUES (3, 'rahul@example.com', 'Amit');\n-- fails: email must be UNIQUE\n\nINSERT INTO accounts (acc_id, email, owner) VALUES (4, 'sneha@example.com', NULL);\n-- fails: owner is NOT NULL\n\nINSERT INTO accounts (acc_id, email, owner, balance) VALUES (5, 'karan@example.com', 'Karan', -100);\n-- fails: CHECK (balance >= 0) is false"
+          "code": "INSERT INTO accounts (acc_id, email, owner) VALUES (3, 'rahul@example.com', 'Amit');\n-- fails: email must be UNIQUE\n\nINSERT INTO accounts (acc_id, email, owner) VALUES (4, 'sneha@example.com', NULL);\n-- fails: owner is NOT NULL\n\nINSERT INTO accounts (acc_id, email, owner, balance) VALUES (5, 'karan@example.com', 'Karan', -100);\n-- fails: CHECK (balance >= 0) is false"
         },
         {
           "t": "html",
@@ -3514,7 +3516,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (this statement fails)\nINSERT INTO students (roll_no, name, course)\nVALUES (3, NULL, 'BCom');"
+          "code": "-- this statement fails\nINSERT INTO students (roll_no, name, course)\nVALUES (3, NULL, 'BCom');"
         },
         {
           "t": "html",
@@ -3553,7 +3555,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (MySQL)\nALTER TABLE students MODIFY phone VARCHAR(15) NOT NULL;\n\n-- not-run (PostgreSQL)\n-- ALTER TABLE students ALTER COLUMN phone SET NOT NULL;"
+          "code": "-- MySQL\nALTER TABLE students MODIFY phone VARCHAR(15) NOT NULL;\n\n-- PostgreSQL\n-- ALTER TABLE students ALTER COLUMN phone SET NOT NULL;"
         },
         {
           "t": "html",
@@ -3585,7 +3587,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (this statement fails)\nINSERT INTO users VALUES (3, 'Aman', 'rahul@mail.com');"
+          "code": "-- this statement fails\nINSERT INTO users VALUES (3, 'Aman', 'rahul@mail.com');"
         },
         {
           "t": "html",
@@ -3619,12 +3621,12 @@
         },
         {
           "t": "html",
-          "v": "<h2>Adding or removing UNIQUE later</h2>\n<p>These commands change an existing table. They are not supported in the same way in SQLite, so they are marked <code>-- not-run</code>.</p>"
+          "v": "<h2>Adding or removing UNIQUE later</h2>\n<p>These commands change an existing table. They are not supported in the same way in SQLite, so they are for reading only.</p>"
         },
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run (MySQL / SQL Server / PostgreSQL)\nALTER TABLE users ADD CONSTRAINT uq_email UNIQUE (email);\n\n-- not-run (MySQL: drop uses INDEX)\n-- ALTER TABLE users DROP INDEX uq_email;\n-- not-run (SQL Server / PostgreSQL)\n-- ALTER TABLE users DROP CONSTRAINT uq_email;"
+          "code": "-- MySQL / SQL Server / PostgreSQL\nALTER TABLE users ADD CONSTRAINT uq_email UNIQUE (email);\n\n-- MySQL: drop uses INDEX\n-- ALTER TABLE users DROP INDEX uq_email;\n-- SQL Server / PostgreSQL\n-- ALTER TABLE users DROP CONSTRAINT uq_email;"
         },
         {
           "t": "html",
@@ -3655,12 +3657,12 @@
         },
         {
           "t": "html",
-          "v": "<h2>What happens when the rule is broken?</h2>\n<p>The database refuses the statement and shows an error. The row is not added. The example below fails because id 2 already exists, so it is marked <code>-- not-run</code>. The error text differs between databases, for example <i>UNIQUE constraint failed</i> in SQLite and <i>Duplicate entry</i> in MySQL.</p>"
+          "v": "<h2>What happens when the rule is broken?</h2>\n<p>The database refuses the statement and shows an error. The row is not added. The example below fails because id 2 already exists, so it is for reading only. The error text differs between databases, for example <i>UNIQUE constraint failed</i> in SQLite and <i>Duplicate entry</i> in MySQL.</p>"
         },
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\nINSERT INTO students VALUES (2, 'Neha', 'Nagpur');\n-- Error: a row with student_id = 2 already exists\n\n-- Fix: use a new id\nINSERT INTO students VALUES (4, 'Neha', 'Nagpur');"
+          "code": "INSERT INTO students VALUES (2, 'Neha', 'Nagpur');\n-- Error: a row with student_id = 2 already exists\n\n-- Fix: use a new id\nINSERT INTO students VALUES (4, 'Neha', 'Nagpur');"
         },
         {
           "t": "html",
@@ -3682,7 +3684,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- Add a named primary key to an existing table\nALTER TABLE students ADD CONSTRAINT pk_students PRIMARY KEY (student_id);\n\n-- Remove it again\n-- MySQL:\nALTER TABLE students DROP PRIMARY KEY;\n-- PostgreSQL / SQL Server:\nALTER TABLE students DROP CONSTRAINT pk_students;"
+          "code": "-- Add a named primary key to an existing table\nALTER TABLE students ADD CONSTRAINT pk_students PRIMARY KEY (student_id);\n\n-- Remove it again\n-- MySQL:\nALTER TABLE students DROP PRIMARY KEY;\n-- PostgreSQL / SQL Server:\nALTER TABLE students DROP CONSTRAINT pk_students;"
         },
         {
           "t": "html",
@@ -3709,12 +3711,12 @@
         },
         {
           "t": "html",
-          "v": "<h2>What the foreign key blocks</h2><p>With the check switched on, the database refuses two kinds of bad changes. It rejects a child row that points to a missing parent, and it rejects deleting a parent that still has children. Both statements below fail, so they are <code>-- not-run</code>.</p>"
+          "v": "<h2>What the foreign key blocks</h2><p>With the check switched on, the database refuses two kinds of bad changes. It rejects a child row that points to a missing parent, and it rejects deleting a parent that still has children. Both statements below fail, so they are reading-only.</p>"
         },
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- Department 99 does not exist\nINSERT INTO employees VALUES (4, 'Sneha', 99);\n-- Error: FOREIGN KEY constraint failed\n\n-- IT still has employees, so it cannot be deleted\nDELETE FROM departments WHERE dept_id = 10;\n-- Error: FOREIGN KEY constraint failed"
+          "code": "-- Department 99 does not exist\nINSERT INTO employees VALUES (4, 'Sneha', 99);\n-- Error: FOREIGN KEY constraint failed\n\n-- IT still has employees, so it cannot be deleted\nDELETE FROM departments WHERE dept_id = 10;\n-- Error: FOREIGN KEY constraint failed"
         },
         {
           "t": "code",
@@ -3763,12 +3765,12 @@
         },
         {
           "t": "html",
-          "v": "<h2>A rejected row</h2><p>This row breaks two rules at once (age under 18 and a grade that is not allowed). The statement fails as a whole and nothing is saved. Because it fails, the example is <code>-- not-run</code>, followed by a valid version.</p>"
+          "v": "<h2>A rejected row</h2><p>This row breaks two rules at once (age under 18 and a grade that is not allowed). The statement fails as a whole and nothing is saved. Because it fails, the example is for reading only, followed by a valid version.</p>"
         },
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\nINSERT INTO employees VALUES (3, 'Aman', 16, 30000, 'Z');\n-- Error: CHECK constraint failed\n\n-- Fixed version\nINSERT INTO employees VALUES (3, 'Aman', 22, 30000, 'C');"
+          "code": "INSERT INTO employees VALUES (3, 'Aman', 16, 30000, 'Z');\n-- Error: CHECK constraint failed\n\n-- Fixed version\nINSERT INTO employees VALUES (3, 'Aman', 22, 30000, 'C');"
         },
         {
           "t": "code",
@@ -3799,7 +3801,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\nALTER TABLE employees ADD CONSTRAINT chk_salary CHECK (salary <= 500000);\n\n-- Remove it (PostgreSQL / SQL Server; MySQL uses DROP CHECK)\nALTER TABLE employees DROP CONSTRAINT chk_salary;"
+          "code": "ALTER TABLE employees ADD CONSTRAINT chk_salary CHECK (salary <= 500000);\n\n-- Remove it (PostgreSQL / SQL Server; MySQL uses DROP CHECK)\nALTER TABLE employees DROP CONSTRAINT chk_salary;"
         },
         {
           "t": "html",
@@ -3844,7 +3846,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  amount DECIMAL(10,2),\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nINSERT INTO orders (order_id, amount) VALUES (1, 499.00);\n-- created_at is filled with the date and time of the insert, so the\n-- result changes every time you run it."
+          "code": "CREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  amount DECIMAL(10,2),\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nINSERT INTO orders (order_id, amount) VALUES (1, 499.00);\n-- created_at is filled with the date and time of the insert, so the\n-- result changes every time you run it."
         },
         {
           "t": "html",
@@ -3853,7 +3855,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- MySQL / PostgreSQL\nALTER TABLE customers ALTER COLUMN city SET DEFAULT 'Delhi';\nALTER TABLE customers ALTER COLUMN city DROP DEFAULT;\n-- SQL Server\nALTER TABLE customers ADD CONSTRAINT df_city DEFAULT 'Delhi' FOR city;"
+          "code": "-- MySQL / PostgreSQL\nALTER TABLE customers ALTER COLUMN city SET DEFAULT 'Delhi';\nALTER TABLE customers ALTER COLUMN city DROP DEFAULT;\n-- SQL Server\nALTER TABLE customers ADD CONSTRAINT df_city DEFAULT 'Delhi' FOR city;"
         },
         {
           "t": "html",
@@ -3903,7 +3905,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- Dropping an index: the syntax differs a little\nDROP INDEX idx_emp_city;                 -- SQLite, PostgreSQL, Oracle\nDROP INDEX idx_emp_city ON employees;    -- MySQL, SQL Server"
+          "code": "-- Dropping an index: the syntax differs a little\nDROP INDEX idx_emp_city;                 -- SQLite, PostgreSQL, Oracle\nDROP INDEX idx_emp_city ON employees;    -- MySQL, SQL Server"
         },
         {
           "t": "html",
@@ -3961,7 +3963,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- MySQL\nCREATE TABLE products (\n  product_id INT PRIMARY KEY AUTO_INCREMENT,\n  name VARCHAR(50)\n);\n-- MySQL: start counting from 100\nALTER TABLE products AUTO_INCREMENT = 100;\n\n-- PostgreSQL\nCREATE TABLE products (\n  product_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  name VARCHAR(50)\n);\n\n-- SQL Server: start at 1000, step 5\nCREATE TABLE products (\n  product_id INT PRIMARY KEY IDENTITY(1000, 5),\n  name VARCHAR(50)\n);"
+          "code": "-- MySQL\nCREATE TABLE products (\n  product_id INT PRIMARY KEY AUTO_INCREMENT,\n  name VARCHAR(50)\n);\n-- MySQL: start counting from 100\nALTER TABLE products AUTO_INCREMENT = 100;\n\n-- PostgreSQL\nCREATE TABLE products (\n  product_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  name VARCHAR(50)\n);\n\n-- SQL Server: start at 1000, step 5\nCREATE TABLE products (\n  product_id INT PRIMARY KEY IDENTITY(1000, 5),\n  name VARCHAR(50)\n);"
         },
         {
           "t": "html",
@@ -4041,7 +4043,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- MySQL: orders from the last 30 days\nSELECT * FROM orders WHERE order_date >= CURDATE() - INTERVAL 30 DAY;\n\n-- PostgreSQL: orders from March 2024\nSELECT * FROM orders WHERE EXTRACT(MONTH FROM order_date) = 3;"
+          "code": "-- MySQL: orders from the last 30 days\nSELECT * FROM orders WHERE order_date >= CURDATE() - INTERVAL 30 DAY;\n\n-- PostgreSQL: orders from March 2024\nSELECT * FROM orders WHERE EXTRACT(MONTH FROM order_date) = 3;"
         },
         {
           "t": "html",
@@ -4140,7 +4142,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\nSTART TRANSACTION;   -- BEGIN; in SQLite\n\nUPDATE accounts SET balance = balance - 500 WHERE acc_id = 1;\nUPDATE accounts SET balance = balance + 500 WHERE acc_id = 2;\n\nCOMMIT;              -- both changes become permanent"
+          "code": "START TRANSACTION;   -- BEGIN; in SQLite\n\nUPDATE accounts SET balance = balance - 500 WHERE acc_id = 1;\nUPDATE accounts SET balance = balance + 500 WHERE acc_id = 2;\n\nCOMMIT;              -- both changes become permanent"
         },
         {
           "t": "html",
@@ -4153,7 +4155,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\nBEGIN;\nUPDATE accounts SET balance = 0 WHERE acc_id = 1;\nSELECT owner, balance FROM accounts WHERE acc_id = 1;   -- shows 0 inside the transaction\nROLLBACK;\nSELECT owner, balance FROM accounts WHERE acc_id = 1;   -- shows 5000 again"
+          "code": "BEGIN;\nUPDATE accounts SET balance = 0 WHERE acc_id = 1;\nSELECT owner, balance FROM accounts WHERE acc_id = 1;   -- shows 0 inside the transaction\nROLLBACK;\nSELECT owner, balance FROM accounts WHERE acc_id = 1;   -- shows 5000 again"
         },
         {
           "t": "html",
@@ -4166,7 +4168,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\nSTART TRANSACTION;\nUPDATE accounts SET balance = balance - 100 WHERE acc_id = 1;\nSAVEPOINT after_first;\nUPDATE accounts SET balance = balance + 999 WHERE acc_id = 2;  -- mistake!\nROLLBACK TO after_first;   -- undo only the mistake\nCOMMIT;                    -- keeps the first update"
+          "code": "START TRANSACTION;\nUPDATE accounts SET balance = balance - 100 WHERE acc_id = 1;\nSAVEPOINT after_first;\nUPDATE accounts SET balance = balance + 999 WHERE acc_id = 2;  -- mistake!\nROLLBACK TO after_first;   -- undo only the mistake\nCOMMIT;                    -- keeps the first update"
         },
         {
           "t": "html",
@@ -4243,7 +4245,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- Application code (BAD): query = \"SELECT * FROM users WHERE username = '\" + name + \"' AND password = '\" + pw + \"'\"\n-- The attacker types   admin' --   as the username and anything as the password.\n-- The database then receives:\n\nSELECT * FROM users WHERE username = 'admin' --' AND password = 'anything';\n-- Everything after -- is a comment, so the password check disappears."
+          "code": "-- Application code (BAD): query = \"SELECT * FROM users WHERE username = '\" + name + \"' AND password = '\" + pw + \"'\"\n-- The attacker types   admin' --   as the username and anything as the password.\n-- The database then receives:\n\nSELECT * FROM users WHERE username = 'admin' --' AND password = 'anything';\n-- Everything after -- is a comment, so the password check disappears."
         },
         {
           "t": "html",
@@ -4269,7 +4271,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- SAFE: the ? marks are placeholders; the driver sends the values separately.\n-- (Placeholder style depends on the language/driver: ?, %s, :name, $1)\nSELECT * FROM users WHERE username = ? AND password = ?;\n\n-- If the attacker types   admin' --   it is treated as one plain text value,\n-- and the database looks for a user whose name is literally  admin' --"
+          "code": "-- SAFE: the ? marks are placeholders; the driver sends the values separately.\n-- (Placeholder style depends on the language/driver: ?, %s, :name, $1)\nSELECT * FROM users WHERE username = ? AND password = ?;\n\n-- If the attacker types   admin' --   it is treated as one plain text value,\n-- and the database looks for a user whose name is literally  admin' --"
         },
         {
           "t": "html",
@@ -4292,7 +4294,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- Positional: the first ? gets the first value, the second ? the second\nSELECT name, salary\nFROM employees\nWHERE city = ? AND salary > ?;\n-- values passed by the program: ('Pune', 40000)\n\n-- Named: order does not matter\nSELECT name, salary\nFROM employees\nWHERE city = :city AND salary > :min_salary;\n-- values passed by the program: {\"city\": \"Pune\", \"min_salary\": 40000}"
+          "code": "-- Positional: the first ? gets the first value, the second ? the second\nSELECT name, salary\nFROM employees\nWHERE city = ? AND salary > ?;\n-- values passed by the program: ('Pune', 40000)\n\n-- Named: order does not matter\nSELECT name, salary\nFROM employees\nWHERE city = :city AND salary > :min_salary;\n-- values passed by the program: {\"city\": \"Pune\", \"min_salary\": 40000}"
         },
         {
           "t": "html",
@@ -4310,7 +4312,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- UNSAFE: the program builds this text by joining strings\nSELECT name FROM employees WHERE city = 'x' OR '1'='1';\n-- The user input became part of the SQL. All rows are returned.\n\n-- SAFE: the SQL never changes, the input is only a value\nSELECT name FROM employees WHERE city = ?;\n-- value: \"x' OR '1'='1\"  ->  looks for a city with exactly that name"
+          "code": "-- UNSAFE: the program builds this text by joining strings\nSELECT name FROM employees WHERE city = 'x' OR '1'='1';\n-- The user input became part of the SQL. All rows are returned.\n\n-- SAFE: the SQL never changes, the input is only a value\nSELECT name FROM employees WHERE city = ?;\n-- value: \"x' OR '1'='1\"  ->  looks for a city with exactly that name"
         },
         {
           "t": "html",
@@ -4338,7 +4340,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- MySQL\nPREPARE find_student FROM 'SELECT name, marks FROM students WHERE marks > ?';\nSET @min_marks = 80;\nEXECUTE find_student USING @min_marks;\nDEALLOCATE PREPARE find_student;\n\n-- PostgreSQL\nPREPARE find_student (INT) AS\n  SELECT name, marks FROM students WHERE marks > $1;\nEXECUTE find_student(80);\nDEALLOCATE find_student;"
+          "code": "-- MySQL\nPREPARE find_student FROM 'SELECT name, marks FROM students WHERE marks > ?';\nSET @min_marks = 80;\nEXECUTE find_student USING @min_marks;\nDEALLOCATE PREPARE find_student;\n\n-- PostgreSQL\nPREPARE find_student (INT) AS\n  SELECT name, marks FROM students WHERE marks > $1;\nEXECUTE find_student(80);\nDEALLOCATE find_student;"
         },
         {
           "t": "html",
@@ -4360,7 +4362,7 @@
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\n-- Structure fixed first (prepare):\nSELECT user_id FROM users WHERE username = ? AND password_hash = ?;\n\n-- Values sent separately (execute):\n--   ?1 = \"' OR 1=1 --\"      <- treated as plain text\n--   ?2 = \"d41d8cd9...\"\n-- Result: 0 rows, so the login fails safely."
+          "code": "-- Structure fixed first (prepare):\nSELECT user_id FROM users WHERE username = ? AND password_hash = ?;\n\n-- Values sent separately (execute):\n--   ?1 = \"' OR 1=1 --\"      <- treated as plain text\n--   ?2 = \"d41d8cd9...\"\n-- Result: 0 rows, so the login fails safely."
         },
         {
           "t": "html",
@@ -4383,12 +4385,12 @@
         },
         {
           "t": "html",
-          "v": "<h2>Test that it works</h2><p>After connecting, run a tiny query to prove the link, the login and the database are fine. Every database accepts a <code>SELECT</code> with no table. Run it from the host's web tool or from your program. Here it is marked <code>-- not-run</code> because there is no real server in this page.</p>"
+          "v": "<h2>Test that it works</h2><p>After connecting, run a tiny query to prove the link, the login and the database are fine. Every database accepts a <code>SELECT</code> with no table. Run it from the host's web tool or from your program. Here it is for reading only because there is no real server in this page.</p>"
         },
         {
           "t": "code",
           "lang": "SQL",
-          "code": "-- not-run\nSELECT 1 AS connection_ok;\n-- Expected result: one row with the value 1\n\n-- Then check that your own table is there\nSELECT COUNT(*) AS total_students FROM students;"
+          "code": "SELECT 1 AS connection_ok;\n-- Expected result: one row with the value 1\n\n-- Then check that your own table is there\nSELECT COUNT(*) AS total_students FROM students;"
         },
         {
           "t": "html",

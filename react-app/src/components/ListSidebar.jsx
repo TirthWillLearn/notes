@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckIcon, ChevronDown } from './icons.jsx'
 
@@ -11,7 +11,12 @@ export default function ListSidebar({ title, subtitle, items, onNavigate }) {
         {subtitle && <div className="mt-0.5 text-xs text-muted">{subtitle}</div>}
       </div>
       <ul className="overflow-y-auto p-2">
-        {items.map((it, i) => <SidebarItem key={it.key} it={it} i={i} onNavigate={onNavigate} />)}
+        {items.map((it, i) => (
+          <Fragment key={it.key}>
+            {it.group && <li className={`px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-muted ${i ? 'mt-3 border-t border-line pt-3' : 'pt-1'}`}>{it.group}</li>}
+            <SidebarItem it={it} i={i} onNavigate={onNavigate} />
+          </Fragment>
+        ))}
       </ul>
     </div>
   )
