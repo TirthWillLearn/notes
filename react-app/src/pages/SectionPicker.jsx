@@ -10,6 +10,9 @@ const BLURB = {
   java: 'Explore Java fundamentals, object-oriented programming and core concepts.',
   php: 'Learn PHP syntax, server-side programming and web development concepts.',
   advjava: 'Explore advanced Java concepts and enterprise development topics.',
+  html: 'Learn to build web pages with tags, links, images, tables and forms.',
+  css: 'Style web pages with colours, layouts, Flexbox, Grid and animations.',
+  javascript: 'Learn variables, functions, the DOM and events to make pages interactive.',
 }
 
 const META = {
